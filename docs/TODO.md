@@ -10,7 +10,7 @@
 - [x] Phase 7 — Payment
 - [x] Phase 8 — Order management
 - [x] Phase 9 — Reviews
-- [ ] Phase 10 — Reporting
+- [x] Phase 10 — Reporting
 - [ ] Phase 11 — SEO & performance
 - [ ] Phase 12 — Testing
 - [ ] Phase 13 — UI/UX audit
@@ -21,7 +21,6 @@
 - [ ] Factories cho các model (thêm khi cần ở từng phase)
 - [ ] Nhận nguồn Impeccable / Vercel Web Design Guidelines / Browser-Skills
 
-- [ ] Charts doanh thu/đơn/sản phẩm/danh mục trên dashboard (Phase 10, khi có dữ liệu đơn hàng)
 
 - [ ] Audit log cho các thao tác của Phase 4+ (product/category/order/settings) qua `AuditLogger`
 - [ ] Đổi `SESSION_SECURE_COOKIE`, `APP_DEBUG=false` ở production (Phase 14 / DEPLOYMENT.md)
@@ -37,3 +36,4 @@
 - [ ] Phí ship theo vùng/trọng lượng (hiện phí cố định + miễn phí theo ngưỡng)
 - [ ] Coupon: giới hạn theo sản phẩm/danh mục (hiện áp dụng toàn đơn)
 - [ ] Thử VNPay/MoMo/Stripe trên sandbox thật khi có credential (driver mới được test offline)
+- [ ] Bảng tổng hợp doanh thu theo ngày nếu dữ liệu đơn hàng rất lớn (báo cáo hiện tổng hợp trực tiếp từ `orders`)

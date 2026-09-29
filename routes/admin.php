@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ProductImageController;
 use App\Http\Controllers\Admin\ProductVariantController;
+use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\UserController;
@@ -64,6 +65,13 @@ Route::prefix('admin')
             Route::post('{order}/status', 'status')->middleware('can:orders.update')->name('status');
             Route::post('{order}/payment/paid', 'markPaid')->middleware('can:orders.update')->name('paid');
             Route::post('{order}/payment/refund', 'refund')->middleware('can:orders.refund')->name('refund');
+        });
+
+        // Reports (read-only; CSV export shares the permission).
+        Route::prefix('reports')->name('reports.')->middleware('can:reports.view')->controller(ReportController::class)->group(function () {
+            $reports = implode('|', array_keys(ReportController::REPORTS));
+            Route::get('/{report?}', 'show')->where('report', $reports)->name('show');
+            Route::get('{report}/export', 'export')->where('report', $reports)->name('export');
         });
 
         // Review moderation.

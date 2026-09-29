@@ -18,6 +18,8 @@ return [
         ['label' => 'Đánh giá', 'icon' => 'star', 'route' => 'admin.reviews.index', 'active' => 'admin.reviews.*', 'permission' => 'reviews.moderate'],
         ['label' => 'Mã giảm giá', 'icon' => 'ticket-perforated', 'route' => 'admin.coupons.index', 'active' => 'admin.coupons.*', 'permission' => 'coupons.view'],
 
+        ['label' => 'Báo cáo', 'icon' => 'bar-chart-line', 'route' => 'admin.reports.show', 'active' => 'admin.reports.*', 'permission' => 'reports.view'],
+
         ['label' => 'Người dùng', 'icon' => 'people', 'route' => 'admin.users.index', 'active' => 'admin.users.*', 'permission' => 'users.view', 'group' => 'Hệ thống'],
         ['label' => 'Vai trò & quyền', 'icon' => 'shield-lock', 'route' => 'admin.roles.index', 'active' => 'admin.roles.*', 'permission' => 'roles.manage'],
         ['label' => 'Nhật ký hoạt động', 'icon' => 'clock-history', 'route' => 'admin.audit-logs.index', 'active' => 'admin.audit-logs.*', 'permission' => 'audit.view'],

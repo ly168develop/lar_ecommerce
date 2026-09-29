@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Phase 10 — Reporting
+- Báo cáo doanh thu, sản phẩm, khách hàng, tồn kho + xuất CSV (chống formula injection), khoảng ngày an toàn, gom theo tháng khi kỳ dài.
+- Dashboard có biểu đồ (Chart.js nạp lười): doanh thu 30 ngày, đơn theo trạng thái, top sản phẩm, doanh thu theo danh mục.
+- Index `orders(placed_at)`, `users(created_at)`.
+
 ### Phase 9 — Reviews
 - Đánh giá chỉ cho khách đã nhận hàng (verified purchase), một đánh giá/sản phẩm; sửa/xoá đánh giá của mình.
 - Kiểm duyệt admin (duyệt/từ chối/xoá, hàng đợi, lọc) + audit; điểm trung bình tính lại theo đánh giá đã duyệt; sao trên thẻ sản phẩm, tổng quan + phân bố trên trang chi tiết, JSON-LD aggregateRating.

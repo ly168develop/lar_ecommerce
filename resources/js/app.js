@@ -44,6 +44,54 @@ document.querySelectorAll('#variant-picker input[name="variant_id"]').forEach((r
     });
 });
 
+// Charts: Chart.js is fetched only on pages that contain a <canvas data-chart>.
+const chartCanvases = document.querySelectorAll('canvas[data-chart]');
+if (chartCanvases.length) {
+    import('chart.js/auto').then(({ default: Chart }) => {
+        const palette = ['#b4472b', '#2f6f8f', '#3f7d4e', '#c98a1b', '#6b6660', '#7a4e9e', '#b3261e'];
+        const formats = {
+            money: (v) => new Intl.NumberFormat('vi-VN').format(v) + ' ₫',
+            number: (v) => new Intl.NumberFormat('vi-VN').format(v),
+        };
+
+        chartCanvases.forEach((canvas) => {
+            const cfg = JSON.parse(canvas.dataset.chart);
+            const format = formats[cfg.format] ?? formats.number;
+            const circular = ['doughnut', 'pie'].includes(cfg.type);
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            new Chart(canvas, {
+                type: cfg.type,
+                data: {
+                    labels: cfg.labels,
+                    datasets: cfg.datasets.map((d, i) => ({
+                        borderWidth: circular ? 1 : 2,
+                        tension: 0.25,
+                        pointRadius: cfg.labels.length > 45 ? 0 : 2,
+                        borderColor: circular ? '#fff' : palette[i % palette.length],
+                        backgroundColor: circular ? palette : palette[i % palette.length] + (cfg.type === 'bar' ? '' : '22'),
+                        fill: cfg.type === 'line',
+                        ...d,
+                    })),
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: reduced ? false : undefined,
+                    plugins: {
+                        legend: { display: circular || cfg.datasets.length > 1, position: 'bottom' },
+                        tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label ? ctx.dataset.label + ': ' : ''}${format(ctx.parsed.y ?? ctx.parsed)}` } },
+                    },
+                    scales: circular ? {} : {
+                        x: { grid: { display: false }, ticks: { maxTicksLimit: 12 } },
+                        y: { beginAtZero: true, ticks: { callback: (v) => format(v) } },
+                    },
+                },
+            });
+        });
+    });
+}
+
 // Flash toasts rendered by <x-ui.toast-container>.
 document.querySelectorAll('.toast').forEach((el) => bootstrap.Toast.getOrCreateInstance(el).show());
 
