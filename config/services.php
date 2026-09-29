@@ -38,6 +38,8 @@ return [
     'facebook' => [
         'client_id' => env('FACEBOOK_CLIENT_ID'),
         'client_secret' => env('FACEBOOK_CLIENT_SECRET'),
+        // Switched off for now; set FACEBOOK_LOGIN_ENABLED=true in .env to bring the button back.
+        'enabled' => (bool) env('FACEBOOK_LOGIN_ENABLED', false),
         'redirect' => env('FACEBOOK_REDIRECT_URI', '/auth/facebook/callback'),
     ],
 

@@ -26,7 +26,7 @@ class SocialLoginTest extends TestCase
         $this->seed(RolePermissionSeeder::class);
         config([
             'services.google.client_id' => 'gid', 'services.google.client_secret' => 'gsecret',
-            'services.facebook.client_id' => 'fid', 'services.facebook.client_secret' => 'fsecret',
+            'services.facebook.client_id' => 'fid', 'services.facebook.client_secret' => 'fsecret', 'services.facebook.enabled' => true,
         ]);
     }
 
@@ -49,6 +49,15 @@ class SocialLoginTest extends TestCase
 
         config(['services.google.client_id' => null]);
         $this->get('/login')->assertDontSee('Tiếp tục với');
+    }
+
+    public function test_facebook_can_be_switched_off_without_removing_its_keys(): void
+    {
+        config(['services.facebook.enabled' => false]);
+
+        $this->get('/login')->assertSee('Tiếp tục với Google')->assertDontSee('Tiếp tục với Facebook');
+        $this->get('/auth/facebook/redirect')->assertNotFound();
+        $this->get('/auth/facebook/callback')->assertNotFound();
     }
 
     public function test_unconfigured_or_unknown_provider_is_not_found(): void

@@ -12,6 +12,7 @@ final class SocialProviders
     public static function enabled(string $provider): bool
     {
         return array_key_exists($provider, self::LABELS)
+            && config("services.{$provider}.enabled", true)
             && filled(config("services.{$provider}.client_id"))
             && filled(config("services.{$provider}.client_secret"));
     }
