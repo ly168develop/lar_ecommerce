@@ -60,6 +60,33 @@ class ManageProductImages
         }
     }
 
+    /** Swap an image with its neighbour; positions are renumbered 1..n first so ties can never occur. */
+    public function move(Product $product, ProductImage $image, string $direction): void
+    {
+        DB::transaction(function () use ($product, $image, $direction): void {
+            $ordered = $product->images()->reorder()->orderBy('sort_order')->orderBy('id')->lockForUpdate()->get()->values();
+            $index = $ordered->search(fn (ProductImage $i) => $i->is($image));
+            $swap = $direction === 'up' ? $index - 1 : $index + 1;
+
+            if ($index === false || $swap < 0 || $swap >= $ordered->count()) {
+                return;
+            }
+
+            $ids = $ordered->pluck('id')->all();
+            [$ids[$index], $ids[$swap]] = [$ids[$swap], $ids[$index]];
+            foreach ($ids as $position => $id) {
+                ProductImage::whereKey($id)->update(['sort_order' => $position + 1]);
+            }
+
+            $this->audit->record('image_move', $product, [], ['image_id' => $image->id, 'direction' => $direction]);
+        });
+    }
+
+    public function setAlt(Product $product, ProductImage $image, ?string $alt): void
+    {
+        $image->update(['alt' => $alt !== null && trim($alt) !== '' ? trim($alt) : $product->name]);
+    }
+
     public function setPrimary(Product $product, ProductImage $image): void
     {
         DB::transaction(function () use ($product, $image): void {

@@ -27,6 +27,7 @@ document.querySelectorAll('[data-gallery-src]').forEach((thumb) => {
         const main = document.getElementById('gallery-main');
         if (main && main.tagName === 'IMG') {
             main.src = thumb.dataset.gallerySrc;
+            main.alt = thumb.dataset.galleryAlt ?? main.alt;
         }
         document.querySelectorAll('[data-gallery-src]').forEach((t) => t.setAttribute('aria-current', String(t === thumb)));
     });

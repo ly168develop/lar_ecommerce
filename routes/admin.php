@@ -111,6 +111,8 @@ Route::prefix('admin')
         Route::scopeBindings()->middleware('can:products.update')->prefix('products/{product}')->name('products.')->group(function () {
             Route::post('images', [ProductImageController::class, 'store'])->name('images.store');
             Route::patch('images/{image}/primary', [ProductImageController::class, 'primary'])->name('images.primary');
+            Route::patch('images/{image}/move', [ProductImageController::class, 'move'])->name('images.move');
+            Route::patch('images/{image}', [ProductImageController::class, 'update'])->name('images.update');
             Route::delete('images/{image}', [ProductImageController::class, 'destroy'])->name('images.destroy');
 
             Route::post('variants', [ProductVariantController::class, 'store'])->name('variants.store');

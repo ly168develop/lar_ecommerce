@@ -32,18 +32,23 @@ class ProductController extends Controller
 
     public function show(Product $product, CatalogRepository $catalog, ReviewService $reviewService): View
     {
-        abort_unless($catalog->visible()->whereKey($product->getKey())->exists(), 404);
+        $public = $catalog->visible()->whereKey($product->getKey())->exists();
+        // Staff who manage products may look at a product that is not public yet (draft / archived / hidden category).
+        $preview = ! $public && auth()->user()?->can('admin.access') && auth()->user()->can('products.view');
+        abort_unless($public || $preview, 404);
 
         $product->load([
             'images', 'category', 'brand',
             'variants' => fn ($q) => $q->where('is_active', true)->orderBy('id'),
             'variants.inventory', 'inventories',
         ]);
+        abort_if($product->category === null, 404); // its category was deleted: nothing sensible to show
         $product->loadSum('inventories as stock_quantity', 'quantity');
         $product->loadSum('inventories as stock_reserved', 'reserved');
 
         return view('client.products.show', [
             'product' => $product,
+            'preview' => $preview,
             'related' => $catalog->related($product),
             'trail' => [...$product->category->ancestors()->all(), $product->category],
             'inWishlist' => (bool) $product->wishlistedBy(auth()->user()),

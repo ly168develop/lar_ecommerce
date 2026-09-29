@@ -40,6 +40,9 @@
 @endphp
 
 @section('title', $pageTitle)
+@if ($preview)
+    @section('robots', 'noindex,nofollow')
+@endif
 @section('description', $pageDescription)
 
 @push('head')
@@ -49,6 +52,12 @@
 @endpush
 
 @section('content')
+    @if ($preview)
+        <x-ui.alert type="warning">
+            <strong>Chế độ xem trước.</strong> Sản phẩm này (trạng thái: {{ $product->status->label() }}) chưa hiển thị với khách hàng.
+            @can('products.update')<a href="{{ route('admin.products.edit', $product) }}">Chỉnh sửa</a>@endcan
+        </x-ui.alert>
+    @endif
     <nav aria-label="Đường dẫn">
         <ol class="breadcrumb mb-3">
             <li class="breadcrumb-item"><a href="{{ route('home') }}">Trang chủ</a></li>
@@ -62,11 +71,11 @@
     <div class="row g-4 g-lg-5 mb-5">
         <div class="col-lg-6">
             <div id="gallery">
-                <x-shop.image id="gallery-main" :path="$product->images->first()?->path" :alt="$product->name" :thumb="false" :priority="true" />
+                <x-shop.image id="gallery-main" :path="$product->images->first()?->path" :alt="$product->images->first()?->alt ?: $product->name" :thumb="false" :priority="true" />
                 @if ($product->images->count() > 1)
                     <div class="d-flex flex-wrap gap-2 mt-2">
                         @foreach ($product->images as $image)
-                            <button type="button" class="gallery-thumb" data-gallery-src="{{ \App\Helpers\Media::url($image->path) }}"
+                            <button type="button" class="gallery-thumb" data-gallery-src="{{ \App\Helpers\Media::url($image->path) }}" data-gallery-alt="{{ $image->alt ?: $product->name }}"
                                     aria-label="Xem ảnh {{ $loop->iteration }}" aria-current="{{ $loop->first ? 'true' : 'false' }}">
                                 <x-shop.image :path="$image->path" :alt="''" />
                             </button>
@@ -119,9 +128,9 @@
                     <div>
                         <label for="quantity" class="form-label small mb-1">Số lượng</label>
                         <input id="quantity" name="quantity" type="number" min="1" max="{{ config('shop.cart.max_quantity_per_line') }}" value="1"
-                               inputmode="numeric" class="form-control" style="width: 6rem" @disabled($available <= 0)>
+                               inputmode="numeric" class="form-control" style="width: 6rem" @disabled($available <= 0 || $preview)>
                     </div>
-                    <x-ui.button class="btn-lg" :disabled="$available <= 0"><i class="bi bi-bag-plus me-1" aria-hidden="true"></i>Thêm vào giỏ</x-ui.button>
+                    <x-ui.button class="btn-lg" :disabled="$available <= 0 || $preview"><i class="bi bi-bag-plus me-1" aria-hidden="true"></i>Thêm vào giỏ</x-ui.button>
                 </div>
             </form>
 

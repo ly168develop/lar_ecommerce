@@ -28,7 +28,23 @@
                 @foreach ($product->images as $image)
                     <div class="col-6 col-md-4 col-xl-3">
                         <img src="{{ \App\Helpers\Media::url($image->path, true) }}" alt="{{ $image->alt }}" class="thumb-lg" loading="lazy">
+                        <form method="POST" action="{{ route('admin.products.images.update', [$product, $image]) }}" class="mt-2" data-no-loading>
+                            @csrf @method('PATCH')
+                            <label for="alt-{{ $image->id }}" class="visually-hidden">Mô tả ảnh {{ $loop->iteration }}</label>
+                            <div class="input-group input-group-sm">
+                                <input id="alt-{{ $image->id }}" name="alt" type="text" class="form-control" value="{{ $image->alt }}" maxlength="255" placeholder="Mô tả ảnh (alt)">
+                                <button class="btn btn-outline-secondary" type="submit" aria-label="Lưu mô tả ảnh {{ $loop->iteration }}"><i class="bi bi-check2" aria-hidden="true"></i></button>
+                            </div>
+                        </form>
                         <div class="d-flex justify-content-between align-items-center mt-2 gap-1">
+                            <div class="btn-group btn-group-sm" role="group" aria-label="Thứ tự ảnh {{ $loop->iteration }}">
+                                @foreach (['up' => ['chevron-left', 'Chuyển lên trước'], 'down' => ['chevron-right', 'Chuyển ra sau']] as $dir => [$icon, $label])
+                                    <form method="POST" action="{{ route('admin.products.images.move', [$product, $image]) }}" data-no-loading>@csrf @method('PATCH')
+                                        <input type="hidden" name="direction" value="{{ $dir }}">
+                                        <button type="submit" class="btn btn-outline-secondary" aria-label="{{ $label }}" @disabled(($dir === 'up' && $loop->parent->first) || ($dir === 'down' && $loop->parent->last))><i class="bi bi-{{ $icon }}" aria-hidden="true"></i></button>
+                                    </form>
+                                @endforeach
+                            </div>
                             @if ($image->is_primary)
                                 <x-ui.badge color="primary">Ảnh đại diện</x-ui.badge>
                             @else
