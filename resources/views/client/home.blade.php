@@ -31,10 +31,18 @@
             @forelse ($banners as $banner)
                 <div class="carousel-item {{ $loop->first ? 'active' : '' }}" role="group" aria-roledescription="slide" aria-label="{{ $loop->iteration }} / {{ $loop->count }}">
                     @php($img = '<img src="'.e(\App\Helpers\Media::url($banner->image)).'" alt="'.e($banner->title).'" class="d-block w-100 banner-img"'.($loop->first ? ' fetchpriority="high"' : ' loading="lazy"').'>')
-                    @if ($banner->link)
+                    @if ($banner->link && ! $banner->show_caption)
                         <a href="{{ $banner->link }}" @if (str_starts_with($banner->link, 'http')) rel="noopener" @endif>{!! $img !!}</a>
                     @else
                         {!! $img !!}
+                    @endif
+                    @if ($banner->show_caption)
+                        <div class="banner-caption">
+                            <h2 class="hero-title mb-3">{{ $banner->title }}</h2>
+                            @if ($banner->link)
+                                <a href="{{ $banner->link }}" class="btn btn-primary btn-lg" @if (str_starts_with($banner->link, 'http')) rel="noopener" @endif>Mua ngay <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></a>
+                            @endif
+                        </div>
                     @endif
                 </div>
             @empty

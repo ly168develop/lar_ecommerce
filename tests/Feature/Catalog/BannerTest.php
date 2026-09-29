@@ -82,6 +82,16 @@ class BannerTest extends CatalogTestCase
             ->assertDontSee('lan tỏa phong cách');
     }
 
+    public function test_caption_and_button_show_over_the_banner_only_when_enabled(): void
+    {
+        $this->actingAs($this->admin)->post('/admin/banners', $this->payload(['title' => 'Chữ trên ảnh', 'link' => '/products', 'show_caption' => '1']))->assertRedirect();
+        $this->assertTrue(Banner::firstOrFail()->show_caption);
+        $this->get('/')->assertSee('banner-caption', false)->assertSee('Chữ trên ảnh')->assertSee('Mua ngay');
+
+        Banner::query()->update(['show_caption' => false]);
+        $this->get('/')->assertDontSee('banner-caption', false);
+    }
+
     public function test_home_updates_immediately_after_a_banner_change(): void
     {
         $this->get('/')->assertDontSee('alt="Mới"', false);

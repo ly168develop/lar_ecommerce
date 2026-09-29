@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\DB;
 
 class SaveBanner
 {
-    private const FIELDS = ['title', 'link', 'sort_order', 'starts_at', 'ends_at', 'is_active'];
+    private const FIELDS = ['title', 'link', 'show_caption', 'sort_order', 'starts_at', 'ends_at', 'is_active'];
 
     public function __construct(private readonly AuditLogger $audit, private readonly ImageUploadService $images) {}
 
@@ -31,6 +31,7 @@ class SaveBanner
                 $banner->fill(collect($data)->only(self::FIELDS)->all());
                 $banner->sort_order ??= 0;
                 $banner->is_active = (bool) ($data['is_active'] ?? false);
+                $banner->show_caption = (bool) ($data['show_caption'] ?? false);
                 if ($stored) {
                     $banner->image = $stored;
                 }

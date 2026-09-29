@@ -2,8 +2,14 @@
 <div class="row g-3">
     <div class="col-lg-8">
         <x-ui.card title="Nội dung">
-            <x-ui.input name="title" label="Tiêu đề" :value="$banner->title ?? null" hint="Dùng làm văn bản thay thế của ảnh." required />
+            <x-ui.input name="title" label="Tiêu đề" :value="$banner->title ?? null" hint="Văn bản thay thế của ảnh; hiện thành tiêu đề lớn trên banner nếu bật tuỳ chọn bên dưới." required />
             <x-ui.input name="link" label="Liên kết" :value="$banner->link ?? null" hint="VD: /categories/thoi-trang hoặc https://… (để trống nếu không cần)." />
+            <input type="hidden" name="show_caption" value="0">
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" name="show_caption" value="1" id="show_caption" @checked(old('show_caption', $banner->show_caption ?? false))>
+                <label class="form-check-label" for="show_caption">Hiển thị tiêu đề và nút "Mua ngay" (nếu có liên kết) đè lên ảnh</label>
+                <div class="form-text">Bật khi ảnh chưa có chữ. Nếu ảnh đã có sẵn chữ thì để tắt.</div>
+            </div>
             @if (isset($banner) && $banner->image)
                 <img src="{{ \App\Helpers\Media::url($banner->image) }}" alt="Ảnh banner hiện tại" class="img-fluid rounded mb-2" style="max-height: 12rem">
             @endif

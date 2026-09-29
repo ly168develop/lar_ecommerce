@@ -459,3 +459,22 @@
 .social-ig { background: #e1306c; }
 .social-yt { background: #ff0000; }
 .social-tt { background: #000; }
+
+// Optional title + button laid over an uploaded hero banner.
+.banner-caption {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 1.5rem 3.5rem;
+    max-width: 60%;
+    background: linear-gradient(90deg, rgba(#fff, 0.85), rgba(#fff, 0));
+
+    .hero-title {
+        font-size: clamp(1.4rem, 3.5vw, 2.6rem);
+        line-height: 1.15;
+        font-weight: 800;
+    }
+}

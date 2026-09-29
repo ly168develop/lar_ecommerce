@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-#[Fillable(['title', 'image', 'link', 'position', 'sort_order', 'starts_at', 'ends_at', 'is_active'])]
+#[Fillable(['title', 'image', 'link', 'show_caption', 'position', 'sort_order', 'starts_at', 'ends_at', 'is_active'])]
 class Banner extends Model
 {
     use HasFactory, SoftDeletes;
@@ -27,6 +27,7 @@ class Banner extends Model
             'starts_at' => 'datetime',
             'ends_at' => 'datetime',
             'is_active' => 'boolean',
+            'show_caption' => 'boolean',
         ];
     }
 

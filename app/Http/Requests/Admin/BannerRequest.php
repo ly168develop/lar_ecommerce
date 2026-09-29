@@ -25,6 +25,7 @@ class BannerRequest extends FormRequest
             'sort_order' => ['nullable', 'integer', 'min:0', 'max:100000'],
             'starts_at' => ['nullable', 'date'],
             'ends_at' => ['nullable', 'date', 'after:starts_at'],
+            'show_caption' => ['nullable', 'boolean'],
             'is_active' => ['nullable', 'boolean'],
         ];
     }
