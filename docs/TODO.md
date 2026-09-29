@@ -9,7 +9,7 @@
 - [x] Phase 6 — Cart & checkout
 - [x] Phase 7 — Payment
 - [x] Phase 8 — Order management
-- [ ] Phase 9 — Reviews
+- [x] Phase 9 — Reviews
 - [ ] Phase 10 — Reporting
 - [ ] Phase 11 — SEO & performance
 - [ ] Phase 12 — Testing

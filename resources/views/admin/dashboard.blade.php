@@ -58,8 +58,8 @@
                     <ul class="list-group list-group-flush">
                         @foreach ($recentReviews as $review)
                             <li class="list-group-item">
-                                <div class="d-flex justify-content-between"><span>{{ $review->product->name }}</span><span aria-label="{{ $review->rating }} sao">{{ $review->rating }}/5 ★</span></div>
-                                <div class="small text-body-secondary">{{ $review->user->name }}</div>
+                                <div class="d-flex justify-content-between"><span>{{ $review->product?->name ?? 'Sản phẩm đã xoá' }}</span><span aria-label="{{ $review->rating }} sao">{{ $review->rating }}/5 ★</span></div>
+                                <div class="small text-body-secondary">{{ $review->user?->name }}</div>
                             </li>
                         @endforeach
                     </ul>

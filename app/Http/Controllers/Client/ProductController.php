@@ -4,12 +4,15 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Client;
 
+use App\Enums\ReviewStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Product;
+use App\Models\Review;
 use App\Repositories\CatalogRepository;
 use App\Services\CategoryTree;
+use App\Services\ReviewService;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -27,7 +30,7 @@ class ProductController extends Controller
         return $this->listing($request, $catalog, $tree, $category);
     }
 
-    public function show(Product $product, CatalogRepository $catalog): View
+    public function show(Product $product, CatalogRepository $catalog, ReviewService $reviewService): View
     {
         abort_unless($catalog->visible()->whereKey($product->getKey())->exists(), 404);
 
@@ -44,6 +47,11 @@ class ProductController extends Controller
             'related' => $catalog->related($product),
             'trail' => [...$product->category->ancestors()->all(), $product->category],
             'inWishlist' => (bool) $product->wishlistedBy(auth()->user()),
+            'reviews' => $product->reviews()->where('status', ReviewStatus::Approved->value)->with('user:id,name')
+                ->latest('id')->paginate(6, pageName: 'reviews_page')->fragment('reviews'),
+            'distribution' => $reviewService->distribution($product),
+            'myReview' => auth()->user() ? Review::where('user_id', auth()->id())->where('product_id', $product->id)->first() : null,
+            'canReview' => auth()->user() !== null && $reviewService->canReview(auth()->user(), $product),
         ]);
     }
 

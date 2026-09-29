@@ -40,6 +40,7 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('checkout', $perUser(10));
         RateLimiter::for('order-pay', $perUser(10));
         RateLimiter::for('order-cancel', $perUser(10));
+        RateLimiter::for('review', $perUser(10));
         RateLimiter::for('payment-return', $perIp(60));
         RateLimiter::for('webhooks', $perIp(120));
         RateLimiter::for('register', $perIp(6));

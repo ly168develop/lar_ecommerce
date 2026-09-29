@@ -10,6 +10,7 @@ use App\Http\Controllers\Client\OrderController;
 use App\Http\Controllers\Client\OrderPaymentController;
 use App\Http\Controllers\Client\PaymentReturnController;
 use App\Http\Controllers\Client\ProductController;
+use App\Http\Controllers\Client\ReviewController;
 use App\Http\Controllers\Client\WishlistController;
 use Illuminate\Support\Facades\Route;
 
@@ -51,6 +52,10 @@ Route::middleware(['auth', 'active'])->group(function () {
     Route::get('orders/{order:code}', [OrderController::class, 'show'])->name('orders.show');
     Route::post('orders/{order:code}/pay', [OrderPaymentController::class, 'store'])->middleware('throttle:order-pay')->name('orders.pay');
     Route::post('orders/{order:code}/cancel', [OrderController::class, 'cancel'])->middleware('throttle:order-cancel')->name('orders.cancel');
+
+    Route::post('products/{product:slug}/reviews', [ReviewController::class, 'store'])->middleware('throttle:review')->name('reviews.store');
+    Route::put('reviews/{review}', [ReviewController::class, 'update'])->middleware('throttle:review')->name('reviews.update');
+    Route::delete('reviews/{review}', [ReviewController::class, 'destroy'])->middleware('throttle:review')->name('reviews.destroy');
 
     Route::get('notifications', [NotificationController::class, 'index'])->name('notifications.index');
     Route::post('notifications/read-all', [NotificationController::class, 'readAll'])->name('notifications.read-all');

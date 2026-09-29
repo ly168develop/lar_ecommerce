@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ProductImageController;
 use App\Http\Controllers\Admin\ProductVariantController;
+use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\UserStatusController;
@@ -63,6 +64,13 @@ Route::prefix('admin')
             Route::post('{order}/status', 'status')->middleware('can:orders.update')->name('status');
             Route::post('{order}/payment/paid', 'markPaid')->middleware('can:orders.update')->name('paid');
             Route::post('{order}/payment/refund', 'refund')->middleware('can:orders.refund')->name('refund');
+        });
+
+        // Review moderation.
+        Route::prefix('reviews')->name('reviews.')->middleware('can:reviews.moderate')->controller(ReviewController::class)->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::patch('{review}', 'moderate')->name('moderate');
+            Route::delete('{review}', 'destroy')->name('destroy');
         });
 
         // Coupons (soft delete only; usages stay on past orders).

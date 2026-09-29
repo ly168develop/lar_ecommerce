@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Phase 9 — Reviews
+- Đánh giá chỉ cho khách đã nhận hàng (verified purchase), một đánh giá/sản phẩm; sửa/xoá đánh giá của mình.
+- Kiểm duyệt admin (duyệt/từ chối/xoá, hàng đợi, lọc) + audit; điểm trung bình tính lại theo đánh giá đã duyệt; sao trên thẻ sản phẩm, tổng quan + phân bố trên trang chi tiết, JSON-LD aggregateRating.
+
 ### Phase 8 — Order Management
 - Admin: danh sách đơn (lọc, tab cần hoàn tiền), chi tiết, đổi trạng thái theo state machine, xác nhận thu tiền, ghi nhận hoàn tiền; mỗi hành động có permission riêng.
 - `OrderService`: hoàn kho/coupon khi huỷ, COD tự thu khi giao, hoàn kho + ghi hoàn tiền khi hoàn đơn, history + audit + thông báo; khoá thống nhất với thanh toán.

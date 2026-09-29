@@ -51,6 +51,6 @@ class DashboardService
     /** @return Collection<int, Review> */
     public function recentReviews(int $limit = 5): Collection
     {
-        return Review::with(['product:id,name', 'user:id,name'])->latest('id')->limit($limit)->get();
+        return Review::with(['product' => fn ($q) => $q->withTrashed()->select('id', 'name', 'deleted_at'), 'user:id,name'])->latest('id')->limit($limit)->get();
     }
 }

@@ -15,6 +15,7 @@ return [
         ['label' => 'Danh mục', 'icon' => 'diagram-3', 'route' => 'admin.categories.index', 'active' => 'admin.categories.*', 'permission' => 'categories.view'],
         ['label' => 'Thương hiệu', 'icon' => 'award', 'route' => 'admin.brands.index', 'active' => 'admin.brands.*', 'permission' => 'brands.view'],
         ['label' => 'Tồn kho', 'icon' => 'boxes', 'route' => 'admin.inventory.index', 'active' => 'admin.inventory.*', 'permission' => 'inventory.view'],
+        ['label' => 'Đánh giá', 'icon' => 'star', 'route' => 'admin.reviews.index', 'active' => 'admin.reviews.*', 'permission' => 'reviews.moderate'],
         ['label' => 'Mã giảm giá', 'icon' => 'ticket-perforated', 'route' => 'admin.coupons.index', 'active' => 'admin.coupons.*', 'permission' => 'coupons.view'],
 
         ['label' => 'Người dùng', 'icon' => 'people', 'route' => 'admin.users.index', 'active' => 'admin.users.*', 'permission' => 'users.view', 'group' => 'Hệ thống'],

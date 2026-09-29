@@ -31,6 +31,11 @@
             'price' => $prices->min(),
             'availability' => 'https://schema.org/'.($available > 0 ? 'InStock' : 'OutOfStock'),
         ],
+        'aggregateRating' => $product->rating_count > 0 ? [
+            '@type' => 'AggregateRating',
+            'ratingValue' => (float) $product->rating_avg,
+            'reviewCount' => $product->rating_count,
+        ] : null,
     ]);
 @endphp
 
@@ -129,7 +134,7 @@
                 <dd class="col-8"><a href="{{ route('categories.show', $product->category) }}">{{ $product->category->name }}</a></dd>
                 @if ($product->rating_count > 0)
                     <dt class="col-4 text-body-secondary">Đánh giá</dt>
-                    <dd class="col-8">{{ number_format((float) $product->rating_avg, 1) }}/5 ({{ $product->rating_count }})</dd>
+                    <dd class="col-8"><a href="#reviews" class="text-reset"><x-shop.stars :value="$product->rating_avg" :count="$product->rating_count" /></a></dd>
                 @endif
             </dl>
         </div>
@@ -141,6 +146,8 @@
             <div class="col-lg-9">{!! nl2br(e($product->description)) !!}</div>
         </section>
     @endif
+
+    @include('client.products._reviews')
 
     @if ($related->isNotEmpty())
         <section class="mb-4" aria-labelledby="related-title">
