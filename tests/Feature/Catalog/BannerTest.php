@@ -92,6 +92,15 @@ class BannerTest extends CatalogTestCase
         $this->get('/')->assertDontSee('banner-caption', false);
     }
 
+    public function test_accent_text_shows_on_full_layout_only_with_overlay(): void
+    {
+        $this->actingAs($this->admin)->post('/admin/banners', $this->payload(['accent_text' => 'Chữ viết tay', 'show_caption' => '1', 'text_position' => 'right']))->assertRedirect();
+        $this->get('/')->assertSee('banner-accent--right', false)->assertSee('Chữ viết tay');
+
+        Banner::query()->update(['show_caption' => false]);
+        $this->get('/')->assertDontSee('Chữ viết tay');
+    }
+
     public function test_split_layout_renders_all_text_fields_and_needs_no_image(): void
     {
         $data = $this->payload(['layout' => 'split_left', 'eyebrow' => 'Dòng nhỏ', 'subtitle' => 'Mô tả ngắn', 'button_text' => 'Xem ngay', 'accent_text' => 'Viết tay', 'link' => '/products']);

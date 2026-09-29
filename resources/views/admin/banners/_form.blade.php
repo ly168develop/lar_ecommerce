@@ -11,7 +11,7 @@
             <x-ui.input name="title" label="Tiêu đề (2)" :value="$banner->title ?? null" hint="Văn bản thay thế của ảnh; hiện thành tiêu đề lớn trên banner nếu bật tuỳ chọn bên dưới." required />
             <x-ui.input name="subtitle" label="Mô tả ngắn (3)" :value="$banner->subtitle ?? null" />
             <x-ui.input name="button_text" label="Chữ trên nút (4)" :value="$banner->button_text ?? null" hint="Mặc định: Mua ngay. Nút chỉ hiện khi có liên kết." />
-            <x-ui.input name="accent_text" label="Câu chữ viết tay (6)" :value="$banner->accent_text ?? null" hint="VD: Be yourself, be stylish! (chỉ hiện ở bố cục chia đôi)." />
+            <x-ui.input name="accent_text" label="Câu chữ viết tay (6)" :value="$banner->accent_text ?? null" hint="VD: Be yourself, be stylish! (hiện ở bố cục chia đôi, hoặc ở bố cục toàn khung khi bật hiển thị chữ đè lên ảnh; nằm phía đối diện với chữ chính)." />
             <x-ui.select name="text_position" label="Vị trí chữ khi dùng ảnh toàn khung">
                 @foreach (\App\Models\Banner::TEXT_POSITIONS as $value => $label)
                     <option value="{{ $value }}" @selected(old('text_position', $banner->text_position ?? 'left') === $value)>{{ $label }}</option>

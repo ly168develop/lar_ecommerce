@@ -15,6 +15,9 @@
         <div class="banner-caption banner-caption--{{ $banner->text_position }}">
             @include('client._hero-text', ['banner' => $banner, 'tag' => $tag])
         </div>
+        @if ($banner->accent_text)
+            <span class="hero-script banner-accent banner-accent--{{ $banner->text_position }}">{{ $banner->accent_text }}</span>
+        @endif
     @endif
 @else
     <div class="hero-slide hero-split px-4 px-md-5 py-4 {{ $banner->layout === 'split_left' ? 'flex-md-row-reverse' : '' }}">

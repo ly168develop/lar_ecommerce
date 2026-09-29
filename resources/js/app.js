@@ -1,4 +1,5 @@
 import '@fontsource-variable/dm-sans';
+import '@fontsource-variable/caveat';
 import '../scss/app.scss';
 import * as bootstrap from 'bootstrap';
 
