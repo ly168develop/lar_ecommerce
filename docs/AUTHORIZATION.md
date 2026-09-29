@@ -1,40 +1,47 @@
-# AUTHORIZATION (đề xuất)
+# AUTHORIZATION (đã implement ở Phase 2)
 
 ## Mô hình
-RBAC: `users ⟷ roles ⟷ permissions` (bảng pivot `role_user`, `permission_role`). Permission slug dạng `resource.action`.
+RBAC: `users ⟷ roles ⟷ permissions` (bảng pivot `role_user`, `permission_role`). Permission slug dạng `resource.action`. Danh sách permission và gán cho role nằm ở `database/seeders/RolePermissionSeeder.php` (nguồn duy nhất).
 
-- Cache permission của user trong request (và cache ngắn hạn theo user, xoá khi đổi role).
-- `Gate::before`: role `admin` được qua mọi kiểm tra **trừ** các ability đánh dấu "chỉ admin" không cần thiết (admin có toàn quyền theo mockup).
-- `Gate::define` tự động cho mọi permission slug → dùng `@can('products.create')`, `->middleware('can:products.create')`.
-- Policies cho kiểm tra theo bản ghi: `OrderPolicy` (client chỉ xem đơn của mình), `AddressPolicy`, `ReviewPolicy`, `ProductPolicy`...
+## Cơ chế enforcement
+| Lớp | Triển khai |
+|---|---|
+| Gate | `Gate::before` trong `AppServiceProvider`: user bị khoá → từ chối; `admin` → cho phép mọi thứ; user có permission trùng tên ability → cho phép; ngược lại `null` để Policy quyết định. Vì vậy `@can('products.create')`, `can:orders.update`, `$user->can('...')` đều dùng slug permission. |
+| Middleware `auth` | Bắt đăng nhập; guest bị chuyển tới `/login`. |
+| Middleware `active` | Tài khoản bị khoá khi đang đăng nhập → đăng xuất ngay ở request kế tiếp. |
+| Middleware `staff` | Yêu cầu permission `admin.access` cho toàn bộ `/admin` (403 nếu không). |
+| Route middleware `can:` | Từng route/group admin khai báo permission rõ ràng (vd `/admin` cần `dashboard.view`). |
+| Policies | `OrderPolicy` (client chỉ xem/huỷ đơn của mình; huỷ khi `pending` và `unpaid`), `AddressPolicy` (chủ sở hữu). Thêm policy mới khi có model cần kiểm tra theo bản ghi. |
+| Cache | `User::permissions()` query 1 lần/request; gọi `flushPermissionCache()` sau khi đổi role. |
+
+Blade ẩn menu bằng `@can`, nhưng **server luôn kiểm tra lại**.
 
 ## Roles
 | Role | Mô tả |
 |---|---|
-| admin | Toàn quyền, gồm users/roles/permissions, settings, audit logs |
-| manager | Nghiệp vụ: sản phẩm, danh mục, thương hiệu, tồn kho, đơn hàng, coupon, banner, review, báo cáo. **Không**: roles/permissions, settings hệ thống, xoá vĩnh viễn user, xem audit log toàn hệ thống |
-| client | Mua hàng, account, địa chỉ, đơn của mình, wishlist, review |
+| admin | Toàn quyền |
+| manager | Nghiệp vụ; **không** có `roles.manage`, `settings.update`, `audit.view`, `users.create`, `users.update` |
+| client | Không có permission admin; chỉ thao tác trên dữ liệu của mình qua policy |
 
-## Permission matrix (rút gọn)
+## Permission matrix
 | Nhóm | Permissions | Admin | Manager | Client |
 |---|---|:-:|:-:|:-:|
-| Dashboard | `admin.access`, `dashboard.view` | ✔ | ✔ | ✘ |
-| Products | `products.view/create/update/delete/restore` | ✔ | ✔ (delete ✔) | ✘ |
-| Categories, Brands | `categories.*`, `brands.*` | ✔ | ✔ | ✘ |
+| Truy cập admin | `admin.access`, `dashboard.view` | ✔ | ✔ | ✘ |
+| Products / Categories / Brands | `*.view/create/update/delete/restore` | ✔ | ✔ | ✘ |
 | Inventory | `inventory.view/adjust` | ✔ | ✔ | ✘ |
-| Orders | `orders.view/update/cancel/refund` | ✔ | ✔ (refund ✔) | own only (policy) |
-| Users/Customers | `users.view`, `users.create/update/block` | ✔ | view + block customer | ✘ |
-| Roles/Permissions | `roles.manage` | ✔ | ✘ | ✘ |
-| Coupons, Banners | `coupons.*`, `banners.*` | ✔ | ✔ | ✘ |
+| Orders | `orders.view/update/cancel/refund` | ✔ | ✔ | own (policy) |
+| Users | `users.view`, `users.block`, `users.create`, `users.update` | ✔ | view + block | ✘ |
+| Roles | `roles.manage` | ✔ | ✘ | ✘ |
+| Coupons / Banners | `*.view/create/update/delete` | ✔ | ✔ | ✘ |
 | Reviews | `reviews.moderate` | ✔ | ✔ | own create |
 | Reports | `reports.view` | ✔ | ✔ | ✘ |
-| Settings | `settings.view/update` | ✔ | view only | ✘ |
+| Settings | `settings.view`, `settings.update` | ✔ | view | ✘ |
 | Audit logs | `audit.view` | ✔ | ✘ | ✘ |
 
-## Enforcement
-- Middleware `auth` + `staff` (có permission `admin.access`) cho `/admin`.
-- Mỗi route group admin có `can:` rõ ràng; controller gọi `$this->authorize()` khi theo bản ghi.
-- Blade ẩn menu bằng `@can`, nhưng **server luôn kiểm tra lại**.
-- Đổi role/permission → ghi `audit_logs`.
-- Ngăn tự hạ quyền admin cuối cùng / tự khoá tài khoản mình.
-- Seeder tạo roles + permissions + 3 tài khoản dev (`admin@example.com`, `manager@example.com`, `client@example.com`; mật khẩu dev sẽ ghi trong README/DEVELOPMENT.md, chỉ dùng local).
+## Authentication
+- Đăng ký (tạo role `client`, không nhận `role`/`status` từ input), đăng nhập, đăng xuất, quên/đặt lại mật khẩu, xác minh email (`MustVerifyEmail`).
+- Đăng nhập: rate limit 5 lần sai / (email + IP), chỉ tài khoản `active`, `session()->regenerate()` sau khi đăng nhập, ghi `last_login_at`.
+- Quên mật khẩu: phản hồi giống nhau dù email có tồn tại (chống dò tài khoản); route có `throttle`.
+- Mật khẩu: tối thiểu 8 ký tự, chữ + số; production thêm kiểm tra `uncompromised`. Hash bằng cast `hashed` (bcrypt).
+- Xác minh email: bắt buộc trước checkout (áp dụng middleware `verified` ở Phase 6).
+- Admin không tự hạ quyền admin cuối cùng / tự khoá mình: sẽ enforce khi làm quản lý users (Phase 3).

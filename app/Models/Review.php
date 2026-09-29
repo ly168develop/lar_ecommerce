@@ -16,6 +16,9 @@ class Review extends Model
 {
     use HasFactory, SoftDeletes;
 
+    /** @var array<string, mixed> */
+    protected $attributes = ['status' => 'pending'];
+
     protected function casts(): array
     {
         return [

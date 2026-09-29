@@ -17,6 +17,9 @@ class Order extends Model
 {
     use HasFactory;
 
+    /** @var array<string, mixed> */
+    protected $attributes = ['status' => 'pending', 'payment_status' => 'unpaid', 'currency' => 'VND'];
+
     protected function casts(): array
     {
         return [

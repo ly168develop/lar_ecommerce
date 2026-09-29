@@ -16,6 +16,9 @@ class Brand extends Model
 {
     use HasFactory, SoftDeletes;
 
+    /** @var array<string, mixed> */
+    protected $attributes = ['status' => 'active'];
+
     protected function casts(): array
     {
         return [

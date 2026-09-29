@@ -1,2 +1,6 @@
-// Bootstrap 5 — override variables here before the import
+@use 'sass:color';
+
+@import 'bootstrap/scss/functions';
+@import 'variables';
 @import 'bootstrap/scss/bootstrap';
+@import 'base';

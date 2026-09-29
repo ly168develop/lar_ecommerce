@@ -17,6 +17,9 @@ class Payment extends Model
 {
     use HasFactory;
 
+    /** @var array<string, mixed> */
+    protected $attributes = ['status' => 'pending', 'currency' => 'VND'];
+
     protected function casts(): array
     {
         return [

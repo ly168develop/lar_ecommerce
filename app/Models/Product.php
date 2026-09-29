@@ -17,6 +17,9 @@ class Product extends Model
 {
     use HasFactory, SoftDeletes;
 
+    /** @var array<string, mixed> */
+    protected $attributes = ['status' => 'draft'];
+
     protected function casts(): array
     {
         return [
