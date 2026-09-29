@@ -40,7 +40,8 @@ class ReportController extends Controller
     public function export(Request $request, string $report, CsvExporter $csv): StreamedResponse
     {
         [$from, $to] = $this->dates($request);
-        $data = $this->data($report, $from, $to);
+        // The inventory export streams every row; the on-screen report only needs the totals and the lowest rows.
+        $data = $report === 'inventory' ? ['rows' => $this->reports->inventoryExport()] : $this->data($report, $from, $to);
         $name = "bao-cao-{$report}-{$from->format('Ymd')}-{$to->format('Ymd')}.csv";
 
         [$headers, $rows] = match ($report) {
@@ -58,7 +59,7 @@ class ReportController extends Controller
             ],
             'inventory' => [
                 ['Sản phẩm', 'SKU', 'Tồn', 'Giữ chỗ', 'Khả dụng', 'Giá trị vốn (VND)', 'Giá trị bán (VND)', 'Tình trạng'],
-                $data['rows']->map(fn ($r) => [$r->name, $r->sku, $r->quantity, $r->reserved, $r->available, $r->cost_value, $r->retail_value, ['ok' => 'Ổn', 'low' => 'Sắp hết', 'out' => 'Hết hàng'][$r->state]])->all(),
+                $data['rows']->map(fn ($r) => [$r->name, $r->sku, $r->quantity, $r->reserved, $r->available, $r->cost_value, $r->retail_value, ['ok' => 'Ổn', 'low' => 'Sắp hết', 'out' => 'Hết hàng'][$r->state]]),
             ],
         };
 

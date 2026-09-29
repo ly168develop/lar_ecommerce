@@ -58,7 +58,9 @@ class Product extends Model
     /** @return HasOne<ProductImage, $this> */
     public function primaryImage(): HasOne
     {
-        return $this->hasOne(ProductImage::class)->ofMany(['is_primary' => 'max', 'sort_order' => 'min', 'id' => 'min']);
+        // Not ofMany(): its eager-loading subqueries are not restricted to the requested products and scan the whole
+        // images table. A product has at most a handful of images, so loading them ordered and taking the first is cheaper.
+        return $this->hasOne(ProductImage::class)->orderByDesc('is_primary')->orderBy('sort_order')->orderBy('id');
     }
 
     public function wishlistedBy(?User $user): bool

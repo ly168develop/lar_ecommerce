@@ -8,6 +8,7 @@ use App\Enums\ProductStatus;
 use App\Models\Category;
 use App\Models\Product;
 use App\Services\CategoryTree;
+use App\Support\CatalogCache;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -34,9 +35,13 @@ class CatalogRepository
      */
     public function visible(): Builder
     {
+        // A plain IN list on the (tiny, cached) set of active categories. `whereHas('category')` was turned into a
+        // semi-join by MySQL that sorted every matching product before applying LIMIT (~200 ms at 20k products).
+        $categoryIds = CatalogCache::remember('active-category-ids', 600, fn () => Category::active()->pluck('id')->all());
+
         return Product::query()
             ->where('products.status', ProductStatus::Active->value)
-            ->whereHas('category', fn (Builder $q) => $q->active());
+            ->whereIn('products.category_id', $categoryIds);
     }
 
     /**

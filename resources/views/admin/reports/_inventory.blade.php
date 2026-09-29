@@ -8,6 +8,9 @@
 </div>
 
 <x-ui.card title="Chi tiết tồn kho" flush>
+    @if ($data['total_rows'] > $data['rows']->count())
+        <p class="small text-body-secondary px-3 pt-3 mb-0">Hiển thị {{ $data['rows']->count() }} dòng tồn thấp nhất trên tổng {{ number_format($data['total_rows']) }}. Xuất CSV để có đầy đủ.</p>
+    @endif
     @if ($data['rows']->isEmpty())
         <x-ui.empty-state icon="boxes" title="Chưa có dữ liệu tồn kho" />
     @else

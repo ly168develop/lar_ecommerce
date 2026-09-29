@@ -6,13 +6,13 @@ namespace App\Services\Reports;
 
 use App\Enums\OrderStatus;
 use App\Enums\PaymentStatus;
-use App\Models\Inventory;
 use App\Models\Role;
 use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\LazyCollection;
 
 /**
  * Read-only figures for the dashboard and the report pages.
@@ -244,47 +244,85 @@ class ReportService
     }
 
     /**
-     * Stock position per sellable unit (live products only), plus totals.
+     * Stock position of live products. Totals are computed in SQL over every row; only the `$limit`
+     * lowest-stock rows are returned for display (use inventoryExport() for everything).
      *
-     * @return array{rows: Collection<int, object>, totals: array{units: int, cost_value: int, retail_value: int, low: int, out: int}}
+     * @return array{rows: Collection<int, object>, total_rows: int, totals: array{units: int, cost_value: int, retail_value: int, low: int, out: int}}
      */
-    public function inventory(): array
+    public function inventory(int $limit = 200): array
     {
-        $rows = Inventory::query()
-            ->join('products', 'products.id', '=', 'inventories.product_id')
-            ->leftJoin('product_variants', 'product_variants.id', '=', 'inventories.variant_id')
-            ->whereNull('products.deleted_at')
-            ->select('inventories.*')
-            ->selectRaw('products.name as product_name, products.sku as product_sku, products.cost_price, products.price')
-            ->selectRaw('product_variants.name as variant_name, product_variants.sku as variant_sku, product_variants.price as variant_price')
-            ->orderByRaw('(inventories.quantity - inventories.reserved) asc')
-            ->get()
-            ->map(function ($r) {
-                $available = max(0, (int) $r->quantity - (int) $r->reserved);
-                $unitPrice = (int) ($r->variant_price ?? $r->price);
+        $available = '(inventories.quantity - inventories.reserved)';
 
-                return (object) [
-                    'name' => $r->product_name.($r->variant_name ? " — {$r->variant_name}" : ''),
-                    'sku' => $r->variant_sku ?? $r->product_sku,
-                    'quantity' => (int) $r->quantity,
-                    'reserved' => (int) $r->reserved,
-                    'available' => $available,
-                    'threshold' => (int) $r->low_stock_threshold,
-                    'cost_value' => (int) $r->quantity * (int) ($r->cost_price ?? 0),
-                    'retail_value' => (int) $r->quantity * $unitPrice,
-                    'state' => $available === 0 ? 'out' : ($available <= (int) $r->low_stock_threshold ? 'low' : 'ok'),
-                ];
-            });
+        $totals = $this->inventoryQuery()
+            ->selectRaw('COUNT(*) as total_rows')
+            ->selectRaw('COALESCE(SUM(inventories.quantity), 0) as units')
+            ->selectRaw('COALESCE(SUM(inventories.quantity * COALESCE(products.cost_price, 0)), 0) as cost_value')
+            ->selectRaw('COALESCE(SUM(inventories.quantity * COALESCE(product_variants.price, products.price)), 0) as retail_value')
+            ->selectRaw("COALESCE(SUM(CASE WHEN {$available} <= 0 THEN 1 ELSE 0 END), 0) as out_count")
+            ->selectRaw("COALESCE(SUM(CASE WHEN {$available} > 0 AND {$available} <= inventories.low_stock_threshold THEN 1 ELSE 0 END), 0) as low_count")
+            ->first();
+
+        $rows = $this->inventorySelect($this->inventoryQuery())
+            ->orderByRaw("{$available} asc")->orderBy('inventories.id')
+            ->limit($limit)->get()
+            ->map(fn ($r) => $this->inventoryRow($r));
 
         return [
             'rows' => $rows,
+            'total_rows' => (int) $totals->total_rows,
             'totals' => [
-                'units' => (int) $rows->sum('quantity'),
-                'cost_value' => (int) $rows->sum('cost_value'),
-                'retail_value' => (int) $rows->sum('retail_value'),
-                'low' => $rows->where('state', 'low')->count(),
-                'out' => $rows->where('state', 'out')->count(),
+                'units' => (int) $totals->units,
+                'cost_value' => (int) $totals->cost_value,
+                'retail_value' => (int) $totals->retail_value,
+                'low' => (int) $totals->low_count,
+                'out' => (int) $totals->out_count,
             ],
+        ];
+    }
+
+    /**
+     * Every inventory row, streamed in chunks so a large catalogue never sits in memory (CSV export).
+     *
+     * @return LazyCollection<int, object>
+     */
+    public function inventoryExport(): LazyCollection
+    {
+        return $this->inventorySelect($this->inventoryQuery())
+            ->orderBy('inventories.id')
+            ->lazyById(1000, 'inventories.id', 'id')
+            ->map(fn ($r) => $this->inventoryRow($r));
+    }
+
+    private function inventoryQuery(): Builder
+    {
+        return DB::table('inventories')
+            ->join('products', 'products.id', '=', 'inventories.product_id')
+            ->leftJoin('product_variants', 'product_variants.id', '=', 'inventories.variant_id')
+            ->whereNull('products.deleted_at');
+    }
+
+    private function inventorySelect(Builder $query): Builder
+    {
+        return $query
+            ->select('inventories.id', 'inventories.quantity', 'inventories.reserved', 'inventories.low_stock_threshold')
+            ->selectRaw('products.name as product_name, products.sku as product_sku, products.cost_price, products.price')
+            ->selectRaw('product_variants.name as variant_name, product_variants.sku as variant_sku, product_variants.price as variant_price');
+    }
+
+    private function inventoryRow(object $r): object
+    {
+        $available = max(0, (int) $r->quantity - (int) $r->reserved);
+
+        return (object) [
+            'name' => $r->product_name.($r->variant_name ? " — {$r->variant_name}" : ''),
+            'sku' => $r->variant_sku ?? $r->product_sku,
+            'quantity' => (int) $r->quantity,
+            'reserved' => (int) $r->reserved,
+            'available' => $available,
+            'threshold' => (int) $r->low_stock_threshold,
+            'cost_value' => (int) $r->quantity * (int) ($r->cost_price ?? 0),
+            'retail_value' => (int) $r->quantity * (int) ($r->variant_price ?? $r->price),
+            'state' => $available === 0 ? 'out' : ($available <= (int) $r->low_stock_threshold ? 'low' : 'ok'),
         ];
     }
 
