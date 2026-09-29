@@ -61,12 +61,20 @@
             </div>
         @endif
 
-        <form method="POST" action="{{ route('admin.products.images.store', $product) }}" enctype="multipart/form-data" class="row g-2 align-items-end">
+        <form method="POST" action="{{ route('admin.products.images.store', $product) }}" enctype="multipart/form-data" >
             @csrf
-            <div class="col-md-8">
-                <x-ui.file name="images[]" id="images" label="Tải ảnh lên" hint="Tối đa {{ config('shop.image.max_per_product') }} ảnh mỗi sản phẩm, mỗi ảnh ≤ 2MB (JPG, PNG, WebP)." multiple />
+            @php $imagesInvalid = $errors->has('images') || $errors->has('images.*'); @endphp
+            <label for="images" class="form-label">Tải ảnh lên</label>
+            <div class="input-group">
+                <input id="images" name="images[]" type="file" accept="image/jpeg,image/png,image/webp" multiple
+                       class="form-control @if ($imagesInvalid) is-invalid @endif" aria-describedby="images-hint"
+                       @if ($imagesInvalid) aria-invalid="true" @endif>
+                <x-ui.button>Tải lên</x-ui.button>
+                @if ($imagesInvalid)
+                    <div class="invalid-feedback">{{ collect($errors->get('images'))->merge(collect($errors->get('images.*'))->flatten())->first() }}</div>
+                @endif
             </div>
-            <div class="col-md-4 mb-3"><x-ui.button>Tải lên</x-ui.button></div>
+            <div id="images-hint" class="form-text">Tối đa {{ config('shop.image.max_per_product') }} ảnh mỗi sản phẩm, mỗi ảnh ≤ 2MB (JPG, PNG, WebP).</div>
         </form>
     </x-ui.card>
 

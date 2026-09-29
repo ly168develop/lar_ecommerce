@@ -27,4 +27,16 @@ class NavCategoriesCacheTest extends TestCase
 
         Cache::flush();
     }
+
+    public function test_home_renders_repeatedly_with_a_serializing_cache_store(): void
+    {
+        config(["cache.default" => "file"]);
+        Cache::flush();
+
+        foreach ([1, 2] as $_) {
+            $this->get("/")->assertOk();
+        }
+
+        Cache::flush();
+    }
 }

@@ -1,1 +1,0 @@
-@props(['name', 'age', 'email')
