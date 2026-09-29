@@ -159,7 +159,7 @@
             <hr class="my-3">
             <div class="d-flex flex-wrap justify-content-between gap-2 text-body-secondary">
                 <span>© {{ date('Y') }} {{ \App\Helpers\Settings::get('store.name') }}. All rights reserved.</span>
-                <span>Điều khoản sử dụng &nbsp;|&nbsp; <a href="{{ route('privacy') }}" class="text-reset">Chính sách bảo mật</a> &nbsp;|&nbsp; <a href="{{ route('data-deletion') }}" class="text-reset">Xoá dữ liệu</a></span>
+                <span>Điều khoản sử dụng &nbsp;|&nbsp; Chính sách bảo mật</span>
             </div>
         </div>
     </footer>

@@ -9,7 +9,6 @@ use App\Http\Controllers\Client\HomeController;
 use App\Http\Controllers\Client\NotificationController;
 use App\Http\Controllers\Client\OrderController;
 use App\Http\Controllers\Client\OrderPaymentController;
-use App\Http\Controllers\Client\PageController;
 use App\Http\Controllers\Client\PaymentReturnController;
 use App\Http\Controllers\Client\ProductController;
 use App\Http\Controllers\Client\ReviewController;
@@ -20,9 +19,6 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', HomeController::class)->name('home');
 Route::get('robots.txt', [SeoController::class, 'robots'])->name('robots');
 Route::get('sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
-
-Route::get('privacy-policy', [PageController::class, 'privacy'])->name('privacy');
-Route::get('data-deletion', [PageController::class, 'dataDeletion'])->name('data-deletion');
 
 Route::get('products', [ProductController::class, 'index'])->name('products.index');
 Route::get('products/{product:slug}', [ProductController::class, 'show'])->name('products.show');
