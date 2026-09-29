@@ -16,6 +16,19 @@ document.querySelectorAll('.site-nav .dropdown-toggle').forEach((link) => {
     });
 });
 
+// Password fields: the eye button toggles between hidden and visible text.
+document.querySelectorAll('[data-toggle-password]').forEach((button) => {
+    button.addEventListener('click', () => {
+        const input = document.getElementById(button.dataset.togglePassword);
+        if (!input) return;
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        button.setAttribute('aria-pressed', String(show));
+        button.setAttribute('aria-label', show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
+        button.querySelector('i')?.classList.replace(show ? 'bi-eye' : 'bi-eye-slash', show ? 'bi-eye-slash' : 'bi-eye');
+    });
+});
+
 // Prevent double submits: disable the submit button and show a busy state.
 document.addEventListener('submit', (event) => {
     const form = event.target;

@@ -10,9 +10,11 @@
         @csrf
         <x-ui.input name="email" type="email" label="Email" autocomplete="username" required autofocus />
         <x-ui.input name="password" type="password" label="Mật khẩu" autocomplete="current-password" required />
-        <x-ui.checkbox name="remember" label="Ghi nhớ đăng nhập" />
-        <x-ui.button class="w-100">Đăng nhập</x-ui.button>
+        <div class="d-flex justify-content-between align-items-start">
+            <x-ui.checkbox name="remember" label="Ghi nhớ đăng nhập" />
+            <a href="{{ route('password.request') }}" class="small">Quên mật khẩu?</a>
+        </div>
+        <x-ui.button class="w-100 btn-lg">Đăng nhập</x-ui.button>
     </form>
-    <p class="mt-3 mb-1 small"><a href="{{ route('password.request') }}">Quên mật khẩu?</a></p>
-    <p class="small text-body-secondary">Chưa có tài khoản? <a href="{{ route('register') }}">Đăng ký</a></p>
+    <p class="mt-4 mb-0 text-center small text-body-secondary">Chưa có tài khoản? <a href="{{ route('register') }}" class="fw-semibold">Đăng ký ngay</a></p>
 @endsection
