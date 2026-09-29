@@ -10,6 +10,7 @@ use App\Models\Role;
 use App\Models\SocialAccount;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Laravel\Socialite\Contracts\User as SocialUser;
@@ -31,7 +32,11 @@ class ResolveSocialUser
         $email = strtolower(trim((string) $social->getEmail()));
         if ($email === '') {
             // Field names only, never values: enough to tell "permission missing" from "account has no email".
-            Log::warning('Social login without email', ['provider' => $provider, 'returned_fields' => array_keys((array) ($social->user ?? []))]);
+            Log::warning('Social login without email', [
+                'provider' => $provider,
+                'returned_fields' => array_keys((array) ($social->user ?? [])),
+                'granted_permissions' => $this->grantedPermissions($provider, $social),
+            ]);
 
             throw new SocialLoginException('Tài khoản '.ucfirst($provider).' của bạn không cung cấp email. Vui lòng đăng ký bằng email.');
         }
@@ -63,6 +68,26 @@ class ResolveSocialUser
 
             return $user;
         });
+    }
+
+    /**
+     * Diagnostics only: which permissions the visitor actually granted (Facebook: "email" => "granted" | "declined").
+     *
+     * @return array<string, string>|string
+     */
+    private function grantedPermissions(string $provider, SocialUser $social): array|string
+    {
+        if ($provider !== 'facebook' || ! isset($social->token)) {
+            return 'n/a';
+        }
+
+        try {
+            $rows = Http::timeout(5)->get('https://graph.facebook.com/me/permissions', ['access_token' => $social->token])->json('data') ?? [];
+
+            return collect($rows)->pluck('status', 'permission')->all();
+        } catch (\Throwable $e) {
+            return 'lookup failed: '.class_basename($e);
+        }
     }
 
     private function createCustomer(SocialUser $social, string $email): User
