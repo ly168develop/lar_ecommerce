@@ -89,8 +89,12 @@ class AppServiceProvider extends ServiceProvider
                     $categories = Category::active()->orderBy('sort_order')->orderBy('name')->get(['id', 'parent_id', 'name', 'slug']);
                     $children = $categories->whereNotNull('parent_id')->groupBy('parent_id');
 
+                    // Plain arrays: the cache never serializes Eloquent models (serializable_classes is off).
+                    $link = fn (Category $c): array => ['name' => $c->name, 'slug' => $c->slug];
+
                     return $categories->whereNull('parent_id')->values()
-                        ->each(fn (Category $c) => $c->setRelation('children', $children->get($c->id, collect())));
+                        ->map(fn (Category $c): array => $link($c) + ['children' => $children->get($c->id, collect())->map($link)->values()->all()])
+                        ->all();
                 }),
                 'wishlistCount' => auth()->user()?->wishlist?->items()->count() ?? 0,
                 'unreadNotifications' => auth()->user()?->unreadNotifications()->count() ?? 0,

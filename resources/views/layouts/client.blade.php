@@ -63,15 +63,15 @@
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                         <li class="nav-item"><a class="nav-link" href="{{ route('products.index') }}">Tất cả sản phẩm</a></li>
                         @foreach ($navCategories as $root)
-                            @if ($root->children->isEmpty())
-                                <li class="nav-item"><a class="nav-link" href="{{ route('categories.show', $root) }}">{{ $root->name }}</a></li>
+                            @if (empty($root['children']))
+                                <li class="nav-item"><a class="nav-link" href="{{ route('categories.show', $root['slug']) }}">{{ $root['name'] }}</a></li>
                             @else
                                 <li class="nav-item dropdown">
-                                    <a class="nav-link dropdown-toggle" href="{{ route('categories.show', $root) }}" role="button" data-bs-toggle="dropdown" aria-expanded="false">{{ $root->name }}</a>
+                                    <a class="nav-link dropdown-toggle" href="{{ route('categories.show', $root['slug']) }}" role="button" data-bs-toggle="dropdown" aria-expanded="false">{{ $root['name'] }}</a>
                                     <ul class="dropdown-menu">
-                                        <li><a class="dropdown-item fw-medium" href="{{ route('categories.show', $root) }}">Tất cả {{ $root->name }}</a></li>
-                                        @foreach ($root->children as $child)
-                                            <li><a class="dropdown-item" href="{{ route('categories.show', $child) }}">{{ $child->name }}</a></li>
+                                        <li><a class="dropdown-item fw-medium" href="{{ route('categories.show', $root['slug']) }}">Tất cả {{ $root['name'] }}</a></li>
+                                        @foreach ($root['children'] as $child)
+                                            <li><a class="dropdown-item" href="{{ route('categories.show', $child['slug']) }}">{{ $child['name'] }}</a></li>
                                         @endforeach
                                     </ul>
                                 </li>
