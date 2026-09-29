@@ -10,6 +10,7 @@ use App\Models\Role;
 use App\Models\SocialAccount;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Laravel\Socialite\Contracts\User as SocialUser;
 
@@ -29,6 +30,9 @@ class ResolveSocialUser
 
         $email = strtolower(trim((string) $social->getEmail()));
         if ($email === '') {
+            // Field names only, never values: enough to tell "permission missing" from "account has no email".
+            Log::warning('Social login without email', ['provider' => $provider, 'returned_fields' => array_keys((array) ($social->user ?? []))]);
+
             throw new SocialLoginException('Tài khoản '.ucfirst($provider).' của bạn không cung cấp email. Vui lòng đăng ký bằng email.');
         }
         if (! $this->emailIsVerified($provider, $social)) {
