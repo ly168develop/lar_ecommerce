@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Client;
 
+use App\Enums\PaymentMethod;
 use App\Models\Address;
+use App\Services\Payments\PaymentManager;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -37,7 +39,7 @@ class CheckoutRequest extends FormRequest
             'customer_email' => ['required', 'string', 'email', 'max:255'],
             'customer_phone' => ['required', 'string', 'regex:/^[0-9+\-\s().]{8,30}$/'],
             'note' => ['nullable', 'string', 'max:500'],
-            'payment_method' => ['required', Rule::in(config('shop.payment_methods'))],
+            'payment_method' => ['required', Rule::in(array_map(fn (PaymentMethod $m) => $m->value, app(PaymentManager::class)->available()))],
             'expected_total' => ['required', 'integer', 'min:0'],
         ];
     }

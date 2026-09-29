@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Phase 7 — Payment
+- Lớp `PaymentGateway`/`PaymentManager`/`PaymentService`; driver COD, chuyển khoản (có hướng dẫn trên trang đơn), VNPay, MoMo, Stripe (chỉ bật khi đủ credential).
+- Webhook `/webhooks/payments/{driver}` stateless, xác thực chữ ký, idempotent, kiểm tra số tiền; return URL có chữ ký; thanh toán lại đơn online.
+- Checkout chỉ cho chọn phương thức đã cấu hình; `config/payment.php` + biến môi trường trong `.env.example`.
+
 ### Phase 6 — Cart & Checkout
 - Giỏ hàng cho khách và thành viên (gộp khi đăng nhập/đăng ký), tính giá/giảm giá/ship/VAT hoàn toàn ở server (`PriceCalculator`), cảnh báo giá đổi/hết hàng/không còn bán.
 - Mã giảm giá (kiểm tra hiệu lực, giới hạn, tối thiểu) + admin CRUD `/admin/coupons`.

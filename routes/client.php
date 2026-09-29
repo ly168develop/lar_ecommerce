@@ -6,6 +6,8 @@ use App\Http\Controllers\Client\CategoryController;
 use App\Http\Controllers\Client\CheckoutController;
 use App\Http\Controllers\Client\HomeController;
 use App\Http\Controllers\Client\OrderController;
+use App\Http\Controllers\Client\OrderPaymentController;
+use App\Http\Controllers\Client\PaymentReturnController;
 use App\Http\Controllers\Client\ProductController;
 use App\Http\Controllers\Client\WishlistController;
 use Illuminate\Support\Facades\Route;
@@ -28,6 +30,9 @@ Route::prefix('cart')->name('cart.')->controller(CartController::class)->group(f
     Route::delete('coupon', 'removeCoupon')->name('coupon.remove');
 });
 
+// The gateway sends the customer's browser here; authenticity = the gateway's signature, not a session.
+Route::get('payments/{driver}/return', PaymentReturnController::class)->middleware('throttle:60,1')->name('payments.return');
+
 Route::middleware(['auth', 'active'])->group(function () {
     Route::get('account', [AccountController::class, 'index'])->name('account');
 
@@ -43,4 +48,5 @@ Route::middleware(['auth', 'active'])->group(function () {
 
     Route::get('orders', [OrderController::class, 'index'])->name('orders.index');
     Route::get('orders/{order:code}', [OrderController::class, 'show'])->name('orders.show');
+    Route::post('orders/{order:code}/pay', [OrderPaymentController::class, 'store'])->middleware('throttle:10,1')->name('orders.pay');
 });

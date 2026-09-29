@@ -4,8 +4,12 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Client;
 
+use App\Enums\OrderStatus;
+use App\Enums\PaymentMethod;
+use App\Enums\PaymentStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Order;
+use App\Services\Payments\PaymentManager;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -18,12 +22,25 @@ class OrderController extends Controller
         ]);
     }
 
-    public function show(Order $order): View
+    public function show(Order $order, PaymentManager $gateways): View
     {
         $this->authorize('view', $order);
 
+        $order->load(['items', 'payments', 'statusHistories']);
+        $payment = $order->payments->sortByDesc('id')->first();
+        $gateway = $payment ? $gateways->gateway($payment->method) : null;
+        $unpaid = $payment && $payment->status !== PaymentStatus::Paid;
+
         return view('client.orders.show', [
-            'order' => $order->load(['items', 'payments', 'statusHistories']),
+            'order' => $order,
+            'payment' => $payment,
+            // Bank details are static text: rebuilt on demand instead of stored.
+            'transferInstructions' => $unpaid && $payment->method === PaymentMethod::BankTransfer && $gateway->isConfigured()
+                ? $gateway->initiate($payment, '')->instructions
+                : null,
+            'canPayOnline' => $unpaid && $gateway->isOnline() && $gateway->isConfigured()
+                && $order->status === OrderStatus::Pending
+                && in_array($payment->status, [PaymentStatus::Pending, PaymentStatus::Failed], true),
         ]);
     }
 }

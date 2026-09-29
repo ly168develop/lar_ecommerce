@@ -7,7 +7,7 @@
 - [x] Phase 4 — Product management
 - [x] Phase 5 — Client store
 - [x] Phase 6 — Cart & checkout
-- [ ] Phase 7 — Payment
+- [x] Phase 7 — Payment
 - [ ] Phase 8 — Order management
 - [ ] Phase 9 — Reviews
 - [ ] Phase 10 — Reporting
@@ -36,3 +36,7 @@
 - [ ] Worker queue cho email (`php artisan queue:listen`; `composer dev` đã có) — kiểm tra khi triển khai
 - [ ] Phí ship theo vùng/trọng lượng (hiện phí cố định + miễn phí theo ngưỡng)
 - [ ] Coupon: giới hạn theo sản phẩm/danh mục (hiện áp dụng toàn đơn)
+- [ ] Thử VNPay/MoMo/Stripe trên sandbox thật khi có credential (driver mới được test offline)
+- [ ] Hoàn tiền tự động qua API cổng (hiện manual) — cùng Phase 8
+- [ ] Admin: nút "Xác nhận đã nhận tiền" (gọi `markPaidManually`) — Phase 8
+- [ ] Tự huỷ đơn online quá hạn không thanh toán và trả lại kho (job định kỳ) — Phase 8

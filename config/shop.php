@@ -43,6 +43,4 @@ return [
         'rate' => (float) env('SHOP_VAT_RATE', 0.10),
     ],
 
-    /** Payment methods offered at checkout (see docs/PAYMENT.md). Only COD until credentials exist. */
-    'payment_methods' => ['cod'],
 ];

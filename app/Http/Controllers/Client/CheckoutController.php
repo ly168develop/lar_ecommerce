@@ -6,17 +6,20 @@ namespace App\Http\Controllers\Client;
 
 use App\Actions\Client\PlaceOrder;
 use App\Enums\PaymentMethod;
+use App\Exceptions\Payments\GatewayException;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Client\CheckoutRequest;
 use App\Services\Cart\CartService;
 use App\Services\Cart\PriceCalculator;
+use App\Services\Payments\PaymentManager;
+use App\Services\Payments\PaymentService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class CheckoutController extends Controller
 {
-    public function create(Request $request, CartService $carts, PriceCalculator $calculator): View|RedirectResponse
+    public function create(Request $request, CartService $carts, PriceCalculator $calculator, PaymentManager $payments): View|RedirectResponse
     {
         $cart = $carts->find($request->user());
         $summary = $cart ? $calculator->summarize($cart, $request->user()) : null;
@@ -32,11 +35,11 @@ class CheckoutController extends Controller
         return view('client.checkout.create', [
             'summary' => $summary,
             'addresses' => $request->user()->addresses()->orderByDesc('is_default')->orderBy('id')->get(),
-            'methods' => array_map(fn (string $m) => PaymentMethod::from($m), config('shop.payment_methods')),
+            'methods' => $payments->available(),
         ]);
     }
 
-    public function store(CheckoutRequest $request, PlaceOrder $placeOrder): RedirectResponse
+    public function store(CheckoutRequest $request, PlaceOrder $placeOrder, PaymentService $payments): RedirectResponse
     {
         $order = $placeOrder(
             $request->user(),
@@ -48,6 +51,17 @@ class CheckoutController extends Controller
             $request->boolean('save_address') && ! $request->filled('address_id'),
         );
 
-        return redirect()->route('orders.show', $order)->with('status', 'Đặt hàng thành công! Cảm ơn bạn.');
+        // The order exists and stock is held; now start the payment with the chosen gateway.
+        try {
+            $result = $payments->initiate($order->payments()->firstOrFail());
+        } catch (GatewayException) {
+            return redirect()->route('orders.show', $order)->withErrors([
+                'notice' => 'Đơn hàng đã được tạo nhưng chưa thể chuyển tới cổng thanh toán. Bạn có thể thanh toán lại từ trang đơn hàng.',
+            ]);
+        }
+
+        return $result->redirectUrl
+            ? redirect()->away($result->redirectUrl)
+            : redirect()->route('orders.show', $order)->with('status', 'Đặt hàng thành công! Cảm ơn bạn.');
     }
 }

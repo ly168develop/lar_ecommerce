@@ -64,10 +64,31 @@
                     <div class="d-flex justify-content-between fs-5 fw-semibold"><dt>Tổng cộng</dt><dd class="mb-0">{{ \App\Helpers\Money::format($order->grand_total) }}</dd></div>
                     <div class="small text-body-secondary text-end">Đã gồm VAT {{ \App\Helpers\Money::format($order->tax_total) }}</div>
                 </dl>
-                @if ($payment = $order->payments->first())
+                @if ($payment)
                     <p class="small text-body-secondary mt-3 mb-0">Phương thức: {{ $payment->method->label() }}</p>
                 @endif
             </x-ui.card>
+
+            @if ($transferInstructions)
+                <x-ui.card title="Hướng dẫn chuyển khoản" class="mb-3">
+                    <dl class="mb-2">
+                        @foreach ($transferInstructions as $label => $value)
+                            <div class="d-flex justify-content-between gap-2"><dt class="fw-normal text-body-secondary">{{ $label }}</dt><dd class="mb-1 text-end fw-medium">{{ $value }}</dd></div>
+                        @endforeach
+                    </dl>
+                    <p class="small text-body-secondary mb-0">Vui lòng ghi đúng nội dung chuyển khoản. Đơn hàng sẽ được xử lý sau khi chúng tôi nhận được tiền.</p>
+                </x-ui.card>
+            @endif
+
+            @if ($canPayOnline)
+                <x-ui.card title="Thanh toán trực tuyến" class="mb-3">
+                    <p class="small text-body-secondary">Đơn hàng chưa được thanh toán qua {{ $payment->method->label() }}.</p>
+                    <form method="POST" action="{{ route('orders.pay', $order) }}" class="d-grid">
+                        @csrf
+                        <x-ui.button>{{ $payment->status === \App\Enums\PaymentStatus::Failed ? 'Thử thanh toán lại' : 'Thanh toán ngay' }}</x-ui.button>
+                    </form>
+                </x-ui.card>
+            @endif
 
             <x-ui.card title="Giao hàng đến">
                 <div class="fw-medium">{{ $address['recipient_name'] ?? $order->customer_name }}</div>
