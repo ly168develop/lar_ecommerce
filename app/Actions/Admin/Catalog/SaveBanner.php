@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\DB;
 
 class SaveBanner
 {
-    private const FIELDS = ['title', 'link', 'show_caption', 'sort_order', 'starts_at', 'ends_at', 'is_active'];
+    private const FIELDS = ['title', 'eyebrow', 'subtitle', 'button_text', 'accent_text', 'layout', 'text_position', 'link', 'show_caption', 'sort_order', 'starts_at', 'ends_at', 'is_active'];
 
     public function __construct(private readonly AuditLogger $audit, private readonly ImageUploadService $images) {}
 

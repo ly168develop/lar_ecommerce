@@ -15,6 +15,18 @@
 @endpush
 
 @php
+    // Shown when no banner is uploaded (same shape as a Banner, so it goes through the same slide template).
+    $slides = $banners->isNotEmpty() ? $banners : collect([new \App\Models\Banner([
+        'title' => "Thời trang
+lan tỏa phong cách",
+        'eyebrow' => 'Bộ sưu tập mới '.date('Y'),
+        'subtitle' => "Khám phá những xu hướng mới nhất,
+đem đến vẻ đẹp và sự tự tin cho bạn mỗi ngày.",
+        'button_text' => 'Mua ngay',
+        'accent_text' => 'Be yourself, be stylish!',
+        'layout' => 'split_right',
+        'link' => '/products',
+    ])]);
     // Hardcoded until these have a data source: category-circle colours/icons, promo banners, blog teasers.
     $circleStyles = [['bi-person-standing', 'primary'], ['bi-person-standing-dress', 'danger'], ['bi-emoji-smile', 'success'], ['bi-handbag', 'warning'], ['bi-gem', 'info'], ['bi-stars', 'secondary']];
     $blog = [
@@ -28,41 +40,11 @@
     {{-- Hero: uploaded banners when there are any, otherwise the default slide --}}
     <section id="home-banners" class="home-hero carousel slide mb-4" data-bs-ride="false" aria-roledescription="carousel" aria-label="Ưu đãi nổi bật">
         <div class="carousel-inner">
-            @forelse ($banners as $banner)
+            @foreach ($slides as $slide)
                 <div class="carousel-item {{ $loop->first ? 'active' : '' }}" role="group" aria-roledescription="slide" aria-label="{{ $loop->iteration }} / {{ $loop->count }}">
-                    @php($img = '<img src="'.e(\App\Helpers\Media::url($banner->image)).'" alt="'.e($banner->title).'" class="d-block w-100 banner-img"'.($loop->first ? ' fetchpriority="high"' : ' loading="lazy"').'>')
-                    @if ($banner->link && ! $banner->show_caption)
-                        <a href="{{ $banner->link }}" @if (str_starts_with($banner->link, 'http')) rel="noopener" @endif>{!! $img !!}</a>
-                    @else
-                        {!! $img !!}
-                    @endif
-                    @if ($banner->show_caption)
-                        <div class="banner-caption">
-                            <h2 class="hero-title mb-3">{{ $banner->title }}</h2>
-                            @if ($banner->link)
-                                <a href="{{ $banner->link }}" class="btn btn-primary btn-lg" @if (str_starts_with($banner->link, 'http')) rel="noopener" @endif>Mua ngay <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></a>
-                            @endif
-                        </div>
-                    @endif
+                    @include('client._hero-slide', ['banner' => $slide, 'first' => $loop->first])
                 </div>
-            @empty
-                <div class="carousel-item active">
-                    <div class="hero-slide px-4 px-md-5 py-4">
-                        <div class="row align-items-center w-100 g-3">
-                            <div class="col-md-7">
-                                <p class="hero-eyebrow text-uppercase mb-2">Bộ sưu tập mới {{ date('Y') }}</p>
-                                <h1 class="hero-title mb-3">Thời trang<br>lan tỏa phong cách</h1>
-                                <p class="text-body-secondary mb-4">Khám phá những xu hướng mới nhất,<br class="d-none d-md-inline">đem đến vẻ đẹp và sự tự tin cho bạn mỗi ngày.</p>
-                                <x-ui.button :href="route('products.index')" class="btn-lg">Mua ngay <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></x-ui.button>
-                            </div>
-                            <div class="col-md-5 d-none d-md-flex flex-column align-items-center">
-                                <span class="hero-script">Be yourself, be stylish!</span>
-                                <i class="bi bi-handbag hero-art" aria-hidden="true"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            @endforelse
+            @endforeach
         </div>
         @if ($banners->count() > 1)
             <button class="hero-nav prev" type="button" data-bs-target="#home-banners" data-bs-slide="prev"><i class="bi bi-chevron-left" aria-hidden="true"></i><span class="visually-hidden">Ảnh trước</span></button>

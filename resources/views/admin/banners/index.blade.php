@@ -29,7 +29,11 @@
                     <tr>
                         <td>
                             <div class="d-flex align-items-center gap-2">
-                                <img src="{{ \App\Helpers\Media::url($banner->image) }}" alt="" class="rounded" style="width: 6rem; height: 3rem; object-fit: cover">
+                                @if ($banner->image)
+                                    <img src="{{ \App\Helpers\Media::url($banner->image) }}" alt="" class="rounded" style="width: 6rem; height: 3rem; object-fit: cover">
+                                @else
+                                    <span class="rounded bg-body-secondary d-inline-flex align-items-center justify-content-center text-body-secondary" style="width: 6rem; height: 3rem"><i class="bi bi-image" aria-hidden="true"></i></span>
+                                @endif
                                 <div><div class="fw-medium">{{ $banner->title }}</div><div class="small text-body-secondary text-truncate" style="max-width: 16rem">{{ $banner->link }}</div></div>
                             </div>
                         </td>

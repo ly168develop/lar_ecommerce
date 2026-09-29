@@ -102,6 +102,22 @@
         min-height: 20rem;
         display: flex;
         align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+    }
+
+    .hero-text {
+        flex: 1 1 55%;
+    }
+
+    .hero-visual {
+        flex: 1 1 40%;
+    }
+
+    .hero-visual-img {
+        max-width: 100%;
+        max-height: 17rem;
+        object-fit: contain;
     }
 
     .hero-eyebrow {
@@ -469,8 +485,23 @@
     justify-content: center;
     align-items: flex-start;
     padding: 1.5rem 3.5rem;
-    max-width: 60%;
+    width: 60%;
     background: linear-gradient(90deg, rgba(#fff, 0.85), rgba(#fff, 0));
+
+    &--center {
+        align-items: center;
+        text-align: center;
+        left: 20%;
+        background: linear-gradient(90deg, rgba(#fff, 0), rgba(#fff, 0.85), rgba(#fff, 0));
+    }
+
+    &--right {
+        align-items: flex-end;
+        text-align: right;
+        left: auto;
+        right: 0;
+        background: linear-gradient(270deg, rgba(#fff, 0.85), rgba(#fff, 0));
+    }
 
     .hero-title {
         font-size: clamp(1.4rem, 3.5vw, 2.6rem);

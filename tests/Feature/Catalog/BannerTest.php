@@ -92,6 +92,23 @@ class BannerTest extends CatalogTestCase
         $this->get('/')->assertDontSee('banner-caption', false);
     }
 
+    public function test_split_layout_renders_all_text_fields_and_needs_no_image(): void
+    {
+        $data = $this->payload(['layout' => 'split_left', 'eyebrow' => 'Dòng nhỏ', 'subtitle' => 'Mô tả ngắn', 'button_text' => 'Xem ngay', 'accent_text' => 'Viết tay', 'link' => '/products']);
+        unset($data['image']);
+        $this->actingAs($this->admin)->post('/admin/banners', $data)->assertRedirect();
+
+        $this->get('/')->assertSee('Dòng nhỏ')->assertSee('Mô tả ngắn')->assertSee('Xem ngay')->assertSee('Viết tay')->assertSee('flex-md-row-reverse', false);
+    }
+
+    public function test_full_layout_still_requires_an_image_and_layout_is_validated(): void
+    {
+        $data = $this->payload();
+        unset($data['image']);
+        $this->actingAs($this->admin)->post('/admin/banners', $data)->assertSessionHasErrors('image');
+        $this->actingAs($this->admin)->post('/admin/banners', $this->payload(['layout' => 'diagonal']))->assertSessionHasErrors('layout');
+    }
+
     public function test_home_updates_immediately_after_a_banner_change(): void
     {
         $this->get('/')->assertDontSee('alt="Mới"', false);
