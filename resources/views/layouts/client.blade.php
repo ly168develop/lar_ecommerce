@@ -30,10 +30,15 @@
                         @endif
                     </a>
                     <div class="dropdown">
-                        <button class="btn btn-link header-action dropdown-toggle p-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <i class="bi bi-person-circle fs-5 me-1" aria-hidden="true"></i><span class="d-none d-md-inline">{{ auth()->user()->name }}</span>
+                        <button class="btn btn-link header-action p-0" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Tài khoản của {{ auth()->user()->name }}">
+                            <i class="bi bi-person-circle fs-5" aria-hidden="true"></i>
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end">
+                            <li class="px-3 py-2">
+                                <div class="fw-semibold text-truncate" style="max-width: 14rem">{{ auth()->user()->name }}</div>
+                                <div class="small text-body-secondary text-truncate" style="max-width: 14rem">{{ auth()->user()->email }}</div>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item" href="{{ route('account') }}">Tài khoản</a></li>
                             <li><a class="dropdown-item" href="{{ route('orders.index') }}">Đơn hàng của tôi</a></li>
                             <li><a class="dropdown-item" href="{{ route('wishlist.index') }}">Yêu thích</a></li>
