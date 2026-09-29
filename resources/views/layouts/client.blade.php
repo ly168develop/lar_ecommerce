@@ -69,9 +69,7 @@
                         </ul>
                     </div>
                 @else
-                    <a class="header-action d-none d-md-inline" href="{{ route('login') }}">Đăng nhập</a>
-                    <a class="header-action d-none d-md-inline" href="{{ route('register') }}">Đăng ký</a>
-                    <a class="header-action d-md-none" href="{{ route('login') }}" aria-label="Đăng nhập"><i class="bi bi-person fs-5" aria-hidden="true"></i></a>
+                    <a class="header-action" href="{{ route('login') }}" aria-label="Đăng nhập" title="Đăng nhập"><i class="bi bi-person-circle fs-5" aria-hidden="true"></i></a>
                 @endauth
                 <button class="header-action btn btn-link p-0 d-lg-none order-first" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
                         aria-controls="mainNav" aria-expanded="false" aria-label="Mở menu">
