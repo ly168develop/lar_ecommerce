@@ -1,11 +1,43 @@
+// Fixed-ratio frame: every thumbnail has the same height whatever the uploaded image looks like,
+// and the image zooms inside it on hover.
+.img-frame {
+    display: block;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: $light;
+    border-radius: $border-radius-lg;
+}
+
 .product-img {
     display: block;
     width: 100%;
-    aspect-ratio: 1;
+    height: 100%;
     object-fit: cover;
-    background: $light;
-    border-radius: $border-radius-lg;
-    transition: transform 0.2s ease;
+    transition: transform 0.4s ease;
+}
+
+.product-card:hover,
+.tile:hover,
+.cat-card:hover,
+.img-frame:hover {
+    .product-img:not(.product-img-empty) {
+        transform: scale(1.08);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .product-img {
+        transition: none;
+    }
+
+    .product-card:hover,
+    .tile:hover,
+    .cat-card:hover,
+    .img-frame:hover {
+        .product-img:not(.product-img-empty) {
+            transform: none;
+        }
+    }
 }
 
 .product-img-empty {
@@ -17,10 +49,6 @@
 }
 
 .product-card {
-    &:hover .product-img:not(.product-img-empty) {
-        transform: scale(1.015);
-    }
-
     .stretched-link-fix::after {
         content: '';
         position: absolute;
@@ -52,7 +80,7 @@
         border-color: $primary;
     }
 
-    .product-img {
+    .img-frame {
         border-radius: calc(#{$border-radius} - 2px);
     }
 }

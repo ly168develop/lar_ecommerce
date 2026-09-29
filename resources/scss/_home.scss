@@ -265,7 +265,7 @@
     padding: 0.5rem;
     background: #fff;
 
-    .product-img {
+    .img-frame {
         border-radius: $border-radius-sm;
     }
 
@@ -340,11 +340,6 @@
     border-radius: $border-radius;
     padding: 0.6rem 0.4rem;
     height: 100%;
-
-    .product-img {
-        aspect-ratio: 1;
-        background: $light;
-    }
 
     strong {
         display: block;

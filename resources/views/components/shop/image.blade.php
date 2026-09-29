@@ -1,6 +1,7 @@
 {{-- Product image with a neutral placeholder when nothing has been uploaded. --}}
 @props(['path' => null, 'alt' => '', 'thumb' => true, 'priority' => false])
 
+<span class="img-frame">
 @if ($path)
     <img src="{{ \App\Helpers\Media::url($path, $thumb) }}" alt="{{ $alt }}"
          {{ $attributes->class(['product-img']) }}
@@ -11,3 +12,4 @@
         <i class="bi bi-image" aria-hidden="true"></i>
     </div>
 @endif
+</span>
