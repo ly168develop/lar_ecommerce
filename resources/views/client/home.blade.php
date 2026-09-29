@@ -1,14 +1,14 @@
 @extends('layouts.client')
 
 @section('title', 'Trang chủ')
-@section('description', 'Mua sắm trực tuyến tại '.config('app.name').': sản phẩm chọn lọc, giá rõ ràng, giao hàng nhanh.')
+@section('description', \App\Helpers\Settings::get('seo.description'))
 
 @push('head')
-    <x-seo :title="config('app.name')" :description="'Mua sắm trực tuyến tại '.config('app.name').': sản phẩm chọn lọc, giá rõ ràng, giao hàng nhanh.'" :canonical="route('home')" />
+    <x-seo :title="\App\Helpers\Settings::get('store.name')" :description="\App\Helpers\Settings::get('seo.description')" :canonical="route('home')" />
     <script type="application/ld+json">{!! json_encode([
         '@context' => 'https://schema.org',
         '@type' => 'WebSite',
-        'name' => config('app.name'),
+        'name' => \App\Helpers\Settings::get('store.name'),
         'url' => route('home'),
         'potentialAction' => ['@type' => 'SearchAction', 'target' => route('products.index').'?q={search_term_string}', 'query-input' => 'required name=search_term_string'],
     ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) !!}</script>
@@ -37,7 +37,7 @@
     @else
     <section class="hero p-4 p-md-5 mb-5">
         <div class="col-lg-7">
-            <p class="text-primary fw-medium mb-2">Chào mừng đến với {{ config('app.name') }}</p>
+            <p class="text-primary fw-medium mb-2">Chào mừng đến với {{ \App\Helpers\Settings::get('store.name') }}</p>
             <h1 class="display-5 mb-3">Sản phẩm chọn lọc, giá rõ ràng.</h1>
             <p class="lead text-body-secondary mb-4">Khám phá bộ sưu tập mới và những ưu đãi đang diễn ra.</p>
             <x-ui.button :href="route('products.index')" class="btn-lg">Xem tất cả sản phẩm</x-ui.button>

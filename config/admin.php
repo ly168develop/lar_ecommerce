@@ -23,6 +23,7 @@ return [
 
         ['label' => 'Người dùng', 'icon' => 'people', 'route' => 'admin.users.index', 'active' => 'admin.users.*', 'permission' => 'users.view', 'group' => 'Hệ thống'],
         ['label' => 'Vai trò & quyền', 'icon' => 'shield-lock', 'route' => 'admin.roles.index', 'active' => 'admin.roles.*', 'permission' => 'roles.manage'],
+        ['label' => 'Cài đặt', 'icon' => 'gear', 'route' => 'admin.settings.edit', 'active' => 'admin.settings.*', 'permission' => 'settings.view'],
         ['label' => 'Nhật ký hoạt động', 'icon' => 'clock-history', 'route' => 'admin.audit-logs.index', 'active' => 'admin.audit-logs.*', 'permission' => 'audit.view'],
     ],
 ];

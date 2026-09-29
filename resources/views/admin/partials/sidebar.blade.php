@@ -1,4 +1,4 @@
-<a href="{{ route('admin.dashboard') }}" class="brand text-white d-block mb-4 px-2">{{ config('app.name') }}</a>
+<a href="{{ route('admin.dashboard') }}" class="brand text-white d-block mb-4 px-2">{{ \App\Helpers\Settings::get('store.name') }}</a>
 <nav aria-label="Menu quản trị">
     <ul class="nav flex-column gap-1">
         @foreach (config('admin.menu') as $item)

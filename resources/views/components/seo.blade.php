@@ -7,7 +7,7 @@
 @endphp
 
 <link rel="canonical" href="{{ $canonical }}">
-<meta property="og:site_name" content="{{ config('app.name') }}">
+<meta property="og:site_name" content="{{ \App\Helpers\Settings::get('store.name') }}">
 <meta property="og:type" content="{{ $type }}">
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:url" content="{{ $canonical }}">

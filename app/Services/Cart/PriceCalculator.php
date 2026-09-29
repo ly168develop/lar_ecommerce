@@ -13,6 +13,7 @@ use App\Models\Inventory;
 use App\Models\Product;
 use App\Models\User;
 use App\Services\CouponService;
+use App\Services\SettingsService;
 use Illuminate\Support\Collection;
 use Illuminate\Validation\ValidationException;
 
@@ -23,7 +24,7 @@ use Illuminate\Validation\ValidationException;
  */
 class PriceCalculator
 {
-    public function __construct(private readonly CouponService $coupons) {}
+    public function __construct(private readonly CouponService $coupons, private readonly SettingsService $settings) {}
 
     public function summarize(Cart $cart, ?User $user = null): CartSummary
     {
@@ -67,7 +68,7 @@ class PriceCalculator
             return 0;
         }
 
-        return $goods >= (int) config('shop.shipping.free_threshold') ? 0 : (int) config('shop.shipping.flat_rate');
+        return $goods >= $this->settings->int('shipping.free_threshold') ? 0 : $this->settings->int('shipping.flat_rate');
     }
 
     /** @return array{0: ?Coupon, 1: ?string, 2: int} */

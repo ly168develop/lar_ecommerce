@@ -5,7 +5,7 @@
 
 @section('body')
     <header class="container py-4">
-        <a href="{{ route('home') }}" class="brand">{{ config('app.name') }}</a>
+        <a href="{{ route('home') }}" class="brand">{{ \App\Helpers\Settings::get('store.name') }}</a>
     </header>
     <main id="main" class="container flex-grow-1 d-flex justify-content-center align-items-start pb-5">
         <div class="auth-card">

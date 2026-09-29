@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@hasSection('title')@yield('title') · @endif{{ config('app.name') }}</title>
+    <title>@hasSection('title')@yield('title') · @endif{{ \App\Helpers\Settings::get('store.name') }}</title>
     @hasSection('description')
         <meta name="description" content="@yield('description')">
     @endif

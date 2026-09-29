@@ -6,7 +6,7 @@
     <header class="bg-body border-bottom">
         <nav class="navbar navbar-expand-lg" aria-label="Điều hướng chính">
             <div class="container gap-2">
-                <a href="{{ route('home') }}" class="brand navbar-brand me-lg-4">{{ config('app.name') }}</a>
+                <a href="{{ route('home') }}" class="brand navbar-brand me-lg-4">{{ \App\Helpers\Settings::get('store.name') }}</a>
 
                 <div class="d-flex align-items-center gap-1 order-lg-last">
                     <a href="{{ route('wishlist.index') }}" class="btn btn-link text-reset position-relative" aria-label="Yêu thích{{ $wishlistCount ? " ({$wishlistCount} sản phẩm)" : '' }}">
@@ -95,7 +95,12 @@
 
     <footer class="border-top py-4 mt-auto">
         <div class="container small text-body-secondary d-flex flex-wrap justify-content-between gap-2">
-            <span>© {{ date('Y') }} {{ config('app.name') }}</span>
+            <span>© {{ date('Y') }} {{ \App\Helpers\Settings::get('store.name') }}
+                @if ($tagline = \App\Helpers\Settings::get('store.tagline')) · {{ $tagline }}@endif
+            </span>
+            @if ($phone = \App\Helpers\Settings::get('store.phone'))<span><i class="bi bi-telephone me-1" aria-hidden="true"></i><a href="tel:{{ preg_replace('/[^0-9+]/', '', $phone) }}" class="text-reset">{{ $phone }}</a></span>@endif
+            @if ($email = \App\Helpers\Settings::get('store.email'))<span><i class="bi bi-envelope me-1" aria-hidden="true"></i><a href="mailto:{{ $email }}" class="text-reset">{{ $email }}</a></span>@endif
+            @if ($address = \App\Helpers\Settings::get('store.address'))<span><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>{{ $address }}</span>@endif
             <span><a href="{{ route('categories.index') }}" class="text-reset">Danh mục</a> · <a href="{{ route('products.index') }}" class="text-reset">Sản phẩm</a></span>
         </div>
     </footer>

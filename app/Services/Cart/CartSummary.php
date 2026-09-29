@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Services\Cart;
 
 use App\Models\Coupon;
+use App\Services\SettingsService;
 use Illuminate\Support\Collection;
 
 final class CartSummary
@@ -45,7 +46,7 @@ final class CartSummary
 
     public function freeShippingRemaining(): int
     {
-        $threshold = (int) config('shop.shipping.free_threshold');
+        $threshold = app(SettingsService::class)->int('shipping.free_threshold');
         $goods = $this->subtotal - $this->discount;
 
         return $this->shipping > 0 ? max(0, $threshold - $goods) : 0;

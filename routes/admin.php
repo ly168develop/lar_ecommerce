@@ -14,6 +14,7 @@ use App\Http\Controllers\Admin\ProductVariantController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\Admin\RoleController;
+use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\UserStatusController;
 use Illuminate\Support\Facades\Route;
@@ -81,6 +82,10 @@ Route::prefix('admin')
             Route::patch('{review}', 'moderate')->name('moderate');
             Route::delete('{review}', 'destroy')->name('destroy');
         });
+
+        // Store settings: managers may look, only settings.update may save.
+        Route::get('settings', [SettingsController::class, 'edit'])->middleware('can:settings.view')->name('settings.edit');
+        Route::put('settings', [SettingsController::class, 'update'])->middleware('can:settings.update')->name('settings.update');
 
         // Homepage banners.
         Route::prefix('banners')->name('banners.')->controller(BannerController::class)->group(function () {

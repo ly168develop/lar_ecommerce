@@ -1,7 +1,7 @@
 @extends('layouts.client')
 
 @section('title', 'Danh mục')
-@section('description', 'Tất cả danh mục sản phẩm tại '.config('app.name').'.')
+@section('description', 'Tất cả danh mục sản phẩm tại '.\App\Helpers\Settings::get('store.name').'.')
 
 @push('head')
     <x-seo title="Danh mục" :canonical="route('categories.index')" />
