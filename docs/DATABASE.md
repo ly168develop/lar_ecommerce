@@ -1,6 +1,6 @@
-# DATABASE (đề xuất schema — chưa có migration)
+# DATABASE (đã implement ở Phase 1 — migrations trong `database/migrations`)
 
-Quy ước chung: engine InnoDB, `utf8mb4_unicode_ci`, PK `id` bigint unsigned, `created_at/updated_at` mọi bảng (trừ pivot thuần), `deleted_at` ở bảng đánh dấu (SD). Tiền = `bigint unsigned` (đơn vị nhỏ nhất; VND = đồng) — chờ xác nhận. FK mặc định `restrictOnDelete`, trừ khi ghi khác. `*` = unique, `idx` = index.
+Quy ước chung: engine InnoDB, `utf8mb4_unicode_ci`, PK `id` bigint unsigned, `created_at/updated_at` mọi bảng (trừ pivot thuần), `deleted_at` ở bảng đánh dấu (SD). Tiền = `bigint unsigned` (đơn vị nhỏ nhất; VND = đồng). FK mặc định `restrictOnDelete`, trừ khi ghi khác. `*` = unique.
 
 ## 1. Identity & RBAC
 | Bảng | Cột chính | Ghi chú |
@@ -40,11 +40,11 @@ Quy ước chung: engine InnoDB, `utf8mb4_unicode_ci`, PK `id` bigint unsigned, 
 ## 5. Orders & Payments
 | Bảng | Cột chính | Ghi chú |
 |---|---|---|
-| **orders** | code*, user_id FK null, status, payment_status, fulfillment_note, currency, subtotal, discount_total, shipping_total, tax_total, grand_total, coupon_id null, coupon_code null, shipping_address JSON, billing_address JSON null, customer_name/email/phone, note, placed_at, cancelled_at null | idx(user_id, created_at), idx(status, created_at) |
+| **orders** | code*, user_id FK null, status, payment_status, currency, subtotal, discount_total, shipping_total, tax_total, grand_total, coupon_id null, coupon_code null, shipping_address JSON, billing_address JSON null, customer_name/email/phone, note, placed_at, cancelled_at null | idx(user_id, created_at), idx(status, created_at) |
 | **order_items** | order_id FK cascade, product_id null, variant_id null, product_name, sku, options JSON, unit_price, quantity, discount, line_total | snapshot bất biến |
 | **order_status_histories** | order_id FK cascade, from_status null, to_status, note, changed_by FK null | idx(order_id, created_at) |
 | **payments** | order_id FK, method(cod/bank_transfer/vnpay/momo/stripe), status(pending/paid/failed/refunded/partially_refunded), amount, currency, paid_at null | |
-| **payment_transactions** | payment_id FK, type(charge/refund/webhook), provider_ref, amount, status, request JSON, response JSON, idempotency_key*, created_at | log gateway, unique idempotency_key |
+| **payment_transactions** | payment_id FK, type(charge/refund/webhook), provider_ref, amount, status, request JSON, response JSON, idempotency_key* | log gateway, unique idempotency_key |
 
 ## 6. Marketing & Content
 | Bảng | Cột chính |
@@ -57,7 +57,7 @@ Quy ước chung: engine InnoDB, `utf8mb4_unicode_ci`, PK `id` bigint unsigned, 
 ## 7. System
 | Bảng | Cột chính |
 |---|---|
-| **notifications** | chuẩn Laravel (`uuid` id, type, notifiable morph, data JSON, read_at) |
+| **notifications** | chuẩn Laravel (`uuid` id, type, notifiable morph, data, read_at) |
 | **settings** | group, key, value JSON, is_public; unique(group, key) |
 | **audit_logs** | user_id null, action, entity_type, entity_id, old_values JSON, new_values JSON, ip_address, user_agent, created_at; idx(entity_type, entity_id), idx(user_id, created_at) |
 
@@ -68,14 +68,14 @@ Bảng mặc định Laravel giữ nguyên: `password_reset_tokens`, `sessions`,
 - **Snapshot**: `order_items` lưu tên/SKU/giá tại thời điểm mua; xoá mềm sản phẩm không ảnh hưởng đơn cũ.
 - **Idempotency**: webhook/payment dùng `idempotency_key` unique.
 - **Rating**: `products.rating_avg/rating_count` denormalize, cập nhật khi review được duyệt.
-- **Bổ sung sau nếu cần**: `shipping_methods`/`shipping_zones` (Phase 6), `product_attributes` (nếu cần filter theo thuộc tính), `taxes`.
+- **Bổ sung sau nếu cần**: `shipping_methods`/`shipping_zones` (Phase 6), `product_attributes`, `taxes`.
 
-## 9. Ghi ch� implement (Phase 1)
-- `users`: th�m `phone`, `avatar`, `status`, `last_login_at`, `deleted_at` (s?a tr?c ti?p migration g?c v� chua c� d? li?u production).
-- `inventories`: `unique(product_id, variant_id)` **kh�ng** ch?n tr�ng khi `variant_id` l� NULL (h�nh vi MySQL). `InventoryService` ph?i `firstOrCreate` trong transaction + `lockForUpdate`; kh�ng t?o inventory tr?c ti?p b?ng `create`.
-- `products.stock` kh�ng c� c?t ri�ng; t?n = t?ng `inventories.quantity - reserved` (xem INVENTORY.md).
-- C?t `rating_avg/rating_count` v� `coupons.used_count`, kh�ng n?m trong `$fillable`; ch? service c?p nh?t (ch?ng mass assignment).
-- `notifications` theo chu?n Laravel `DatabaseNotification`.
-- `audit_logs` ch? c� `created_at` (append-only).
+## 9. Ghi chú implement (Phase 1)
+- `users`: thêm `phone`, `avatar`, `status`, `last_login_at`, `deleted_at` (sửa trực tiếp migration gốc vì chưa có dữ liệu production).
+- `inventories`: `unique(product_id, variant_id)` **không** chặn trùng khi `variant_id` là NULL (hành vi MySQL). `InventoryService` phải `firstOrCreate` trong transaction + `lockForUpdate`; không tạo inventory trực tiếp bằng `create`.
+- `products.stock` không có cột riêng; tồn = tổng `inventories.quantity - reserved` (xem INVENTORY.md).
+- `rating_avg/rating_count` và `coupons.used_count` không nằm trong `#[Fillable]`; chỉ service cập nhật (chống mass assignment).
+- `audit_logs` chỉ có `created_at` (append-only).
+- Giá trị mặc định của DB (status...) cũng được khai báo trong `$attributes` của model (User, Order, Product, Payment, Review, Category, Brand) để model vừa tạo có đúng trạng thái mà không cần refresh.
 - Enum: `App\Enums\{UserStatus, ActiveStatus, ProductStatus, OrderStatus, PaymentStatus, PaymentMethod, PaymentTransactionType, InventoryTransactionType, CouponType, ReviewStatus}`.
-- Seeder: `RolePermissionSeeder` (roles + permissions, idempotent), `UserSeeder` (ch? non-production).
+- Seeder: `RolePermissionSeeder` (roles + permissions, idempotent), `UserSeeder` (chỉ non-production).
