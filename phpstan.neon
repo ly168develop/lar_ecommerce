@@ -1,0 +1,15 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    paths:
+        - app
+        - database/factories
+        - database/seeders
+        - routes
+    # Level 5 catches undefined methods/properties, wrong argument types and dead code
+    # without demanding full generics on every Eloquent relation. Raise it as the baseline shrinks.
+    level: 5
+    # Models declare their casts in a casts() method (enums, datetimes); let Larastan read the method body.
+    parseModelCastsMethod: true
+    tmpDir: storage/framework/phpstan

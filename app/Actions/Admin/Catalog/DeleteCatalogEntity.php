@@ -8,7 +8,6 @@ use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Product;
 use App\Services\AuditLogger;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -20,7 +19,7 @@ class DeleteCatalogEntity
 {
     public function __construct(private readonly AuditLogger $audit) {}
 
-    public function delete(Model $entity): void
+    public function delete(Category|Brand|Product $entity): void
     {
         match (true) {
             $entity instanceof Category => $this->assertCategoryDeletable($entity),
@@ -34,7 +33,7 @@ class DeleteCatalogEntity
         });
     }
 
-    public function restore(Model $entity): void
+    public function restore(Category|Brand|Product $entity): void
     {
         DB::transaction(function () use ($entity): void {
             // A category whose parent is still in the trash returns to the root.

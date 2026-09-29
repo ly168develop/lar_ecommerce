@@ -6,6 +6,7 @@ namespace App\Services;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Illuminate\Support\Str;
 
 class SlugGenerator
@@ -33,7 +34,7 @@ class SlugGenerator
     {
         $query = $model::query();
         if (in_array(SoftDeletes::class, class_uses_recursive($model), true)) {
-            $query->withTrashed();
+            $query->withoutGlobalScope(SoftDeletingScope::class);
         }
 
         return $query->where('slug', $slug)

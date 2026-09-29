@@ -61,6 +61,7 @@ class ReportController extends Controller
                 ['Sản phẩm', 'SKU', 'Tồn', 'Giữ chỗ', 'Khả dụng', 'Giá trị vốn (VND)', 'Giá trị bán (VND)', 'Tình trạng'],
                 $data['rows']->map(fn ($r) => [$r->name, $r->sku, $r->quantity, $r->reserved, $r->available, $r->cost_value, $r->retail_value, ['ok' => 'Ổn', 'low' => 'Sắp hết', 'out' => 'Hết hàng'][$r->state]]),
             ],
+            default => abort(404),
         };
 
         return $csv->download($name, $headers, $rows);
@@ -83,6 +84,7 @@ class ReportController extends Controller
                 'top' => $this->reports->topCustomers($from, $to, 20),
             ],
             'inventory' => $this->reports->inventory(),
+            default => abort(404),
         };
     }
 

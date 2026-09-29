@@ -64,9 +64,14 @@
         <form method="POST" action="{{ route('admin.products.images.store', $product) }}" enctype="multipart/form-data" class="row g-2 align-items-end">
             @csrf
             <div class="col-md-8">
-                <x-ui.file name="images[]" id="images" label="Tải ảnh lên" hint="Tối đa {{ config('shop.image.max_per_product') }} ảnh mỗi sản phẩm, mỗi ảnh ≤ 2MB (JPG, PNG, WebP)." multiple />
+                <div class="d-flex">
+                    <x-ui.file name="images[]" id="images" label="Tải ảnh lên" hint="Tối đa {{ config('shop.image.max_per_product') }} ảnh mỗi sản phẩm, mỗi ảnh ≤ 2MB (JPG, PNG, WebP)." multiple />
+                    <div class="upload-btn-block">
+                        <x-ui.button>Tải lên</x-ui.button>
+                    </div>
+                </div>
             </div>
-            <div class="col-md-4 mb-3"><x-ui.button>Tải lên</x-ui.button></div>
+            <div class="col-md-4 mb-3"></div>
         </form>
     </x-ui.card>
 

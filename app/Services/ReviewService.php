@@ -115,6 +115,7 @@ class ReviewService
             ->where('product_id', $productId)
             ->where('status', ReviewStatus::Approved->value)
             ->selectRaw('COUNT(*) as total, COALESCE(AVG(rating), 0) as average')
+            ->toBase()
             ->first();
 
         Product::withTrashed()->whereKey($productId)->update([

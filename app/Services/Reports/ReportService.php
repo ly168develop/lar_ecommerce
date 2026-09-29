@@ -131,7 +131,7 @@ class ReportService
     }
 
     /**
-     * @return Collection<int, object{name: string, orders: int, units: int, revenue: int}>
+     * @return Collection<int, CategoryRevenue>
      */
     public function revenueByCategory(CarbonImmutable $from, CarbonImmutable $to): Collection
     {
@@ -149,13 +149,13 @@ class ReportService
             ->groupBy('name')
             ->orderByDesc('revenue')
             ->get()
-            ->map(fn ($r) => (object) ['name' => $r->name, 'orders' => (int) $r->orders, 'units' => (int) $r->units, 'revenue' => (int) $r->revenue]);
+            ->map(fn ($r) => new CategoryRevenue((string) $r->name, (int) $r->orders, (int) $r->units, (int) $r->revenue));
     }
 
     /**
      * Best sellers by units sold (names come from the order snapshot so deleted products still appear).
      *
-     * @return Collection<int, object{name: string, sku: string, units: int, revenue: int}>
+     * @return Collection<int, ProductSales>
      */
     public function topProducts(CarbonImmutable $from, CarbonImmutable $to, int $limit = 10): Collection
     {
@@ -171,7 +171,7 @@ class ReportService
             ->orderByDesc('units')->orderByDesc('revenue')
             ->limit($limit)
             ->get()
-            ->map(fn ($r) => (object) ['name' => $r->name, 'sku' => $r->sku, 'units' => (int) $r->units, 'revenue' => (int) $r->revenue]);
+            ->map(fn ($r) => new ProductSales((string) $r->name, (string) $r->sku, (int) $r->units, (int) $r->revenue));
     }
 
     /**
@@ -228,7 +228,7 @@ class ReportService
     /**
      * Highest-spending customers (paid, valid orders) in the range.
      *
-     * @return Collection<int, object{name: string, email: string, orders: int, spent: int}>
+     * @return Collection<int, CustomerSpend>
      */
     public function topCustomers(CarbonImmutable $from, CarbonImmutable $to, int $limit = 10): Collection
     {
@@ -240,7 +240,7 @@ class ReportService
             ->orderByDesc('spent')
             ->limit($limit)
             ->get()
-            ->map(fn ($r) => (object) ['name' => $r->name, 'email' => $r->email, 'orders' => (int) $r->orders, 'spent' => (int) $r->spent]);
+            ->map(fn ($r) => new CustomerSpend((string) $r->name, (string) $r->email, (int) $r->orders, (int) $r->spent));
     }
 
     /**

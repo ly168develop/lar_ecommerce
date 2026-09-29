@@ -45,7 +45,7 @@ final class CartLine
 
     public function name(): string
     {
-        return $this->product?->name ?? 'Sản phẩm không còn bán';
+        return $this->product->name ?? 'Sản phẩm không còn bán';
     }
 
     public function label(): ?string
@@ -55,7 +55,7 @@ final class CartLine
 
     public function sku(): ?string
     {
-        return $this->variant?->sku ?? $this->product?->sku;
+        return $this->variant->sku ?? $this->product?->sku;
     }
 
     public function issue(): ?string

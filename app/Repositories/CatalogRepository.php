@@ -110,7 +110,12 @@ class CatalogRepository
             ->latest('products.id')->limit($limit)->get();
     }
 
-    /** Eager loads + stock aggregates every product card needs. */
+    /**
+     * Eager loads + stock aggregates every product card needs.
+     *
+     * @param  Builder<Product>  $query
+     * @return Builder<Product>
+     */
     private function listing(Builder $query): Builder
     {
         return $query
@@ -119,7 +124,11 @@ class CatalogRepository
             ->withSum('inventories as stock_reserved', 'reserved');
     }
 
-    /** Accent-insensitive (utf8mb4_unicode_ci) match of every word in name, short description or SKU. */
+    /**
+     * Accent-insensitive (utf8mb4_unicode_ci) match of every word in name, short description or SKU.
+     *
+     * @param  Builder<Product>  $query
+     */
     private function applySearch(Builder $query, string $term): void
     {
         $words = preg_split('/\s+/u', trim((string) preg_replace('/[^\p{L}\p{N}\s.-]/u', ' ', $term)), -1, PREG_SPLIT_NO_EMPTY) ?: [];

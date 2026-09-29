@@ -117,7 +117,7 @@ class PlaceOrder
                 ]);
             }
 
-            $this->deductStock($summary->lines->sortBy(fn (CartLine $l) => [$l->product->id, $l->variant?->id ?? 0])->values(), $order);
+            $this->deductStock($summary->lines->sortBy(fn (CartLine $l) => [$l->product->id, $l->variant->id ?? 0])->values(), $order);
 
             if ($summary->coupon) {
                 CouponUsage::create(['coupon_id' => $summary->coupon->id, 'user_id' => $user->id, 'order_id' => $order->id]);

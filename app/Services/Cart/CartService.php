@@ -84,7 +84,7 @@ class CartService
                 throw ValidationException::withMessages(['notice' => 'Giỏ hàng đã đạt số dòng sản phẩm tối đa.']);
             }
 
-            $wanted = ($item?->quantity ?? 0) + $quantity;
+            $wanted = ($item->quantity ?? 0) + $quantity;
             $final = $this->capQuantity($product, $variant, $wanted);
 
             $unit = $variant ? $variant->effectivePrice($product) : $product->currentPrice();
@@ -174,7 +174,7 @@ class CartService
 
                 $existing = $target->items()->where('product_id', $line->product_id)->where('variant_id', $line->variant_id)->first();
                 try {
-                    $quantity = $this->capQuantity($line->product, $line->variant, ($existing?->quantity ?? 0) + $line->quantity);
+                    $quantity = $this->capQuantity($line->product, $line->variant, ($existing->quantity ?? 0) + $line->quantity);
                 } catch (ValidationException) {
                     continue; // sold out since it was added: drop the line instead of failing the login
                 }
