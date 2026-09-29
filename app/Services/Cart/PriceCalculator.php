@@ -28,7 +28,7 @@ class PriceCalculator
 
     public function summarize(Cart $cart, ?User $user = null): CartSummary
     {
-        $items = $cart->items()->with(['product.category', 'variant'])->orderBy('id')->get();
+        $items = $cart->items()->with(['product.category', 'product.primaryImage', 'variant'])->orderBy('id')->get();
         $stock = $this->stock($items);
 
         $lines = $items->map(function (CartItem $item) use ($stock) {

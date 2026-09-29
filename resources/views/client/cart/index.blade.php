@@ -26,7 +26,7 @@
                             <div class="d-flex gap-3">
                                 @if ($line->product)
                                     <a href="{{ route('products.show', $line->product) }}" class="flex-shrink-0" style="width: 5rem" tabindex="-1" aria-hidden="true">
-                                        <x-shop.image :path="$line->product->primaryImage?->path ?? $line->product->images()->first()?->path" :alt="$line->name()" />
+                                        <x-shop.image :path="$line->product->primaryImage?->path" :alt="$line->name()" />
                                     </a>
                                 @endif
                                 <div class="flex-grow-1">

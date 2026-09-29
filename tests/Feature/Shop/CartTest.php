@@ -25,6 +25,17 @@ class CartTest extends ShopTestCase
         $this->assertNull(Cart::firstOrFail()->user_id);
     }
 
+    public function test_cart_page_with_several_lines_does_not_lazy_load(): void
+    {
+        $a = $this->product(100000, 5);
+        $b = $this->product(200000, 5);
+
+        $this->post("/cart/items", ["product_id" => $a->id, "quantity" => 1]);
+        $this->post("/cart/items", ["product_id" => $b->id, "quantity" => 1]);
+
+        $this->get("/cart")->assertOk()->assertSee($a->name)->assertSee($b->name);
+    }
+
     public function test_adding_same_product_merges_lines(): void
     {
         $product = $this->product(100000, 10);
