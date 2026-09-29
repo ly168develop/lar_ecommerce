@@ -29,6 +29,20 @@
                             <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-danger">{{ $unreadNotifications }}</span>
                         @endif
                     </a>
+                @endauth
+                <a href="{{ route('wishlist.index') }}" class="header-action position-relative" aria-label="Yêu thích{{ $wishlistCount ? " ({$wishlistCount} sản phẩm)" : '' }}">
+                    <i class="bi bi-heart fs-5" aria-hidden="true"></i>
+                    @if ($wishlistCount)
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-primary">{{ $wishlistCount }}</span>
+                    @endif
+                </a>
+                <a href="{{ route('cart.show') }}" class="header-action position-relative" aria-label="Giỏ hàng{{ $cartCount ? " ({$cartCount} sản phẩm)" : '' }}">
+                    <i class="bi bi-cart2 fs-5" aria-hidden="true"></i>
+                    @if ($cartCount)
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-danger">{{ $cartCount }}</span>
+                    @endif
+                </a>
+                @auth
                     <div class="dropdown">
                         <button class="btn btn-link header-action p-0" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Tài khoản của {{ auth()->user()->name }}">
                             <i class="bi bi-person-circle fs-5" aria-hidden="true"></i>
@@ -59,19 +73,7 @@
                     <a class="header-action d-none d-md-inline" href="{{ route('register') }}">Đăng ký</a>
                     <a class="header-action d-md-none" href="{{ route('login') }}" aria-label="Đăng nhập"><i class="bi bi-person fs-5" aria-hidden="true"></i></a>
                 @endauth
-                <a href="{{ route('wishlist.index') }}" class="header-action position-relative" aria-label="Yêu thích{{ $wishlistCount ? " ({$wishlistCount} sản phẩm)" : '' }}">
-                    <i class="bi bi-heart fs-5" aria-hidden="true"></i>
-                    @if ($wishlistCount)
-                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-primary">{{ $wishlistCount }}</span>
-                    @endif
-                </a>
-                <a href="{{ route('cart.show') }}" class="header-action position-relative" aria-label="Giỏ hàng{{ $cartCount ? " ({$cartCount} sản phẩm)" : '' }}">
-                    <i class="bi bi-cart2 fs-5" aria-hidden="true"></i>
-                    @if ($cartCount)
-                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-danger">{{ $cartCount }}</span>
-                    @endif
-                </a>
-                <button class="header-action btn btn-link p-0 d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                <button class="header-action btn btn-link p-0 d-lg-none order-first" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
                         aria-controls="mainNav" aria-expanded="false" aria-label="Mở menu">
                     <i class="bi bi-list fs-2" aria-hidden="true"></i>
                 </button>
