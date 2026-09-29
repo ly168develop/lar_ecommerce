@@ -11,4 +11,15 @@ enum PaymentMethod: string
     case Vnpay = 'vnpay';
     case Momo = 'momo';
     case Stripe = 'stripe';
+
+    public function label(): string
+    {
+        return match ($this) {
+            self::Cod => 'Thanh toán khi nhận hàng (COD)',
+            self::BankTransfer => 'Chuyển khoản ngân hàng',
+            self::Vnpay => 'VNPay',
+            self::Momo => 'MoMo',
+            self::Stripe => 'Thẻ quốc tế (Stripe)',
+        };
+    }
 }

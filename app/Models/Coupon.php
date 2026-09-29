@@ -16,6 +16,9 @@ class Coupon extends Model
 {
     use HasFactory, SoftDeletes;
 
+    /** @var array<string, mixed> */
+    protected $attributes = ['used_count' => 0, 'min_order_total' => 0, 'is_active' => true];
+
     protected function casts(): array
     {
         return [

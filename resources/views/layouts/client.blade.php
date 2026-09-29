@@ -15,6 +15,12 @@
                             <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-primary" style="margin-left:-0.6rem;margin-top:0.6rem">{{ $wishlistCount }}</span>
                         @endif
                     </a>
+                    <a href="{{ route('cart.show') }}" class="btn btn-link text-reset position-relative" aria-label="Giỏ hàng{{ $cartCount ? " ({$cartCount} sản phẩm)" : '' }}">
+                        <i class="bi bi-bag fs-5" aria-hidden="true"></i>
+                        @if ($cartCount)
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-primary" style="margin-left:-0.6rem;margin-top:0.6rem">{{ $cartCount }}</span>
+                        @endif
+                    </a>
                     @auth
                         <div class="dropdown">
                             <button class="btn btn-link text-reset dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -22,6 +28,7 @@
                             </button>
                             <ul class="dropdown-menu dropdown-menu-end">
                                 <li><a class="dropdown-item" href="{{ route('account') }}">Tài khoản</a></li>
+                                <li><a class="dropdown-item" href="{{ route('orders.index') }}">Đơn hàng của tôi</a></li>
                                 <li><a class="dropdown-item" href="{{ route('wishlist.index') }}">Yêu thích</a></li>
                                 @can('admin.access')
                                     <li><a class="dropdown-item" href="{{ route('admin.dashboard') }}">Trang quản trị</a></li>

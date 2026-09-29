@@ -6,7 +6,7 @@
 - [x] Phase 3 — Admin foundation
 - [x] Phase 4 — Product management
 - [x] Phase 5 — Client store
-- [ ] Phase 6 — Cart & checkout
+- [x] Phase 6 — Cart & checkout
 - [ ] Phase 7 — Payment
 - [ ] Phase 8 — Order management
 - [ ] Phase 9 — Reviews
@@ -20,7 +20,7 @@
 ## Việc treo
 - [ ] Factories cho các model (thêm khi cần ở từng phase)
 - [ ] Nhận nguồn Impeccable / Vercel Web Design Guidelines / Browser-Skills
-- [ ] Middleware `verified` cho checkout (Phase 6)
+
 - [ ] Charts doanh thu/đơn/sản phẩm/danh mục trên dashboard (Phase 10, khi có dữ liệu đơn hàng)
 
 - [ ] Audit log cho các thao tác của Phase 4+ (product/category/order/settings) qua `AuditLogger`
@@ -32,3 +32,7 @@
 - [ ] Banner homepage: CRUD admin (`banners.*`) và hiển thị (bảng đã có)
 - [ ] Xem trước sản phẩm nháp cho staff trên storefront
 - [ ] Cân nhắc FULLTEXT / cache menu danh mục ở Phase 11
+- [ ] Sổ địa chỉ trong tài khoản (thêm/sửa/xoá/đặt mặc định); hiện chỉ lưu qua checkout
+- [ ] Worker queue cho email (`php artisan queue:listen`; `composer dev` đã có) — kiểm tra khi triển khai
+- [ ] Phí ship theo vùng/trọng lượng (hiện phí cố định + miễn phí theo ngưỡng)
+- [ ] Coupon: giới hạn theo sản phẩm/danh mục (hiện áp dụng toàn đơn)

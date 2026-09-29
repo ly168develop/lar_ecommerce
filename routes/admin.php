@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AuditLogController;
 use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\CouponController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\InventoryController;
 use App\Http\Controllers\Admin\ProductController;
@@ -53,6 +54,16 @@ Route::prefix('admin')
                 Route::post("{{$param}}/restore", 'restore')->withTrashed()->middleware("can:{$resource}.restore")->name('restore');
             });
         }
+
+        // Coupons (soft delete only; usages stay on past orders).
+        Route::prefix('coupons')->name('coupons.')->controller(CouponController::class)->group(function () {
+            Route::get('/', 'index')->middleware('can:coupons.view')->name('index');
+            Route::get('create', 'create')->middleware('can:coupons.create')->name('create');
+            Route::post('/', 'store')->middleware('can:coupons.create')->name('store');
+            Route::get('{coupon}/edit', 'edit')->middleware('can:coupons.update')->name('edit');
+            Route::put('{coupon}', 'update')->middleware('can:coupons.update')->name('update');
+            Route::delete('{coupon}', 'destroy')->middleware('can:coupons.delete')->name('destroy');
+        });
 
         // Product images & variants (need products.update; children are scoped to their product).
         Route::scopeBindings()->middleware('can:products.update')->prefix('products/{product}')->name('products.')->group(function () {

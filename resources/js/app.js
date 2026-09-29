@@ -33,7 +33,7 @@ document.querySelectorAll('[data-gallery-src]').forEach((thumb) => {
 });
 
 // Product page: choosing a variant swaps price, stock message and SKU using server-rendered <template>s.
-document.querySelectorAll('#variant-picker input[name="variant"]').forEach((radio) => {
+document.querySelectorAll('#variant-picker input[name="variant_id"]').forEach((radio) => {
     radio.addEventListener('change', () => {
         const price = document.querySelector(`template[data-price-for="${radio.value}"]`);
         const stock = document.querySelector(`template[data-stock-for="${radio.value}"]`);

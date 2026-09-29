@@ -4,9 +4,13 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Listeners\MergeGuestCart;
 use App\Models\Category;
 use App\Models\User;
+use App\Services\Cart\CartService;
+use Illuminate\Auth\Events\Login;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -23,7 +27,9 @@ class AppServiceProvider extends ServiceProvider
     {
         Paginator::useBootstrapFive();
 
-        // Storefront chrome: category navigation and the wishlist badge.
+        Event::listen(Login::class, MergeGuestCart::class);
+
+        // Storefront chrome: category navigation, wishlist and cart badges.
         View::composer('layouts.client', function ($view): void {
             $categories = Category::active()->orderBy('sort_order')->orderBy('name')->get(['id', 'parent_id', 'name', 'slug']);
             $children = $categories->whereNotNull('parent_id')->groupBy('parent_id');
@@ -32,6 +38,7 @@ class AppServiceProvider extends ServiceProvider
                 'navCategories' => $categories->whereNull('parent_id')->values()
                     ->each(fn (Category $c) => $c->setRelation('children', $children->get($c->id, collect()))),
                 'wishlistCount' => auth()->user()?->wishlist?->items()->count() ?? 0,
+                'cartCount' => app(CartService::class)->count(auth()->user()),
             ]);
         });
 

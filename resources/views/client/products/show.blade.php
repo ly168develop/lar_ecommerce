@@ -84,6 +84,9 @@
                 <p>{{ $product->short_description }}</p>
             @endif
 
+            <form method="POST" action="{{ route('cart.store') }}" class="mb-3" novalidate>
+                @csrf
+                <input type="hidden" name="product_id" value="{{ $product->id }}">
             @if ($useVariants)
                 <fieldset class="mb-3" id="variant-picker">
                     <legend class="form-label fs-6">Lựa chọn</legend>
@@ -91,7 +94,7 @@
                         @foreach ($variants as $variant)
                             @php($vAvailable = $variant->inventory?->available() ?? 0)
                             <div>
-                                <input type="radio" class="btn-check" name="variant" id="variant-{{ $variant->id }}" value="{{ $variant->id }}"
+                                <input type="radio" class="btn-check" name="variant_id" id="variant-{{ $variant->id }}" value="{{ $variant->id }}"
                                        autocomplete="off" @checked($selected?->is($variant)) @disabled($vAvailable <= 0)
                                        data-sku="{{ $variant->sku }}">
                                 <label class="btn btn-outline-secondary" for="variant-{{ $variant->id }}">{{ $variant->name }}@if ($vAvailable <= 0) <span class="visually-hidden">(hết hàng)</span>@endif</label>
@@ -104,6 +107,17 @@
                     </div>
                 </fieldset>
             @endif
+
+                @error('notice')<div class="text-danger small mb-2">{{ $message }}</div>@enderror
+                <div class="d-flex flex-wrap align-items-end gap-2">
+                    <div>
+                        <label for="quantity" class="form-label small mb-1">Số lượng</label>
+                        <input id="quantity" name="quantity" type="number" min="1" max="{{ config('shop.cart.max_quantity_per_line') }}" value="1"
+                               inputmode="numeric" class="form-control" style="width: 6rem" @disabled($available <= 0)>
+                    </div>
+                    <x-ui.button class="btn-lg" :disabled="$available <= 0"><i class="bi bi-bag-plus me-1" aria-hidden="true"></i>Thêm vào giỏ</x-ui.button>
+                </div>
+            </form>
 
             <div class="d-flex align-items-center gap-3 mb-4">
                 <x-shop.wishlist-button :product="$product" :active="$inWishlist" />

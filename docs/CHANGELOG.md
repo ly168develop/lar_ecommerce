@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Phase 6 — Cart & Checkout
+- Giỏ hàng cho khách và thành viên (gộp khi đăng nhập/đăng ký), tính giá/giảm giá/ship/VAT hoàn toàn ở server (`PriceCalculator`), cảnh báo giá đổi/hết hàng/không còn bán.
+- Mã giảm giá (kiểm tra hiệu lực, giới hạn, tối thiểu) + admin CRUD `/admin/coupons`.
+- Checkout trong một transaction: khoá tồn kho, snapshot đơn hàng, coupon usage, payment COD, lịch sử trạng thái, email xác nhận; yêu cầu email đã xác minh.
+- Đơn hàng phía khách (`/orders`), lệnh `carts:prune`.
+
 ### Phase 5 — Client Store
 - Trang chủ, danh sách sản phẩm (tìm kiếm, lọc thương hiệu/giá/còn hàng, sắp xếp, phân trang), danh mục (gồm con), chi tiết sản phẩm (gallery, biến thể, tồn kho, liên quan), wishlist.
 - Quy tắc hiển thị: chỉ sản phẩm active trong danh mục active.

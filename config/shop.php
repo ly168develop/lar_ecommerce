@@ -17,4 +17,32 @@ return [
     ],
 
     'category_max_depth' => 3,
+
+    'currency' => 'VND',
+
+    'cart' => [
+        'max_quantity_per_line' => 20,
+        'max_lines' => 50,
+        'guest_cart_days' => 30,
+    ],
+
+    /*
+    | Flat-rate shipping, free above the threshold (amounts in VND, after discount).
+    | Zones / weight based rates are a later extension (see docs/ORDER_FLOW.md).
+    */
+    'shipping' => [
+        'flat_rate' => (int) env('SHOP_SHIPPING_FLAT_RATE', 30000),
+        'free_threshold' => (int) env('SHOP_SHIPPING_FREE_THRESHOLD', 500000),
+    ],
+
+    /*
+    | Prices already include VAT. `tax_total` on an order is the VAT portion contained in the
+    | payable amount; it is informational and never added on top.
+    */
+    'tax' => [
+        'rate' => (float) env('SHOP_VAT_RATE', 0.10),
+    ],
+
+    /** Payment methods offered at checkout (see docs/PAYMENT.md). Only COD until credentials exist. */
+    'payment_methods' => ['cod'],
 ];
