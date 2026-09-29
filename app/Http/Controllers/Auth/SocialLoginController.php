@@ -20,7 +20,14 @@ class SocialLoginController extends Controller
     {
         abort_unless(SocialProviders::enabled($provider), 404);
 
-        return Socialite::driver($provider)->redirect();
+        $driver = Socialite::driver($provider);
+
+        // If someone once declined the email permission, Facebook will not ask again unless told to re-request it.
+        if ($provider === 'facebook') {
+            $driver->with(['auth_type' => 'rerequest']);
+        }
+
+        return $driver->redirect();
     }
 
     public function callback(Request $request, string $provider, ResolveSocialUser $resolve): RedirectResponse

@@ -65,6 +65,11 @@ class SocialLoginTest extends TestCase
             ->assertRedirectContains('accounts.google.com');
     }
 
+    public function test_facebook_redirect_re_requests_a_declined_email_permission(): void
+    {
+        $this->get('/auth/facebook/redirect')->assertRedirectContains('facebook.com')->assertRedirectContains('auth_type=rerequest')->assertRedirectContains('scope=email');
+    }
+
     public function test_new_visitor_gets_a_verified_customer_account_and_is_signed_in(): void
     {
         $this->fakeProvider('google', 'g-1', 'New.Person@Example.com');
