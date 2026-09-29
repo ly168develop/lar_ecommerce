@@ -25,29 +25,6 @@
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .product-img {
-        transition: none;
-    }
-
-    .product-card:hover,
-    .tile:hover,
-    .cat-card:hover,
-    .img-frame:hover {
-        .product-img:not(.product-img-empty) {
-            transform: none;
-        }
-    }
-}
-
-.product-img-empty {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 2.5rem;
-    color: rgba($dark, 0.25);
-}
-
 .product-card {
     .stretched-link-fix::after {
         content: '';
