@@ -38,7 +38,7 @@ lan tỏa phong cách",
 
 @section('content')
     {{-- Hero: uploaded banners when there are any, otherwise the default slide --}}
-    <section id="home-banners" class="home-hero carousel slide mb-4" data-bs-ride="false" aria-roledescription="carousel" aria-label="Ưu đãi nổi bật">
+    <section id="home-banners" class="home-hero carousel slide home-section" data-bs-ride="false" aria-roledescription="carousel" aria-label="Ưu đãi nổi bật">
         <div class="carousel-inner">
             @foreach ($slides as $slide)
                 <div class="carousel-item {{ $loop->first ? 'active' : '' }}" role="group" aria-roledescription="slide" aria-label="{{ $loop->iteration }} / {{ $loop->count }}">
@@ -54,7 +54,7 @@ lan tỏa phong cách",
 
     {{-- Category circles --}}
     @if ($categories->isNotEmpty())
-        <section class="mb-4" aria-label="Danh mục nổi bật">
+        <section class="home-section" aria-label="Danh mục nổi bật">
             <div class="row g-3">
                 @foreach ($categories as $category)
                     @php([$icon, $tone] = $circleStyles[$loop->index % count($circleStyles)])
@@ -73,7 +73,7 @@ lan tỏa phong cách",
     @endif
 
     {{-- Promo banners (hardcoded) --}}
-    <section class="mb-4" aria-label="Khuyến mãi">
+    <section class="home-section" aria-label="Khuyến mãi">
         <div class="row g-3">
             <div class="col-md-4">
                 <a href="{{ route('products.index') }}" class="promo promo-sale">
@@ -103,46 +103,44 @@ lan tỏa phong cách",
         </div>
     </section>
 
-    {{-- Sale + featured --}}
-    @if ($onSale->isNotEmpty() || $featured->isNotEmpty())
-        <div class="row g-3 mb-4">
-            @foreach ([
-                ['id' => 'home-sale', 'title' => 'Sản phẩm SALE', 'icon' => 'bi-fire text-danger', 'items' => $onSale],
-                ['id' => 'home-featured', 'title' => 'Sản phẩm nổi bật', 'icon' => 'bi-star-fill text-warning', 'items' => $featured],
-            ] as $block)
-                @if ($block['items']->isNotEmpty())
-                    <section class="col-lg-6" aria-labelledby="{{ $block['id'] }}">
-                        <div class="section-head">
-                            <h2 id="{{ $block['id'] }}"><i class="bi {{ $block['icon'] }}" aria-hidden="true"></i>{{ $block['title'] }}</h2>
-                            <a href="{{ route('products.index') }}">Xem tất cả <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-                        </div>
-                        <div class="row row-cols-2 row-cols-md-4 g-2">
-                            @foreach ($block['items'] as $product)
-                                <div class="col"><x-shop.tile :product="$product" /></div>
-                            @endforeach
-                        </div>
-                    </section>
-                @endif
-            @endforeach
-        </div>
-    @endif
+    {{-- Sale, then featured: one full-width row of four each --}}
+    @foreach ([
+        ['id' => 'home-sale', 'title' => 'Sản phẩm SALE', 'sub' => 'Giá tốt trong thời gian có hạn', 'icon' => 'bi-fire text-danger', 'items' => $onSale],
+        ['id' => 'home-featured', 'title' => 'Sản phẩm nổi bật', 'sub' => 'Được chọn lọc dành riêng cho bạn', 'icon' => 'bi-star-fill text-warning', 'items' => $featured],
+    ] as $block)
+        @if ($block['items']->isNotEmpty())
+            <section class="home-section" aria-labelledby="{{ $block['id'] }}">
+                <div class="section-head">
+                    <div>
+                        <h2 id="{{ $block['id'] }}"><i class="bi {{ $block['icon'] }}" aria-hidden="true"></i>{{ $block['title'] }}</h2>
+                        <p class="section-sub">{{ $block['sub'] }}</p>
+                    </div>
+                    <a href="{{ route('products.index') }}">Xem tất cả <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                </div>
+                <div class="row row-cols-2 row-cols-md-4 g-3">
+                    @foreach ($block['items'] as $product)
+                        <div class="col"><x-shop.tile :product="$product" /></div>
+                    @endforeach
+                </div>
+            </section>
+        @endif
+    @endforeach
 
-    {{-- Best sellers + side banner --}}
+    {{-- Best sellers on a tinted band, with one promo card as the last cell --}}
     @if ($bestSellers->isNotEmpty())
-        <section class="mb-4" aria-labelledby="home-best">
+        <section class="home-section home-band" aria-labelledby="home-best">
             <div class="section-head">
-                <h2 id="home-best"><i class="bi bi-trophy-fill text-warning" aria-hidden="true"></i>Sản phẩm bán chạy</h2>
+                <div>
+                    <h2 id="home-best"><i class="bi bi-trophy-fill text-warning" aria-hidden="true"></i>Sản phẩm bán chạy</h2>
+                    <p class="section-sub">Được khách hàng lựa chọn nhiều nhất</p>
+                </div>
                 <a href="{{ route('products.index') }}">Xem tất cả <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
             </div>
-            <div class="row g-3">
-                <div class="col-lg-9">
-                    <div class="row row-cols-2 row-cols-md-3 row-cols-xl-5 g-2">
-                        @foreach ($bestSellers as $product)
-                            <div class="col"><x-shop.tile :product="$product" :rank="$loop->iteration" /></div>
-                        @endforeach
-                    </div>
-                </div>
-                <div class="col-lg-3">
+            <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3">
+                @foreach ($bestSellers->take(4) as $product)
+                    <div class="col"><x-shop.tile :product="$product" :rank="$loop->iteration" /></div>
+                @endforeach
+                <div class="col d-none d-md-block">
                     <a href="{{ route('products.index') }}" class="promo promo-side d-flex flex-column justify-content-center">
                         <div class="promo-title">Phong cách<br>cho mọi<br>cá tính</div>
                         <span class="btn btn-light btn-sm mt-3 align-self-start text-primary">Khám phá <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
@@ -155,12 +153,15 @@ lan tỏa phong cách",
 
     {{-- Popular categories --}}
     @if ($popularCategories->isNotEmpty())
-        <section class="mb-4" aria-labelledby="home-categories">
+        <section class="home-section" aria-labelledby="home-categories">
             <div class="section-head">
-                <h2 id="home-categories"><i class="bi bi-grid text-primary" aria-hidden="true"></i>Danh mục sản phẩm</h2>
-                <a href="{{ route('categories.index') }}">Xem tất cả danh mục <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                <div>
+                    <h2 id="home-categories"><i class="bi bi-grid text-primary" aria-hidden="true"></i>Danh mục sản phẩm</h2>
+                    <p class="section-sub">Tìm nhanh theo nhu cầu của bạn</p>
+                </div>
+                <a href="{{ route('categories.index') }}">Tất cả danh mục <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
             </div>
-            <div class="row row-cols-2 row-cols-md-4 row-cols-lg-8 g-2">
+            <div class="row row-cols-2 row-cols-md-4 row-cols-xl-8 g-3">
                 @foreach ($popularCategories as $category)
                     <div class="col">
                         <a href="{{ route('categories.show', $category) }}" class="cat-card">
@@ -174,55 +175,60 @@ lan tỏa phong cách",
         </section>
     @endif
 
-    {{-- Reviews (real, approved) + blog (hardcoded) --}}
-    <div class="row g-4 mb-4">
-        @if ($reviews->isNotEmpty())
-            <section class="col-lg-6" aria-labelledby="home-reviews">
-                <div class="section-head">
-                    <h2 id="home-reviews"><i class="bi bi-chat-quote-fill text-primary" aria-hidden="true"></i>Đánh giá khách hàng</h2>
-                </div>
-                <div class="row row-cols-1 row-cols-md-3 g-2">
-                    @foreach ($reviews as $review)
-                        <div class="col">
-                            <div class="review-card">
-                                <div class="d-flex align-items-center gap-2 mb-2">
-                                    <span class="avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr($review->displayName(), 0, 1)) }}</span>
-                                    <div>
-                                        <strong>{{ $review->displayName() }}</strong>
-                                        <div><x-shop.stars :value="$review->rating" class="small" /></div>
-                                    </div>
-                                </div>
-                                <p class="mb-2">{{ \Illuminate\Support\Str::limit($review->body ?: $review->title, 90) }}</p>
-                                <a href="{{ route('products.show', $review->product) }}" class="small text-body-secondary text-decoration-none">{{ $review->product->name }} · {{ $review->created_at->format('d/m/Y') }}</a>
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
-            </section>
-        @endif
-
-        <section class="{{ $reviews->isNotEmpty() ? 'col-lg-6' : 'col-12' }}" id="home-blog" aria-labelledby="home-blog-title">
+    {{-- Reviews (real, approved) on a tinted band --}}
+    @if ($reviews->isNotEmpty())
+        <section class="home-section home-band" aria-labelledby="home-reviews">
             <div class="section-head">
-                <h2 id="home-blog-title"><i class="bi bi-newspaper text-primary" aria-hidden="true"></i>Tin tức &amp; Blog</h2>
+                <div>
+                    <h2 id="home-reviews"><i class="bi bi-chat-quote-fill text-primary" aria-hidden="true"></i>Đánh giá khách hàng</h2>
+                    <p class="section-sub">Phản hồi thật từ những người đã mua hàng</p>
+                </div>
             </div>
-            <div class="row row-cols-1 row-cols-md-3 g-2">
-                @foreach ($blog as [$title, $date, $icon, $color])
+            <div class="row row-cols-1 row-cols-md-3 g-3">
+                @foreach ($reviews as $review)
                     <div class="col">
-                        <div class="blog-card">
-                            <div class="blog-thumb {{ $color }}"><i class="bi {{ $icon }}" aria-hidden="true"></i></div>
-                            <div class="p-2">
-                                <strong class="d-block">{{ $title }}</strong>
-                                <span class="text-body-secondary">{{ $date }}</span>
+                        <div class="review-card">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <span class="avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr($review->displayName(), 0, 1)) }}</span>
+                                <div>
+                                    <strong>{{ $review->displayName() }}</strong>
+                                    <div><x-shop.stars :value="$review->rating" class="small" /></div>
+                                </div>
                             </div>
+                            <p class="mb-2">{{ \Illuminate\Support\Str::limit($review->body ?: $review->title, 120) }}</p>
+                            <a href="{{ route('products.show', $review->product) }}" class="small text-body-secondary text-decoration-none">{{ $review->product->name }} · {{ $review->created_at->format('d/m/Y') }}</a>
                         </div>
                     </div>
                 @endforeach
             </div>
         </section>
-    </div>
+    @endif
+
+    {{-- Blog (hardcoded) --}}
+    <section class="home-section" id="home-blog" aria-labelledby="home-blog-title">
+        <div class="section-head">
+            <div>
+                <h2 id="home-blog-title"><i class="bi bi-newspaper text-primary" aria-hidden="true"></i>Tin tức &amp; Blog</h2>
+                <p class="section-sub">Cảm hứng và mẹo phối đồ mới mỗi tuần</p>
+            </div>
+        </div>
+        <div class="row row-cols-1 row-cols-md-3 g-3">
+            @foreach ($blog as [$title, $date, $icon, $color])
+                <div class="col">
+                    <div class="blog-card">
+                        <div class="blog-thumb {{ $color }}"><i class="bi {{ $icon }}" aria-hidden="true"></i></div>
+                        <div class="p-3">
+                            <strong class="d-block mb-1">{{ $title }}</strong>
+                            <span class="text-body-secondary">{{ $date }}</span>
+                        </div>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </section>
 
     {{-- Newsletter (hardcoded, not wired to a mailing list yet) --}}
-    <section class="newsletter mb-2" aria-labelledby="home-newsletter">
+    <section class="newsletter" aria-labelledby="home-newsletter">
         <div class="row align-items-center g-3">
             <div class="col-lg-6 d-flex align-items-center gap-3">
                 <i class="bi bi-envelope-paper fs-1 text-primary" aria-hidden="true"></i>
