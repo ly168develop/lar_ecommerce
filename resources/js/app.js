@@ -5,6 +5,17 @@ import * as bootstrap from 'bootstrap';
 
 window.bootstrap = bootstrap;
 
+// Desktop nav: dropdowns open on hover (CSS), so a click on the parent link should just follow it.
+// Below lg the same link keeps toggling the submenu inside the collapsed menu.
+const desktopNav = window.matchMedia('(min-width: 992px)');
+document.querySelectorAll('.site-nav .dropdown-toggle').forEach((link) => {
+    link.addEventListener('click', (event) => {
+        if (desktopNav.matches) {
+            event.stopPropagation(); // keep Bootstrap's toggle handler out; default navigation proceeds
+        }
+    });
+});
+
 // Prevent double submits: disable the submit button and show a busy state.
 document.addEventListener('submit', (event) => {
     const form = event.target;

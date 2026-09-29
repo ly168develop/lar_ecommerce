@@ -59,11 +59,60 @@
         }
     }
 
+    // Desktop: submenu fades and slides in on hover or keyboard focus.
+    @include media-breakpoint-up(lg) {
+        .dropdown-menu {
+            display: block;
+            margin-top: 0;
+            border-radius: $border-radius;
+            border-color: $border-color;
+            box-shadow: 0 0.75rem 1.5rem rgba($dark, 0.1);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(0.5rem);
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+        }
+
+        .dropdown:hover > .dropdown-menu,
+        .dropdown:focus-within > .dropdown-menu,
+        .dropdown-menu.show {
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+            pointer-events: auto;
+            transition-delay: 0s;
+        }
+
+        .dropdown:hover > .dropdown-toggle::after {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-toggle::after {
+            transition: transform 0.2s ease;
+        }
+    }
+
+    // Mobile: the menu is a stacked list with dividers.
     @include media-breakpoint-down(lg) {
+        .navbar-nav {
+            padding-bottom: 0.5rem;
+        }
+
         .nav-link {
-            padding: 0.5rem 0;
+            padding: 0.75rem 0;
             margin-inline: 0;
-            border-bottom: 0;
+            border-bottom: 1px solid $border-color;
+        }
+
+        .dropdown-menu {
+            border: 0;
+            background: $light;
+            margin-bottom: 0.25rem;
+        }
+
+        .dropdown-item {
+            padding-block: 0.6rem;
         }
     }
 }
@@ -560,4 +609,85 @@
 
 .newsletter {
     margin-bottom: 0.5rem;
+}
+
+.site-header.sticky-top {
+    z-index: 1030;
+}
+
+// Phones
+@include media-breakpoint-down(md) {
+    .header-search {
+        max-width: none;
+    }
+
+    .home-hero {
+        border-radius: $border-radius-lg;
+
+        .hero-slide {
+            min-height: 0;
+            padding-block: 2rem !important;
+        }
+    }
+
+    .hero-nav {
+        width: 2rem;
+        height: 2rem;
+
+        &.prev {
+            left: 0.4rem;
+        }
+
+        &.next {
+            right: 0.4rem;
+        }
+    }
+
+    .banner-caption {
+        width: 100%;
+        padding: 1rem 1.25rem;
+        left: 0;
+        right: 0;
+        background: linear-gradient(90deg, rgba(#fff, 0.9), rgba(#fff, 0.5));
+
+        .hero-title {
+            font-size: 1.3rem;
+        }
+    }
+
+    .home-section {
+        margin-bottom: 2.5rem;
+    }
+
+    .home-band {
+        padding-block: 1.5rem;
+    }
+
+    .section-head h2 {
+        font-size: 1.15rem;
+    }
+
+    .promo {
+        min-height: 8rem;
+    }
+
+    .newsletter {
+        padding: 1rem;
+    }
+}
+
+// Same exemption as the thumbnail zoom: Bootstrap's reduced-motion reset (`* { transition: none !important }`)
+// would otherwise make the submenu pop in without its fade.
+@media (prefers-reduced-motion: reduce) {
+    @include media-breakpoint-up(lg) {
+        .site-nav .dropdown-menu {
+            transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s !important;
+        }
+
+        .site-nav .dropdown:hover > .dropdown-menu,
+        .site-nav .dropdown:focus-within > .dropdown-menu,
+        .site-nav .dropdown-menu.show {
+            transition-delay: 0s !important;
+        }
+    }
 }

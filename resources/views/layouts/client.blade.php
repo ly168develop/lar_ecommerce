@@ -11,7 +11,7 @@
         </div>
     </div>
 
-    <header class="site-header">
+    <header class="site-header sticky-top">
         <div class="container py-2 d-flex flex-wrap align-items-center gap-2 gap-lg-4">
             <a href="{{ route('home') }}" class="brand">{{ \App\Helpers\Settings::get('store.name') }}</a>
 
@@ -66,9 +66,9 @@
                         <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-danger">{{ $cartCount }}</span>
                     @endif
                 </a>
-                <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                <button class="header-action btn btn-link p-0 d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
                         aria-controls="mainNav" aria-expanded="false" aria-label="Mở menu">
-                    <span class="navbar-toggler-icon"></span>
+                    <i class="bi bi-list fs-2" aria-hidden="true"></i>
                 </button>
             </div>
         </div>
