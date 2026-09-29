@@ -15,7 +15,7 @@
         <ol>
             <li>
                 Gửi email
-                @if ($email)đến <a href="mailto:{{ $email }}?subject=Yêu cầu xoá dữ liệu">{{ $email }}</a>@else đến địa chỉ liên hệ của cửa hàng @endif
+                @if ($email)đến <a href="mailto:{{ $email }}?subject=Yêu cầu xoá dữ liệu">{{ $email }}</a>@else đến địa chỉ liên hệ của cửa hàng@endif
                 với tiêu đề "Yêu cầu xoá dữ liệu", từ chính địa chỉ email đã dùng để đăng ký (hoặc đăng nhập bằng Google/Facebook).
             </li>
             <li>Chúng tôi sẽ xác nhận danh tính của bạn qua email đó.</li>
