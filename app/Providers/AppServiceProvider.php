@@ -9,9 +9,12 @@ use App\Models\Category;
 use App\Models\User;
 use App\Services\Cart\CartService;
 use Illuminate\Auth\Events\Login;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
@@ -23,9 +26,32 @@ class AppServiceProvider extends ServiceProvider
         //
     }
 
+    /**
+     * Named limiters, one counter each. (Unnamed `throttle:N,M` middleware share a single
+     * per-user counter across routes, which would let cart activity lock a customer out of checkout.)
+     */
+    private function configureRateLimiting(): void
+    {
+        $perUser = fn (int $perMinute) => fn (Request $request) => Limit::perMinute($perMinute)->by($request->user()?->getAuthIdentifier() ?: $request->ip());
+        $perIp = fn (int $perMinute) => fn (Request $request) => Limit::perMinute($perMinute)->by($request->ip());
+
+        RateLimiter::for('cart', $perUser(60));
+        RateLimiter::for('coupon', $perUser(20));
+        RateLimiter::for('checkout', $perUser(10));
+        RateLimiter::for('order-pay', $perUser(10));
+        RateLimiter::for('order-cancel', $perUser(10));
+        RateLimiter::for('payment-return', $perIp(60));
+        RateLimiter::for('webhooks', $perIp(120));
+        RateLimiter::for('register', $perIp(6));
+        RateLimiter::for('password-link', $perIp(6));
+        RateLimiter::for('verification', $perUser(6));
+    }
+
     public function boot(): void
     {
         Paginator::useBootstrapFive();
+
+        $this->configureRateLimiting();
 
         Event::listen(Login::class, MergeGuestCart::class);
 
@@ -38,6 +64,7 @@ class AppServiceProvider extends ServiceProvider
                 'navCategories' => $categories->whereNull('parent_id')->values()
                     ->each(fn (Category $c) => $c->setRelation('children', $children->get($c->id, collect()))),
                 'wishlistCount' => auth()->user()?->wishlist?->items()->count() ?? 0,
+                'unreadNotifications' => auth()->user()?->unreadNotifications()->count() ?? 0,
                 'cartCount' => app(CartService::class)->count(auth()->user()),
             ]);
         });

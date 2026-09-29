@@ -18,7 +18,7 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
         then: function () {
-            Route::middleware('throttle:120,1')->group(__DIR__.'/../routes/webhooks.php');
+            Route::middleware('throttle:webhooks')->group(__DIR__.'/../routes/webhooks.php');
         },
     )
     ->withMiddleware(function (Middleware $middleware): void {

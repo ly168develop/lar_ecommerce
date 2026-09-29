@@ -10,7 +10,8 @@ return [
     'menu' => [
         ['label' => 'Tổng quan', 'icon' => 'speedometer2', 'route' => 'admin.dashboard', 'active' => 'admin.dashboard', 'permission' => 'dashboard.view'],
 
-        ['label' => 'Sản phẩm', 'icon' => 'box-seam', 'route' => 'admin.products.index', 'active' => 'admin.products.*', 'permission' => 'products.view', 'group' => 'Cửa hàng'],
+        ['label' => 'Đơn hàng', 'icon' => 'receipt', 'route' => 'admin.orders.index', 'active' => 'admin.orders.*', 'permission' => 'orders.view', 'group' => 'Cửa hàng'],
+        ['label' => 'Sản phẩm', 'icon' => 'box-seam', 'route' => 'admin.products.index', 'active' => 'admin.products.*', 'permission' => 'products.view'],
         ['label' => 'Danh mục', 'icon' => 'diagram-3', 'route' => 'admin.categories.index', 'active' => 'admin.categories.*', 'permission' => 'categories.view'],
         ['label' => 'Thương hiệu', 'icon' => 'award', 'route' => 'admin.brands.index', 'active' => 'admin.brands.*', 'permission' => 'brands.view'],
         ['label' => 'Tồn kho', 'icon' => 'boxes', 'route' => 'admin.inventory.index', 'active' => 'admin.inventory.*', 'permission' => 'inventory.view'],

@@ -116,7 +116,7 @@ class OfflineMethodsTest extends PaymentTestCase
         $middleware = Route::getRoutes()->getByName('webhooks.payments')->gatherMiddleware();
 
         $this->assertNotContains('web', $middleware);
-        $this->assertContains('throttle:120,1', $middleware);
+        $this->assertContains('throttle:webhooks', $middleware);
         $this->assertSame(0, count(array_filter($middleware, fn ($m) => is_string($m) && str_contains($m, 'Session'))));
     }
 }

@@ -5,6 +5,7 @@ use App\Http\Controllers\Client\CartController;
 use App\Http\Controllers\Client\CategoryController;
 use App\Http\Controllers\Client\CheckoutController;
 use App\Http\Controllers\Client\HomeController;
+use App\Http\Controllers\Client\NotificationController;
 use App\Http\Controllers\Client\OrderController;
 use App\Http\Controllers\Client\OrderPaymentController;
 use App\Http\Controllers\Client\PaymentReturnController;
@@ -22,16 +23,16 @@ Route::get('categories/{category:slug}', [ProductController::class, 'category'])
 // Cart works for guests too (session cart, merged into the user's cart on login).
 Route::prefix('cart')->name('cart.')->controller(CartController::class)->group(function () {
     Route::get('/', 'show')->name('show');
-    Route::post('items', 'store')->middleware('throttle:60,1')->name('store');
+    Route::post('items', 'store')->middleware('throttle:cart')->name('store');
     Route::patch('items/{item}', 'update')->name('update');
     Route::delete('items/{item}', 'destroy')->name('destroy');
     Route::delete('/', 'clear')->name('clear');
-    Route::post('coupon', 'applyCoupon')->middleware('throttle:20,1')->name('coupon.apply');
+    Route::post('coupon', 'applyCoupon')->middleware('throttle:coupon')->name('coupon.apply');
     Route::delete('coupon', 'removeCoupon')->name('coupon.remove');
 });
 
 // The gateway sends the customer's browser here; authenticity = the gateway's signature, not a session.
-Route::get('payments/{driver}/return', PaymentReturnController::class)->middleware('throttle:60,1')->name('payments.return');
+Route::get('payments/{driver}/return', PaymentReturnController::class)->middleware('throttle:payment-return')->name('payments.return');
 
 Route::middleware(['auth', 'active'])->group(function () {
     Route::get('account', [AccountController::class, 'index'])->name('account');
@@ -43,10 +44,15 @@ Route::middleware(['auth', 'active'])->group(function () {
     // Checkout needs a verified email.
     Route::middleware('verified')->group(function () {
         Route::get('checkout', [CheckoutController::class, 'create'])->name('checkout.create');
-        Route::post('checkout', [CheckoutController::class, 'store'])->middleware('throttle:10,1')->name('checkout.store');
+        Route::post('checkout', [CheckoutController::class, 'store'])->middleware('throttle:checkout')->name('checkout.store');
     });
 
     Route::get('orders', [OrderController::class, 'index'])->name('orders.index');
     Route::get('orders/{order:code}', [OrderController::class, 'show'])->name('orders.show');
-    Route::post('orders/{order:code}/pay', [OrderPaymentController::class, 'store'])->middleware('throttle:10,1')->name('orders.pay');
+    Route::post('orders/{order:code}/pay', [OrderPaymentController::class, 'store'])->middleware('throttle:order-pay')->name('orders.pay');
+    Route::post('orders/{order:code}/cancel', [OrderController::class, 'cancel'])->middleware('throttle:order-cancel')->name('orders.cancel');
+
+    Route::get('notifications', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::post('notifications/read-all', [NotificationController::class, 'readAll'])->name('notifications.read-all');
+    Route::post('notifications/{id}/read', [NotificationController::class, 'read'])->name('notifications.read');
 });

@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CouponController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\InventoryController;
+use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ProductImageController;
 use App\Http\Controllers\Admin\ProductVariantController;
@@ -54,6 +55,15 @@ Route::prefix('admin')
                 Route::post("{{$param}}/restore", 'restore')->withTrashed()->middleware("can:{$resource}.restore")->name('restore');
             });
         }
+
+        // Orders: list/detail need orders.view; every action re-checks its own permission.
+        Route::prefix('orders')->name('orders.')->controller(OrderController::class)->group(function () {
+            Route::get('/', 'index')->middleware('can:orders.view')->name('index');
+            Route::get('{order}', 'show')->middleware('can:orders.view')->name('show');
+            Route::post('{order}/status', 'status')->middleware('can:orders.update')->name('status');
+            Route::post('{order}/payment/paid', 'markPaid')->middleware('can:orders.update')->name('paid');
+            Route::post('{order}/payment/refund', 'refund')->middleware('can:orders.refund')->name('refund');
+        });
 
         // Coupons (soft delete only; usages stay on past orders).
         Route::prefix('coupons')->name('coupons.')->controller(CouponController::class)->group(function () {

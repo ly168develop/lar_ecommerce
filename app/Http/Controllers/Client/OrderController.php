@@ -9,7 +9,9 @@ use App\Enums\PaymentMethod;
 use App\Enums\PaymentStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Order;
+use App\Services\Orders\OrderService;
 use App\Services\Payments\PaymentManager;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -29,7 +31,7 @@ class OrderController extends Controller
         $order->load(['items', 'payments', 'statusHistories']);
         $payment = $order->payments->sortByDesc('id')->first();
         $gateway = $payment ? $gateways->gateway($payment->method) : null;
-        $unpaid = $payment && $payment->status !== PaymentStatus::Paid;
+        $unpaid = $payment && $payment->status !== PaymentStatus::Paid && $order->status !== OrderStatus::Cancelled;
 
         return view('client.orders.show', [
             'order' => $order,
@@ -41,6 +43,18 @@ class OrderController extends Controller
             'canPayOnline' => $unpaid && $gateway->isOnline() && $gateway->isConfigured()
                 && $order->status === OrderStatus::Pending
                 && in_array($payment->status, [PaymentStatus::Pending, PaymentStatus::Failed], true),
+            'canCancel' => request()->user()->id === $order->user_id && request()->user()->can('cancel', $order),
         ]);
+    }
+
+    public function cancel(Request $request, Order $order, OrderService $orders): RedirectResponse
+    {
+        // Staff go through the admin screen; this endpoint is only for the customer who owns the order.
+        abort_unless($order->user_id === $request->user()->id, 403);
+        $this->authorize('cancel', $order);
+
+        $orders->transition($order, OrderStatus::Cancelled, $request->user(), 'Khách huỷ đơn');
+
+        return back()->with('status', 'Đã huỷ đơn hàng.');
     }
 }

@@ -22,6 +22,12 @@
                         @endif
                     </a>
                     @auth
+                        <a href="{{ route('notifications.index') }}" class="btn btn-link text-reset position-relative" aria-label="Thông báo{{ $unreadNotifications ? " ({$unreadNotifications} chưa đọc)" : '' }}">
+                            <i class="bi bi-bell fs-5" aria-hidden="true"></i>
+                            @if ($unreadNotifications)
+                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-danger" style="margin-left:-0.6rem;margin-top:0.6rem">{{ $unreadNotifications }}</span>
+                            @endif
+                        </a>
                         <div class="dropdown">
                             <button class="btn btn-link text-reset dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                 <i class="bi bi-person-circle fs-5 me-1" aria-hidden="true"></i><span class="d-none d-md-inline">{{ auth()->user()->name }}</span>
@@ -95,4 +101,5 @@
     </footer>
 
     <x-ui.toast-container />
+    <x-ui.confirm-modal />
 @endsection

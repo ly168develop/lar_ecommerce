@@ -20,10 +20,11 @@ class OrderPolicy
         return $order->user_id === $user->id;
     }
 
+    /** Customers may cancel their own order until it is confirmed, as long as nothing has been paid. */
     public function cancel(User $user, Order $order): bool
     {
         return $order->user_id === $user->id
             && $order->status === OrderStatus::Pending
-            && $order->payment_status === PaymentStatus::Unpaid;
+            && in_array($order->payment_status, [PaymentStatus::Unpaid, PaymentStatus::Pending, PaymentStatus::Failed], true);
     }
 }

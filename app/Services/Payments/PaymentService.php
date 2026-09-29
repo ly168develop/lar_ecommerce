@@ -119,8 +119,11 @@ class PaymentService
         });
     }
 
-    /** Staff confirms money received outside the system (COD handover, bank transfer). */
-    public function markPaidManually(Payment $payment, User $by, ?string $note = null): Payment
+    /**
+     * Money received outside the system (COD handover, bank transfer). `$by` is null when the
+     * system does it, e.g. COD settled automatically on delivery.
+     */
+    public function markPaidManually(Payment $payment, ?User $by, ?string $note = null): Payment
     {
         return DB::transaction(function () use ($payment, $by, $note): Payment {
             $payment = Payment::with('order')->whereKey($payment->id)->lockForUpdate()->firstOrFail();
@@ -133,7 +136,7 @@ class PaymentService
                 'type' => PaymentTransactionType::Charge,
                 'amount' => $payment->amount,
                 'status' => PaymentStatus::Paid->value,
-                'response' => ['manual' => true, 'by' => $by->id, 'note' => $note],
+                'response' => ['manual' => true, 'by' => $by?->id, 'note' => $note],
             ]);
 
             $this->markPaid($payment);
@@ -141,6 +144,42 @@ class PaymentService
 
             return $payment->refresh();
         });
+    }
+
+    /**
+     * Record that the money went back to the customer. Gateways are refunded by staff on the
+     * gateway's own dashboard (see PaymentGateway::refund); this keeps our books in step.
+     */
+    public function recordRefund(Payment $payment, ?User $by, ?string $note = null): Payment
+    {
+        return DB::transaction(function () use ($payment, $by, $note): Payment {
+            $payment = Payment::with('order')->whereKey($payment->id)->lockForUpdate()->firstOrFail();
+
+            if ($payment->status !== PaymentStatus::Paid) {
+                throw ValidationException::withMessages(['notice' => 'Chỉ hoàn tiền được cho khoản đã thanh toán.']);
+            }
+
+            $payment->transactions()->create([
+                'type' => PaymentTransactionType::Refund,
+                'amount' => $payment->amount,
+                'status' => PaymentStatus::Refunded->value,
+                'response' => ['manual' => true, 'by' => $by?->id, 'note' => $note],
+            ]);
+
+            $payment->update(['status' => PaymentStatus::Refunded]);
+            $payment->order->update(['payment_status' => PaymentStatus::Refunded]);
+            $this->audit->record('payment_refund', $payment, ['status' => 'paid'], ['status' => 'refunded', 'note' => $note]);
+
+            return $payment->refresh();
+        });
+    }
+
+    /** An order was cancelled before being paid: the open attempt can no longer complete. */
+    public function voidUnpaid(Payment $payment): void
+    {
+        if ($payment->status !== PaymentStatus::Paid && $payment->status !== PaymentStatus::Refunded) {
+            $payment->update(['status' => PaymentStatus::Failed]);
+        }
     }
 
     private function applyPaid(Payment $payment, PaymentTransaction $attempt, PaymentTransaction $event, WebhookResult $result): void

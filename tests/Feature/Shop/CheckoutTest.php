@@ -274,6 +274,19 @@ class CheckoutTest extends ShopTestCase
         $this->assertSame(0, Order::count());
     }
 
+    public function test_heavy_cart_activity_does_not_throttle_checkout(): void
+    {
+        $user = $this->customer();
+        $product = $this->product(100000, 50);
+
+        foreach (range(1, 15) as $i) {
+            $this->actingAs($user)->post('/cart/items', ['product_id' => $product->id, 'quantity' => 1])->assertSessionHasNoErrors();
+        }
+        $total = app(PriceCalculator::class)->summarize(Cart::firstOrFail(), $user)->total;
+
+        $this->actingAs($user)->post('/checkout', $this->checkoutPayload($total))->assertRedirect(route('orders.show', Order::firstOrFail()));
+    }
+
     public function test_double_submit_creates_one_order(): void
     {
         $user = $this->customer();

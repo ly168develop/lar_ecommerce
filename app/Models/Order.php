@@ -66,4 +66,11 @@ class Order extends Model
     {
         return $this->hasMany(Payment::class);
     }
+
+    /** Money was received for an order that is now cancelled: staff must return it. */
+    public function needsRefund(): bool
+    {
+        return $this->status === OrderStatus::Cancelled
+            && $this->payment_status === PaymentStatus::Paid;
+    }
 }

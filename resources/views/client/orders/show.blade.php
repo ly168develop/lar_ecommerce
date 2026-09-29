@@ -69,6 +69,10 @@
                 @endif
             </x-ui.card>
 
+            @if ($order->needsRefund())
+                <x-ui.alert type="info">Đơn đã huỷ và khoản thanh toán của bạn sẽ được hoàn lại. Cửa hàng sẽ liên hệ khi hoàn tất.</x-ui.alert>
+            @endif
+
             @if ($transferInstructions)
                 <x-ui.card title="Hướng dẫn chuyển khoản" class="mb-3">
                     <dl class="mb-2">
@@ -87,6 +91,15 @@
                         @csrf
                         <x-ui.button>{{ $payment->status === \App\Enums\PaymentStatus::Failed ? 'Thử thanh toán lại' : 'Thanh toán ngay' }}</x-ui.button>
                     </form>
+                </x-ui.card>
+            @endif
+
+            @if ($canCancel)
+                <x-ui.card title="Huỷ đơn hàng" class="mb-3">
+                    <p class="small text-body-secondary">Bạn có thể huỷ đơn khi cửa hàng chưa xác nhận. Sản phẩm sẽ được trả lại kho.</p>
+                    <button type="button" class="btn btn-outline-danger w-100" data-confirm
+                            data-action="{{ route('orders.cancel', $order) }}" data-method="POST"
+                            data-message="Huỷ đơn hàng {{ $order->code }}?" data-confirm-label="Huỷ đơn">Huỷ đơn hàng</button>
                 </x-ui.card>
             @endif
 

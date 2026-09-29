@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Phase 8 — Order Management
+- Admin: danh sách đơn (lọc, tab cần hoàn tiền), chi tiết, đổi trạng thái theo state machine, xác nhận thu tiền, ghi nhận hoàn tiền; mỗi hành động có permission riêng.
+- `OrderService`: hoàn kho/coupon khi huỷ, COD tự thu khi giao, hoàn kho + ghi hoàn tiền khi hoàn đơn, history + audit + thông báo; khoá thống nhất với thanh toán.
+- Khách huỷ đơn chưa thanh toán; `orders:cancel-expired` (hằng giờ) huỷ đơn online/chuyển khoản quá hạn.
+- Thông báo trong ứng dụng (chuông) + email khi đơn đổi trạng thái.
+- **Sửa lỗi**: `throttle:N,1` không đặt tên dùng chung một bộ đếm mỗi người dùng nên thêm giỏ nhiều lần có thể chặn checkout (429). Chuyển sang named rate limiters.
+
 ### Phase 7 — Payment
 - Lớp `PaymentGateway`/`PaymentManager`/`PaymentService`; driver COD, chuyển khoản (có hướng dẫn trên trang đơn), VNPay, MoMo, Stripe (chỉ bật khi đủ credential).
 - Webhook `/webhooks/payments/{driver}` stateless, xác thực chữ ký, idempotent, kiểm tra số tiền; return URL có chữ ký; thanh toán lại đơn online.

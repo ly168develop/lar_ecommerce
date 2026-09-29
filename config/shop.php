@@ -43,4 +43,13 @@ return [
         'rate' => (float) env('SHOP_VAT_RATE', 0.10),
     ],
 
+    /*
+    | Unpaid orders release their stock automatically (`orders:cancel-expired`, hourly):
+    | online gateways after this many minutes, bank transfers after this many hours. COD never expires.
+    */
+    'order' => [
+        'online_payment_ttl_minutes' => (int) env('SHOP_ONLINE_PAYMENT_TTL_MINUTES', 120),
+        'bank_transfer_ttl_hours' => (int) env('SHOP_BANK_TRANSFER_TTL_HOURS', 72),
+    ],
+
 ];
