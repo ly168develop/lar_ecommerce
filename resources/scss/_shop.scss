@@ -16,6 +16,14 @@
     transition: transform 0.4s ease;
 }
 
+// Bootstrap turns every transition off for prefers-reduced-motion (`* { transition: none !important }`);
+// the thumbnail zoom is small and purely decorative, so it is exempted (class beats `*` at equal !important).
+@media (prefers-reduced-motion: reduce) {
+    .product-img {
+        transition: transform 0.4s ease !important;
+    }
+}
+
 .product-card:hover,
 .tile:hover,
 .cat-card:hover,
