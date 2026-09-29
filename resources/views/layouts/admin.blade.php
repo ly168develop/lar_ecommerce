@@ -4,32 +4,51 @@
 
 @section('body')
     <div class="d-flex min-vh-100">
-        <aside class="bg-dark text-white p-3 d-none d-md-block" style="width: 15rem" aria-label="Menu quản trị">
-            <a href="{{ route('admin.dashboard') }}" class="brand text-white d-block mb-4">{{ config('app.name') }}</a>
-            <ul class="nav flex-column">
-                <li class="nav-item">
-                    <a href="{{ route('admin.dashboard') }}"
-                       class="nav-link text-white px-0 {{ request()->routeIs('admin.dashboard') ? 'fw-semibold' : 'opacity-75' }}"
-                       @if (request()->routeIs('admin.dashboard')) aria-current="page" @endif>Tổng quan</a>
-                </li>
-            </ul>
+        <aside class="admin-sidebar p-3 d-none d-lg-block flex-shrink-0">
+            @include('admin.partials.sidebar')
         </aside>
-        <div class="flex-grow-1 d-flex flex-column">
-            <header class="bg-body border-bottom px-4 py-3 d-flex justify-content-between align-items-center">
-                <span class="fw-semibold">@yield('heading', 'Quản trị')</span>
-                <div class="d-flex align-items-center gap-3">
-                    <a href="{{ route('home') }}" class="small">Xem cửa hàng</a>
-                    <span class="small text-body-secondary">{{ auth()->user()->name }}</span>
-                    <form method="POST" action="{{ route('logout') }}" data-no-loading>
-                        @csrf
-                        <button type="submit" class="btn btn-sm btn-outline-secondary">Đăng xuất</button>
-                    </form>
+
+        <div class="offcanvas offcanvas-start admin-sidebar-offcanvas p-3" tabindex="-1" id="adminSidebar" aria-label="Menu quản trị">
+            <div class="d-flex justify-content-end mb-2">
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Đóng"></button>
+            </div>
+            @include('admin.partials.sidebar')
+        </div>
+
+        <div class="flex-grow-1 d-flex flex-column admin-content">
+            <header class="bg-body border-bottom px-3 px-lg-4 py-2 d-flex justify-content-between align-items-center gap-3">
+                <div class="d-flex align-items-center gap-2">
+                    <button class="btn btn-outline-secondary d-lg-none" type="button" data-bs-toggle="offcanvas"
+                            data-bs-target="#adminSidebar" aria-controls="adminSidebar" aria-label="Mở menu">
+                        <i class="bi bi-list" aria-hidden="true"></i>
+                    </button>
+                    <span class="fw-semibold">@yield('heading', 'Quản trị')</span>
+                </div>
+                <div class="dropdown">
+                    <button class="btn btn-sm btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-person-circle me-1" aria-hidden="true"></i>{{ auth()->user()->name }}
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="{{ route('home') }}">Xem cửa hàng</a></li>
+                        <li><a class="dropdown-item" href="{{ route('account') }}">Tài khoản</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <form method="POST" action="{{ route('logout') }}" data-no-loading>
+                                @csrf
+                                <button type="submit" class="dropdown-item">Đăng xuất</button>
+                            </form>
+                        </li>
+                    </ul>
                 </div>
             </header>
-            <main id="main" class="p-4 flex-grow-1">
-                <x-ui.flash />
+
+            <main id="main" class="p-3 p-lg-4 flex-grow-1">
+                @yield('breadcrumb')
                 @yield('content')
             </main>
         </div>
     </div>
+
+    <x-ui.toast-container />
+    <x-ui.confirm-modal />
 @endsection

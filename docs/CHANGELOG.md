@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Phase 3 — Admin Foundation
+- Layout admin: sidebar theo permission (cấu hình ở `config/admin.php`), offcanvas trên mobile, breadcrumb, toast flash, dialog xác nhận dùng chung.
+- Design system bổ sung: card, badge, table, breadcrumb, empty-state, select, textarea, radio, modal, confirm-modal, dropdown, toast-container, tabs, skeleton, loading, stat. Bootstrap Icons, phân trang Bootstrap 5.
+- Dashboard: doanh thu, đơn hàng, khách hàng, sản phẩm, tồn kho thấp, đơn/khách/đánh giá gần đây (kèm empty state).
+- Quản lý người dùng (tìm kiếm, lọc, tạo, sửa, khoá/mở khoá, xoá mềm) với các rào chắn: không tự khoá/xoá/đổi vai trò của mình, không hạ/xoá admin cuối cùng, manager chỉ khoá được khách hàng; khoá/xoá thu hồi session.
+- Quản lý vai trò & quyền (admin role bị khoá không sửa được).
+- `AuditLogger` + trang Nhật ký hoạt động; ghi create/update/role_change/status_change/delete/password_change/permission_change, không lưu mật khẩu.
+- Enum `label()`/`color()`, `Money::format()`, `AuthorizesRequests` cho controller.
+
 ### Phase 2 — Authentication & Authorization
 - Register/login/logout, forgot/reset password, email verification (Blade + Bootstrap, tiếng Việt `lang/vi`).
 - `Gate::before` từ permission slugs, middleware `staff`/`active`, `OrderPolicy`, `AddressPolicy`.

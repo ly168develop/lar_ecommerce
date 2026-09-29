@@ -1,0 +1,41 @@
+$admin-sidebar-width: 15rem;
+
+.admin-sidebar {
+    width: $admin-sidebar-width;
+    background: $dark;
+    color: #fff;
+
+    .nav-link {
+        color: rgba(#fff, 0.72);
+        border-radius: $border-radius;
+        padding: 0.5rem 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+
+        &:hover {
+            color: #fff;
+            background: rgba(#fff, 0.08);
+        }
+
+        &.active {
+            color: #fff;
+            background: rgba($primary, 0.9);
+            font-weight: 500;
+        }
+    }
+}
+
+.admin-sidebar-offcanvas {
+    @extend .admin-sidebar;
+    width: $admin-sidebar-width;
+}
+
+.admin-content {
+    min-width: 0;
+}
+
+.table > :not(caption) > * > * {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+}

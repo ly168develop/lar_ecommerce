@@ -44,4 +44,12 @@ Blade ẩn menu bằng `@can`, nhưng **server luôn kiểm tra lại**.
 - Quên mật khẩu: phản hồi giống nhau dù email có tồn tại (chống dò tài khoản); route có `throttle`.
 - Mật khẩu: tối thiểu 8 ký tự, chữ + số; production thêm kiểm tra `uncompromised`. Hash bằng cast `hashed` (bcrypt).
 - Xác minh email: bắt buộc trước checkout (áp dụng middleware `verified` ở Phase 6).
-- Admin không tự hạ quyền admin cuối cùng / tự khoá mình: sẽ enforce khi làm quản lý users (Phase 3).
+
+## Quản lý người dùng (Phase 3)
+- `UserPolicy`: manager (chỉ có `users.view`, `users.block`) xem danh sách, khoá/mở khoá **khách hàng**, không đụng tới tài khoản staff; xoá chỉ dành cho admin.
+- Rào chắn nghiệp vụ nằm ở `UserSafeguards` (gọi từ các Action) vì `Gate::before` cho admin qua mọi policy:
+  - không tự khoá / xoá / đổi vai trò của chính mình;
+  - luôn còn ít nhất một admin đang hoạt động (không hạ, khoá, xoá admin cuối cùng);
+  - đổi email ⇒ mất trạng thái đã xác minh; khoá/xoá ⇒ xoá session của user (đăng xuất ngay).
+- Vai trò `admin` không chỉnh được ma trận quyền (luôn toàn quyền). Đổi quyền của role khác ⇒ audit `permission_change`.
+- Mọi thao tác trên đều ghi `audit_logs` qua `AuditLogger` (mật khẩu/token bị che). Chỉ admin xem được `/admin/audit-logs` (`audit.view`).

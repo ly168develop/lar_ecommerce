@@ -38,4 +38,30 @@ enum OrderStatus: string
     {
         return $this->allowedTransitions() === [];
     }
+
+    public function label(): string
+    {
+        return match ($this) {
+            self::Pending => 'Chờ xác nhận',
+            self::Confirmed => 'Đã xác nhận',
+            self::Processing => 'Đang xử lý',
+            self::Shipping => 'Đang giao',
+            self::Delivered => 'Đã giao',
+            self::Cancelled => 'Đã huỷ',
+            self::Refunded => 'Đã hoàn tiền',
+        };
+    }
+
+    /** Bootstrap contextual colour. */
+    public function color(): string
+    {
+        return match ($this) {
+            self::Pending => 'warning',
+            self::Confirmed, self::Processing => 'info',
+            self::Shipping => 'primary',
+            self::Delivered => 'success',
+            self::Cancelled => 'danger',
+            self::Refunded => 'secondary',
+        };
+    }
 }

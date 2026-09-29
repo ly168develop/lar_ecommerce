@@ -1,6 +1,10 @@
-@use 'sass:color';
-
 @import 'bootstrap/scss/functions';
 @import 'variables';
 @import 'bootstrap/scss/bootstrap';
+
+// Bootstrap Icons: point the font url() at node_modules so Vite bundles the files.
+$bootstrap-icons-font-dir: '../../node_modules/bootstrap-icons/font/fonts';
+@import 'bootstrap-icons/font/bootstrap-icons';
+
 @import 'base';
+@import 'admin';
