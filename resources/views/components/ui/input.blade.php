@@ -5,11 +5,14 @@
     'value' => null,
     'hint' => null,
     'id' => null,
+    'old' => true, // set false in secondary forms so another form's flashed input never leaks in
 ])
 
 @php
-    $id ??= $name;
-    $invalid = $errors->has($name);
+    // "variant[name]" → error/old key "variant.name"
+    $key = str_replace(['[', ']'], ['.', ''], $name);
+    $id ??= trim(str_replace(['[', ']'], ['-', ''], $name), '-');
+    $invalid = $errors->has($key);
     $describedBy = collect([$hint ? "{$id}-hint" : null, $invalid ? "{$id}-error" : null])->filter()->implode(' ');
     $isPassword = $type === 'password';
 @endphp
@@ -20,7 +23,7 @@
         id="{{ $id }}"
         name="{{ $name }}"
         type="{{ $type }}"
-        @unless ($isPassword) value="{{ old($name, $value) }}" @endunless
+        @unless ($isPassword) value="{{ $old ? old($key, $value) : $value }}" @endunless
         {{ $attributes->class(['form-control', 'is-invalid' => $invalid]) }}
         @if ($invalid) aria-invalid="true" @endif
         @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif
@@ -28,7 +31,7 @@
     @if ($hint)
         <div id="{{ $id }}-hint" class="form-text">{{ $hint }}</div>
     @endif
-    @error($name)
-        <div id="{{ $id }}-error" class="invalid-feedback">{{ $message }}</div>
-    @enderror
+    @if ($invalid)
+        <div id="{{ $id }}-error" class="invalid-feedback">{{ $errors->first($key) }}</div>
+    @endif
 </div>

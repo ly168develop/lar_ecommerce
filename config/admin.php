@@ -3,12 +3,19 @@
 /*
 | Sidebar navigation for the admin area. Items are hidden when the user lacks
 | `permission` (server-side checks still apply on every route).
-| `active` is a route name pattern. Later phases add their entries here.
+| `active` is a route name pattern. `group` renders a small section heading.
+| Later phases add their entries here.
 */
 return [
     'menu' => [
         ['label' => 'Tổng quan', 'icon' => 'speedometer2', 'route' => 'admin.dashboard', 'active' => 'admin.dashboard', 'permission' => 'dashboard.view'],
-        ['label' => 'Người dùng', 'icon' => 'people', 'route' => 'admin.users.index', 'active' => 'admin.users.*', 'permission' => 'users.view'],
+
+        ['label' => 'Sản phẩm', 'icon' => 'box-seam', 'route' => 'admin.products.index', 'active' => 'admin.products.*', 'permission' => 'products.view', 'group' => 'Cửa hàng'],
+        ['label' => 'Danh mục', 'icon' => 'diagram-3', 'route' => 'admin.categories.index', 'active' => 'admin.categories.*', 'permission' => 'categories.view'],
+        ['label' => 'Thương hiệu', 'icon' => 'award', 'route' => 'admin.brands.index', 'active' => 'admin.brands.*', 'permission' => 'brands.view'],
+        ['label' => 'Tồn kho', 'icon' => 'boxes', 'route' => 'admin.inventory.index', 'active' => 'admin.inventory.*', 'permission' => 'inventory.view'],
+
+        ['label' => 'Người dùng', 'icon' => 'people', 'route' => 'admin.users.index', 'active' => 'admin.users.*', 'permission' => 'users.view', 'group' => 'Hệ thống'],
         ['label' => 'Vai trò & quyền', 'icon' => 'shield-lock', 'route' => 'admin.roles.index', 'active' => 'admin.roles.*', 'permission' => 'roles.manage'],
         ['label' => 'Nhật ký hoạt động', 'icon' => 'clock-history', 'route' => 'admin.audit-logs.index', 'active' => 'admin.audit-logs.*', 'permission' => 'audit.view'],
     ],

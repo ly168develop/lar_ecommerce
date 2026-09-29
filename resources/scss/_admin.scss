@@ -26,6 +26,30 @@ $admin-sidebar-width: 15rem;
     }
 }
 
+.admin-sidebar-group {
+    margin: 1rem 0.75rem 0.25rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(#fff, 0.45);
+}
+
+.thumb {
+    width: 3rem;
+    height: 3rem;
+    object-fit: cover;
+    border-radius: $border-radius-sm;
+    background: $light;
+}
+
+.thumb-lg {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: $border-radius;
+    background: $light;
+}
+
 .admin-sidebar-offcanvas {
     @extend .admin-sidebar;
     width: $admin-sidebar-width;

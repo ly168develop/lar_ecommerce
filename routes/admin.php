@@ -1,7 +1,13 @@
 <?php
 
 use App\Http\Controllers\Admin\AuditLogController;
+use App\Http\Controllers\Admin\BrandController;
+use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\InventoryController;
+use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\ProductImageController;
+use App\Http\Controllers\Admin\ProductVariantController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\UserStatusController;
@@ -30,4 +36,41 @@ Route::prefix('admin')
         });
 
         Route::get('audit-logs', [AuditLogController::class, 'index'])->middleware('can:audit.view')->name('audit-logs.index');
+
+        // Catalog: categories, brands, products (soft-deleted rows can be listed and restored).
+        foreach ([
+            'categories' => [CategoryController::class, 'category'],
+            'brands' => [BrandController::class, 'brand'],
+            'products' => [ProductController::class, 'product'],
+        ] as $resource => [$controller, $param]) {
+            Route::prefix($resource)->name("{$resource}.")->controller($controller)->group(function () use ($resource, $param) {
+                Route::get('/', 'index')->middleware("can:{$resource}.view")->name('index');
+                Route::get('create', 'create')->middleware("can:{$resource}.create")->name('create');
+                Route::post('/', 'store')->middleware("can:{$resource}.create")->name('store');
+                Route::get("{{$param}}/edit", 'edit')->middleware("can:{$resource}.update")->name('edit');
+                Route::put("{{$param}}", 'update')->middleware("can:{$resource}.update")->name('update');
+                Route::delete("{{$param}}", 'destroy')->middleware("can:{$resource}.delete")->name('destroy');
+                Route::post("{{$param}}/restore", 'restore')->withTrashed()->middleware("can:{$resource}.restore")->name('restore');
+            });
+        }
+
+        // Product images & variants (need products.update; children are scoped to their product).
+        Route::scopeBindings()->middleware('can:products.update')->prefix('products/{product}')->name('products.')->group(function () {
+            Route::post('images', [ProductImageController::class, 'store'])->name('images.store');
+            Route::patch('images/{image}/primary', [ProductImageController::class, 'primary'])->name('images.primary');
+            Route::delete('images/{image}', [ProductImageController::class, 'destroy'])->name('images.destroy');
+
+            Route::post('variants', [ProductVariantController::class, 'store'])->name('variants.store');
+            Route::put('variants/{variant}', [ProductVariantController::class, 'update'])->name('variants.update');
+            Route::delete('variants/{variant}', [ProductVariantController::class, 'destroy'])->name('variants.destroy');
+        });
+
+        // Inventory
+        Route::prefix('inventory')->name('inventory.')->controller(InventoryController::class)->group(function () {
+            Route::get('/', 'index')->middleware('can:inventory.view')->name('index');
+            Route::get('{inventory}', 'show')->middleware('can:inventory.view')->name('show');
+            Route::post('{inventory}/receive', 'receive')->middleware('can:inventory.adjust')->name('receive');
+            Route::post('{inventory}/adjust', 'adjust')->middleware('can:inventory.adjust')->name('adjust');
+            Route::patch('{inventory}/threshold', 'threshold')->middleware('can:inventory.adjust')->name('threshold');
+        });
     });

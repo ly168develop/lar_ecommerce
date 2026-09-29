@@ -11,7 +11,7 @@
         <div class="col-6 col-xl-4"><x-ui.stat label="Đơn hàng" :value="number_format($stats['orders'])" icon="bag" :hint="$stats['pending_orders'].' đơn chờ xác nhận'" /></div>
         <div class="col-6 col-xl-4"><x-ui.stat label="Khách hàng" :value="number_format($stats['customers'])" icon="people" /></div>
         <div class="col-6 col-xl-4"><x-ui.stat label="Sản phẩm đang bán" :value="number_format($stats['products'])" icon="box-seam" /></div>
-        <div class="col-6 col-xl-4"><x-ui.stat label="Tồn kho thấp" :value="number_format($stats['low_stock'])" icon="exclamation-triangle" hint="Cần nhập thêm hàng" /></div>
+        <div class="col-6 col-xl-4">@can('inventory.view')<x-ui.stat label="Tồn kho thấp" :value="number_format($stats['low_stock'])" icon="exclamation-triangle" hint="Cần nhập thêm hàng" :href="route('admin.inventory.index', ['low' => 1])" />@else<x-ui.stat label="Tồn kho thấp" :value="number_format($stats['low_stock'])" icon="exclamation-triangle" />@endcan</div>
     </div>
 
     <div class="row g-3">

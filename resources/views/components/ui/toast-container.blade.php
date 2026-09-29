@@ -3,11 +3,11 @@
     if (session('status')) {
         $toasts->push(['type' => 'success', 'message' => session('status')]);
     }
-    foreach ($errors->get('user') as $message) {
-        $toasts->push(['type' => 'danger', 'message' => $message]);
-    }
-    foreach ($errors->get('role') as $message) {
-        $toasts->push(['type' => 'danger', 'message' => $message]);
+    // Business-rule errors (not tied to a form field) arrive under these keys.
+    foreach (['user', 'role', 'notice', 'image'] as $key) {
+        foreach ($errors->get($key) as $message) {
+            $toasts->push(['type' => 'danger', 'message' => $message]);
+        }
     }
 @endphp
 

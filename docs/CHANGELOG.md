@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Phase 4 — Product Management
+- Danh mục dạng cây (tối đa 3 cấp, chống vòng lặp), thương hiệu, sản phẩm: CRUD admin theo permission, xoá mềm + khôi phục, audit log.
+- Ảnh: pipeline upload an toàn (dò loại thật, mã hoá lại bằng GD, tên ngẫu nhiên, thumbnail, disk cấu hình được), ảnh đại diện.
+- Biến thể (thuộc tính JSON, giá riêng, tồn kho riêng), `Product::currentPrice()`.
+- `InventoryService` (receive, adjustTo, sell, restock) + sổ cái; trang tồn kho admin, lọc sắp hết hàng.
+- Factories và `CatalogSeeder` (28 sản phẩm mẫu); component `x-ui.file`, input hỗ trợ tên dạng mảng.
+
 ### Phase 3 — Admin Foundation
 - Layout admin: sidebar theo permission (cấu hình ở `config/admin.php`), offcanvas trên mobile, breadcrumb, toast flash, dialog xác nhận dùng chung.
 - Design system bổ sung: card, badge, table, breadcrumb, empty-state, select, textarea, radio, modal, confirm-modal, dropdown, toast-container, tabs, skeleton, loading, stat. Bootstrap Icons, phân trang Bootstrap 5.

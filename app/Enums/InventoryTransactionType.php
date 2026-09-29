@@ -11,4 +11,15 @@ enum InventoryTransactionType: string
     case Adjustment = 'adjustment';
     case Return = 'return';
     case Cancel = 'cancel';
+
+    public function label(): string
+    {
+        return match ($this) {
+            self::Purchase => 'Nhập hàng',
+            self::Sale => 'Bán hàng',
+            self::Adjustment => 'Điều chỉnh',
+            self::Return => 'Khách trả hàng',
+            self::Cancel => 'Huỷ đơn',
+        };
+    }
 }

@@ -3,6 +3,9 @@
     <ul class="nav flex-column gap-1">
         @foreach (config('admin.menu') as $item)
             @can($item['permission'])
+                @if (! empty($item['group']))
+                    <li class="admin-sidebar-group" aria-hidden="true">{{ $item['group'] }}</li>
+                @endif
                 @php($active = request()->routeIs($item['active']))
                 <li class="nav-item">
                     <a href="{{ route($item['route']) }}" class="nav-link {{ $active ? 'active' : '' }}"
