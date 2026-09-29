@@ -5,6 +5,7 @@
 @section('lead', 'Chào mừng bạn quay lại.')
 
 @section('content')
+    @include('auth._social')
     <form method="POST" action="{{ route('login') }}" novalidate>
         @csrf
         <x-ui.input name="email" type="email" label="Email" autocomplete="username" required autofocus />

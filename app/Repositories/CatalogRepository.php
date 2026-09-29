@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 namespace App\Repositories;
 
-use App\Enums\ProductStatus;
 use App\Enums\OrderStatus;
+use App\Enums\ProductStatus;
 use App\Models\Category;
 use App\Models\Product;
 use App\Services\CategoryTree;
 use App\Support\CatalogCache;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Read side of the storefront: which products a visitor may see, and how they are
@@ -135,6 +135,7 @@ class CatalogRepository
 
         return new Collection($best->all());
     }
+
     /** @return Collection<int, Product> */
     public function related(Product $product, int $limit = 4): Collection
     {

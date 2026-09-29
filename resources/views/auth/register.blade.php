@@ -5,6 +5,7 @@
 @section('lead', 'Đặt hàng nhanh hơn và theo dõi đơn dễ dàng.')
 
 @section('content')
+    @include('auth._social')
     <form method="POST" action="{{ route('register') }}" novalidate>
         @csrf
         <x-ui.input name="name" label="Họ và tên" autocomplete="name" required autofocus />
