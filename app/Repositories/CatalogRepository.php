@@ -47,9 +47,10 @@ class CatalogRepository
     {
         [$priceSql, $priceBindings] = $this->currentPriceSql();
 
-        $query = $this->listing($this->visible())
-            ->select('products.*')
-            ->selectRaw("({$priceSql}) as current_price", $priceBindings);
+        // select() must come before listing(): withSum() adds its aggregate columns and a later select() would drop them.
+        $query = $this->listing(
+            $this->visible()->select('products.*')->selectRaw("({$priceSql}) as current_price", $priceBindings)
+        );
 
         if ($category) {
             $query->whereIn('products.category_id', [$category->id, ...$this->tree->descendantIds($category)]);

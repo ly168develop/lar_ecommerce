@@ -1,6 +1,7 @@
 @extends('layouts.client')
 
 @section('title', 'Đơn hàng '.$order->code)
+@section('robots', 'noindex,nofollow')
 
 @section('content')
     @php($address = $order->shipping_address)

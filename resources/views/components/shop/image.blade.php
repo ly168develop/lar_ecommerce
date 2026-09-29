@@ -4,7 +4,7 @@
 @if ($path)
     <img src="{{ \App\Helpers\Media::url($path, $thumb) }}" alt="{{ $alt }}"
          {{ $attributes->class(['product-img']) }}
-         @unless ($priority) loading="lazy" decoding="async" @endunless
+         @if ($priority) fetchpriority="high" @else loading="lazy" decoding="async" @endif
          width="{{ $thumb ? 400 : 800 }}" height="{{ $thumb ? 400 : 800 }}">
 @else
     <div {{ $attributes->class(['product-img', 'product-img-empty']) }} role="img" aria-label="{{ $alt ?: 'Chưa có ảnh' }}">

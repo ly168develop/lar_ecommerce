@@ -5,6 +5,13 @@
 
 @push('head')
     <x-seo :title="config('app.name')" :description="'Mua sắm trực tuyến tại '.config('app.name').': sản phẩm chọn lọc, giá rõ ràng, giao hàng nhanh.'" :canonical="route('home')" />
+    <script type="application/ld+json">{!! json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'WebSite',
+        'name' => config('app.name'),
+        'url' => route('home'),
+        'potentialAction' => ['@type' => 'SearchAction', 'target' => route('products.index').'?q={search_term_string}', 'query-input' => 'required name=search_term_string'],
+    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) !!}</script>
 @endpush
 
 @section('content')

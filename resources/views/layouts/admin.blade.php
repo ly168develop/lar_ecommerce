@@ -1,6 +1,7 @@
 @extends('layouts.base')
 
 @section('body-class', 'bg-body-tertiary')
+@section('robots', 'noindex,nofollow')
 
 @section('body')
     <div class="d-flex min-vh-100">

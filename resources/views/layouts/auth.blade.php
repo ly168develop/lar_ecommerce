@@ -1,6 +1,7 @@
 @extends('layouts.base')
 
 @section('body-class', 'd-flex flex-column min-vh-100')
+@section('robots', 'noindex,nofollow')
 
 @section('body')
     <header class="container py-4">

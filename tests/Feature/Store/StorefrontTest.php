@@ -218,8 +218,10 @@ class StorefrontTest extends TestCase
             ->assertSee('<link rel="canonical" href="'.route('products.show', $product).'">', false)
             ->assertSee('property="og:type" content="product"', false);
 
-        preg_match('#<script type="application/ld\+json">(.*?)</script>#s', $response->getContent(), $m);
-        $schema = json_decode($m[1], true, flags: JSON_THROW_ON_ERROR);
+        preg_match_all('#<script type="application/ld\+json">(.*?)</script>#s', $response->getContent(), $m);
+        $blocks = collect($m[1])->map(fn ($json) => json_decode($json, true, flags: JSON_THROW_ON_ERROR))->keyBy('@type');
+        $schema = $blocks['Product'];
+        $this->assertSame('Ghế công thái học', $blocks['BreadcrumbList']['itemListElement'][array_key_last($blocks['BreadcrumbList']['itemListElement'])]['name']);
         $this->assertSame('Product', $schema['@type']);
         $this->assertSame(1500000, $schema['offers']['price']);
         $this->assertSame('VND', $schema['offers']['priceCurrency']);

@@ -1,6 +1,7 @@
 @extends('layouts.client')
 
 @section('title', 'Tài khoản')
+@section('robots', 'noindex,nofollow')
 
 @section('content')
     <h1 class="h3">Tài khoản</h1>

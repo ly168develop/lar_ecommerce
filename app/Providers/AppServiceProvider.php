@@ -5,11 +5,20 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use App\Listeners\MergeGuestCart;
+use App\Models\Brand;
 use App\Models\Category;
+use App\Models\Inventory;
+use App\Models\Product;
+use App\Models\ProductImage;
+use App\Models\ProductVariant;
+use App\Models\Review;
 use App\Models\User;
 use App\Services\Cart\CartService;
+use App\Support\CatalogCache;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Event;
@@ -24,6 +33,18 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         //
+    }
+
+    /** Any write to catalog data invalidates the versioned storefront cache (see CatalogCache). */
+    private function configureCatalogCache(): void
+    {
+        foreach ([Product::class, ProductImage::class, ProductVariant::class, Inventory::class, Category::class, Brand::class, Review::class] as $model) {
+            $events = in_array(SoftDeletes::class, class_uses_recursive($model), true) ? ['saved', 'deleted', 'restored'] : ['saved', 'deleted'];
+
+            foreach ($events as $event) {
+                $model::{$event}(fn () => CatalogCache::bump());
+            }
+        }
     }
 
     /**
@@ -53,17 +74,23 @@ class AppServiceProvider extends ServiceProvider
         Paginator::useBootstrapFive();
 
         $this->configureRateLimiting();
+        $this->configureCatalogCache();
+
+        // Surface N+1 queries while developing and testing; production keeps serving the page.
+        Model::preventLazyLoading(! $this->app->isProduction());
 
         Event::listen(Login::class, MergeGuestCart::class);
 
         // Storefront chrome: category navigation, wishlist and cart badges.
         View::composer('layouts.client', function ($view): void {
-            $categories = Category::active()->orderBy('sort_order')->orderBy('name')->get(['id', 'parent_id', 'name', 'slug']);
-            $children = $categories->whereNotNull('parent_id')->groupBy('parent_id');
-
             $view->with([
-                'navCategories' => $categories->whereNull('parent_id')->values()
-                    ->each(fn (Category $c) => $c->setRelation('children', $children->get($c->id, collect()))),
+                'navCategories' => CatalogCache::remember('nav-categories', 600, function () {
+                    $categories = Category::active()->orderBy('sort_order')->orderBy('name')->get(['id', 'parent_id', 'name', 'slug']);
+                    $children = $categories->whereNotNull('parent_id')->groupBy('parent_id');
+
+                    return $categories->whereNull('parent_id')->values()
+                        ->each(fn (Category $c) => $c->setRelation('children', $children->get($c->id, collect())));
+                }),
                 'wishlistCount' => auth()->user()?->wishlist?->items()->count() ?? 0,
                 'unreadNotifications' => auth()->user()?->unreadNotifications()->count() ?? 0,
                 'cartCount' => app(CartService::class)->count(auth()->user()),

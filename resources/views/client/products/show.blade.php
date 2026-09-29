@@ -44,6 +44,7 @@
 
 @push('head')
     <x-seo :title="$pageTitle" :description="$pageDescription" type="product" :canonical="route('products.show', $product)" :image="$imageUrls[0] ?? null" />
+    <x-seo.breadcrumbs :items="[['Trang chủ', route('home')], ...collect($trail)->map(fn ($c) => [$c->name, route('categories.show', $c)])->all(), [$product->name, route('products.show', $product)]]" />
     <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) !!}</script>
 @endpush
 

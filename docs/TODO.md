@@ -11,7 +11,7 @@
 - [x] Phase 8 — Order management
 - [x] Phase 9 — Reviews
 - [x] Phase 10 — Reporting
-- [ ] Phase 11 — SEO & performance
+- [~] Phase 11 — SEO & performance (sitemap, robots, structured data, cache, N+1 guard xong; còn: rà soát query bằng EXPLAIN, tài liệu DEPLOYMENT)
 - [ ] Phase 12 — Testing
 - [ ] Phase 13 — UI/UX audit
 - [ ] Phase 14 — Security audit

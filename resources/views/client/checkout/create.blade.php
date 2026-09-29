@@ -1,6 +1,7 @@
 @extends('layouts.client')
 
 @section('title', 'Thanh toán')
+@section('robots', 'noindex,nofollow')
 
 @php
     $user = auth()->user();

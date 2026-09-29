@@ -1,6 +1,7 @@
 @extends('layouts.client')
 
 @section('title', 'Đơn hàng của tôi')
+@section('robots', 'noindex,nofollow')
 
 @section('content')
     <h1 class="h3 mb-3">Đơn hàng của tôi</h1>

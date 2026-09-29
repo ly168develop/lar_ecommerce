@@ -7,6 +7,9 @@
     @hasSection('description')
         <meta name="description" content="@yield('description')">
     @endif
+    @hasSection('robots')
+        <meta name="robots" content="@yield('robots')">
+    @endif
     @stack('head')
     @vite(['resources/scss/app.scss', 'resources/js/app.js'])
 </head>

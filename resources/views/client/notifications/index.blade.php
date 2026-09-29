@@ -1,6 +1,7 @@
 @extends('layouts.client')
 
 @section('title', 'Thông báo')
+@section('robots', 'noindex,nofollow')
 
 @section('content')
     <div class="d-flex justify-content-between align-items-center mb-3">

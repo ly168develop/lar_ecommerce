@@ -14,6 +14,9 @@
 @push('head')
     {{-- Filtered/searched/sorted views point search engines at the clean listing; only pagination is kept. --}}
     <x-seo :title="$pageTitle" :description="$pageDescription" :canonical="$baseUrl.($products->currentPage() > 1 ? '?page='.$products->currentPage() : '')" :image="\App\Helpers\Media::url($category?->image)" />
+    @if ($category)
+        <x-seo.breadcrumbs :items="[['Trang chủ', route('home')], ['Sản phẩm', route('products.index')], ...collect($trail)->map(fn ($c) => [$c->name, route('categories.show', $c)])->all()]" />
+    @endif
     @if ($activeFilters || filled($filters['q'] ?? null) || filled($filters['sort'] ?? null))
         <meta name="robots" content="noindex,follow">
     @endif
