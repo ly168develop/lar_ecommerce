@@ -5,12 +5,14 @@ declare(strict_types=1);
 namespace App\Repositories;
 
 use App\Enums\ProductStatus;
+use App\Enums\OrderStatus;
 use App\Models\Category;
 use App\Models\Product;
 use App\Services\CategoryTree;
 use App\Support\CatalogCache;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Pagination\LengthAwarePaginator;
 
 /**
@@ -101,6 +103,38 @@ class CatalogRepository
             ->latest('products.id')->limit($limit)->get();
     }
 
+    /**
+     * Most units sold on valid (not cancelled / refunded) orders. Topped up with the newest
+     * products so the block is never empty on a shop that has few orders.
+     *
+     * @return Collection<int, Product>
+     */
+    public function bestSellers(int $limit = 5): Collection
+    {
+        $ranked = DB::table('order_items')
+            ->join('orders', 'orders.id', '=', 'order_items.order_id')
+            ->whereNotIn('orders.status', [OrderStatus::Cancelled->value, OrderStatus::Refunded->value])
+            ->whereNotNull('order_items.product_id')
+            ->groupBy('order_items.product_id')
+            ->orderByRaw('SUM(order_items.quantity) DESC')
+            ->limit($limit * 3)
+            ->pluck('order_items.product_id')
+            ->map(fn ($id) => (int) $id)
+            ->all();
+
+        $best = $ranked === []
+            ? new Collection
+            : $this->listing($this->visible())->whereIn('products.id', $ranked)->get()
+                ->sortBy(fn (Product $p) => array_search($p->id, $ranked, true))->take($limit)->values();
+
+        if ($best->count() < $limit) {
+            $fill = $this->listing($this->visible())->whereNotIn('products.id', $best->modelKeys())
+                ->latest('products.id')->limit($limit - $best->count())->get();
+            $best = $best->concat($fill)->values();
+        }
+
+        return new Collection($best->all());
+    }
     /** @return Collection<int, Product> */
     public function related(Product $product, int $limit = 4): Collection
     {

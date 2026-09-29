@@ -3,65 +3,81 @@
 @section('body-class', 'd-flex flex-column min-vh-100')
 
 @section('body')
-    <header class="bg-body border-bottom">
-        <nav class="navbar navbar-expand-lg" aria-label="Điều hướng chính">
-            <div class="container gap-2">
-                <a href="{{ route('home') }}" class="brand navbar-brand me-lg-4">{{ \App\Helpers\Settings::get('store.name') }}</a>
+    <div class="topbar d-none d-md-block">
+        <div class="container py-1 d-flex justify-content-between gap-3">
+            <span><i class="bi bi-truck me-1" aria-hidden="true"></i>Miễn phí vận chuyển cho đơn từ {{ \App\Helpers\Money::format((int) \App\Helpers\Settings::get('shipping.free_threshold')) }}</span>
+            <span><i class="bi bi-arrow-repeat me-1" aria-hidden="true"></i>Đổi trả trong 7 ngày</span>
+            <span><i class="bi bi-shield-check me-1" aria-hidden="true"></i>Thanh toán an toàn</span>
+        </div>
+    </div>
 
-                <div class="d-flex align-items-center gap-1 order-lg-last">
-                    <a href="{{ route('wishlist.index') }}" class="btn btn-link text-reset position-relative" aria-label="Yêu thích{{ $wishlistCount ? " ({$wishlistCount} sản phẩm)" : '' }}">
-                        <i class="bi bi-heart fs-5" aria-hidden="true"></i>
-                        @if ($wishlistCount)
-                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-primary" style="margin-left:-0.6rem;margin-top:0.6rem">{{ $wishlistCount }}</span>
+    <header class="site-header">
+        <div class="container py-2 d-flex flex-wrap align-items-center gap-2 gap-lg-4">
+            <a href="{{ route('home') }}" class="brand">{{ \App\Helpers\Settings::get('store.name') }}</a>
+
+            <form action="{{ route('products.index') }}" method="GET" role="search" class="header-search input-group flex-grow-1 order-3 order-lg-2 w-100 w-lg-auto mx-lg-auto" data-no-loading>
+                <label for="site-search" class="visually-hidden">Tìm sản phẩm</label>
+                <input id="site-search" name="q" type="search" class="form-control" placeholder="Tìm kiếm sản phẩm, danh mục…" value="{{ request()->routeIs('products.index') ? request('q') : '' }}" maxlength="100">
+                <button class="btn btn-primary" type="submit" aria-label="Tìm kiếm"><i class="bi bi-search" aria-hidden="true"></i></button>
+            </form>
+
+            <div class="d-flex align-items-center gap-3 order-2 order-lg-3 ms-auto ms-lg-0">
+                @auth
+                    <a href="{{ route('notifications.index') }}" class="header-action position-relative" aria-label="Thông báo{{ $unreadNotifications ? " ({$unreadNotifications} chưa đọc)" : '' }}">
+                        <i class="bi bi-bell fs-5" aria-hidden="true"></i>
+                        @if ($unreadNotifications)
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-danger">{{ $unreadNotifications }}</span>
                         @endif
                     </a>
-                    <a href="{{ route('cart.show') }}" class="btn btn-link text-reset position-relative" aria-label="Giỏ hàng{{ $cartCount ? " ({$cartCount} sản phẩm)" : '' }}">
-                        <i class="bi bi-bag fs-5" aria-hidden="true"></i>
-                        @if ($cartCount)
-                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-primary" style="margin-left:-0.6rem;margin-top:0.6rem">{{ $cartCount }}</span>
-                        @endif
-                    </a>
-                    @auth
-                        <a href="{{ route('notifications.index') }}" class="btn btn-link text-reset position-relative" aria-label="Thông báo{{ $unreadNotifications ? " ({$unreadNotifications} chưa đọc)" : '' }}">
-                            <i class="bi bi-bell fs-5" aria-hidden="true"></i>
-                            @if ($unreadNotifications)
-                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-danger" style="margin-left:-0.6rem;margin-top:0.6rem">{{ $unreadNotifications }}</span>
-                            @endif
-                        </a>
-                        <div class="dropdown">
-                            <button class="btn btn-link text-reset dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                <i class="bi bi-person-circle fs-5 me-1" aria-hidden="true"></i><span class="d-none d-md-inline">{{ auth()->user()->name }}</span>
-                            </button>
-                            <ul class="dropdown-menu dropdown-menu-end">
-                                <li><a class="dropdown-item" href="{{ route('account') }}">Tài khoản</a></li>
-                                <li><a class="dropdown-item" href="{{ route('orders.index') }}">Đơn hàng của tôi</a></li>
-                                <li><a class="dropdown-item" href="{{ route('wishlist.index') }}">Yêu thích</a></li>
-                                @can('admin.access')
-                                    <li><a class="dropdown-item" href="{{ route('admin.dashboard') }}">Trang quản trị</a></li>
-                                @endcan
-                                <li><hr class="dropdown-divider"></li>
-                                <li>
-                                    <form method="POST" action="{{ route('logout') }}" data-no-loading>
-                                        @csrf
-                                        <button type="submit" class="dropdown-item">Đăng xuất</button>
-                                    </form>
-                                </li>
-                            </ul>
-                        </div>
-                    @else
-                        <a class="btn btn-link text-reset d-none d-md-inline" href="{{ route('login') }}">Đăng nhập</a>
-                        <x-ui.button :href="route('register')" class="btn-sm d-none d-md-inline">Đăng ký</x-ui.button>
-                        <a class="btn btn-link text-reset d-md-none" href="{{ route('login') }}" aria-label="Đăng nhập"><i class="bi bi-person fs-5" aria-hidden="true"></i></a>
-                    @endauth
-                    <button class="navbar-toggler ms-1" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
-                            aria-controls="mainNav" aria-expanded="false" aria-label="Mở menu">
-                        <span class="navbar-toggler-icon"></span>
-                    </button>
-                </div>
+                    <div class="dropdown">
+                        <button class="btn btn-link header-action dropdown-toggle p-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-person-circle fs-5 me-1" aria-hidden="true"></i><span class="d-none d-md-inline">{{ auth()->user()->name }}</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="{{ route('account') }}">Tài khoản</a></li>
+                            <li><a class="dropdown-item" href="{{ route('orders.index') }}">Đơn hàng của tôi</a></li>
+                            <li><a class="dropdown-item" href="{{ route('wishlist.index') }}">Yêu thích</a></li>
+                            @can('admin.access')
+                                <li><a class="dropdown-item" href="{{ route('admin.dashboard') }}">Trang quản trị</a></li>
+                            @endcan
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <form method="POST" action="{{ route('logout') }}" data-no-loading>
+                                    @csrf
+                                    <button type="submit" class="dropdown-item">Đăng xuất</button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                @else
+                    <a class="header-action d-none d-md-inline" href="{{ route('login') }}">Đăng nhập</a>
+                    <a class="header-action d-none d-md-inline" href="{{ route('register') }}">Đăng ký</a>
+                    <a class="header-action d-md-none" href="{{ route('login') }}" aria-label="Đăng nhập"><i class="bi bi-person fs-5" aria-hidden="true"></i></a>
+                @endauth
+                <a href="{{ route('wishlist.index') }}" class="header-action position-relative" aria-label="Yêu thích{{ $wishlistCount ? " ({$wishlistCount} sản phẩm)" : '' }}">
+                    <i class="bi bi-heart fs-5" aria-hidden="true"></i>
+                    @if ($wishlistCount)
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-primary">{{ $wishlistCount }}</span>
+                    @endif
+                </a>
+                <a href="{{ route('cart.show') }}" class="header-action position-relative" aria-label="Giỏ hàng{{ $cartCount ? " ({$cartCount} sản phẩm)" : '' }}">
+                    <i class="bi bi-cart2 fs-5" aria-hidden="true"></i>
+                    @if ($cartCount)
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-danger">{{ $cartCount }}</span>
+                    @endif
+                </a>
+                <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                        aria-controls="mainNav" aria-expanded="false" aria-label="Mở menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+        </div>
 
-                <div class="collapse navbar-collapse" id="mainNav">
-                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                        <li class="nav-item"><a class="nav-link" href="{{ route('products.index') }}">Tất cả sản phẩm</a></li>
+        <nav class="navbar navbar-expand-lg site-nav" aria-label="Điều hướng chính">
+            <div class="container">
+                <div class="collapse navbar-collapse justify-content-center" id="mainNav">
+                    <ul class="navbar-nav mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Trang chủ</a></li>
                         @foreach ($navCategories as $root)
                             @if (empty($root['children']))
                                 <li class="nav-item"><a class="nav-link" href="{{ route('categories.show', $root['slug']) }}">{{ $root['name'] }}</a></li>
@@ -77,12 +93,10 @@
                                 </li>
                             @endif
                         @endforeach
+                        <li class="nav-item"><a class="nav-link {{ request()->routeIs('products.index') ? 'active' : '' }}" href="{{ route('products.index') }}">Tất cả sản phẩm</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('home') }}#home-blog">Tin tức</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contact">Liên hệ</a></li>
                     </ul>
-                    <form action="{{ route('products.index') }}" method="GET" role="search" class="d-flex" data-no-loading>
-                        <label for="site-search" class="visually-hidden">Tìm sản phẩm</label>
-                        <input id="site-search" name="q" type="search" class="form-control" placeholder="Tìm sản phẩm…" value="{{ request()->routeIs('products.index') ? request('q') : '' }}" maxlength="100">
-                        <button class="btn btn-outline-secondary ms-1" type="submit" aria-label="Tìm kiếm"><i class="bi bi-search" aria-hidden="true"></i></button>
-                    </form>
                 </div>
             </div>
         </nav>
@@ -93,15 +107,55 @@
         @yield('content')
     </main>
 
-    <footer class="border-top py-4 mt-auto">
-        <div class="container small text-body-secondary d-flex flex-wrap justify-content-between gap-2">
-            <span>© {{ date('Y') }} {{ \App\Helpers\Settings::get('store.name') }}
-                @if ($tagline = \App\Helpers\Settings::get('store.tagline')) · {{ $tagline }}@endif
-            </span>
-            @if ($phone = \App\Helpers\Settings::get('store.phone'))<span><i class="bi bi-telephone me-1" aria-hidden="true"></i><a href="tel:{{ preg_replace('/[^0-9+]/', '', $phone) }}" class="text-reset">{{ $phone }}</a></span>@endif
-            @if ($email = \App\Helpers\Settings::get('store.email'))<span><i class="bi bi-envelope me-1" aria-hidden="true"></i><a href="mailto:{{ $email }}" class="text-reset">{{ $email }}</a></span>@endif
-            @if ($address = \App\Helpers\Settings::get('store.address'))<span><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>{{ $address }}</span>@endif
-            <span><a href="{{ route('categories.index') }}" class="text-reset">Danh mục</a> · <a href="{{ route('products.index') }}" class="text-reset">Sản phẩm</a></span>
+    <footer class="site-footer mt-auto" id="contact">
+        <div class="container py-4">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <a href="{{ route('home') }}" class="brand">{{ \App\Helpers\Settings::get('store.name') }}</a>
+                    @if ($tagline = \App\Helpers\Settings::get('store.tagline'))<p class="text-body-secondary mt-2 mb-0">{{ $tagline }}</p>@endif
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h3>Hỗ trợ khách hàng</h3>
+                    <ul>
+                        <li>Trung tâm trợ giúp</li>
+                        <li>Chính sách đổi trả</li>
+                        <li>Phương thức thanh toán</li>
+                        <li>Vận chuyển</li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h3>Về chúng tôi</h3>
+                    <ul>
+                        <li>Giới thiệu</li>
+                        <li>Tuyển dụng</li>
+                        <li><a href="#contact" class="text-reset text-decoration-none">Liên hệ</a></li>
+                        <li><a href="{{ route('home') }}#home-blog" class="text-reset text-decoration-none">Tin tức</a></li>
+                    </ul>
+                    @if ($phone = \App\Helpers\Settings::get('store.phone'))<div class="mt-2"><i class="bi bi-telephone me-1" aria-hidden="true"></i><a href="tel:{{ preg_replace('/[^0-9+]/', '', $phone) }}" class="text-reset">{{ $phone }}</a></div>@endif
+                    @if ($email = \App\Helpers\Settings::get('store.email'))<div><i class="bi bi-envelope me-1" aria-hidden="true"></i><a href="mailto:{{ $email }}" class="text-reset">{{ $email }}</a></div>@endif
+                    @if ($address = \App\Helpers\Settings::get('store.address'))<div><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>{{ $address }}</div>@endif
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h3>Kết nối với chúng tôi</h3>
+                    <div class="social d-flex gap-2">
+                        <a href="https://facebook.com" rel="noopener" class="social-fb" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+                        <a href="https://instagram.com" rel="noopener" class="social-ig" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+                        <a href="https://youtube.com" rel="noopener" class="social-yt" aria-label="YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></a>
+                        <a href="https://tiktok.com" rel="noopener" class="social-tt" aria-label="TikTok"><i class="bi bi-tiktok" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h3><i class="bi bi-shield-check me-1" aria-hidden="true"></i>Thanh toán an toàn</h3>
+                    <div class="d-flex flex-wrap gap-1">
+                        <span class="pay text-primary">VISA</span><span class="pay text-danger">Mastercard</span><span class="pay text-primary">PayPal</span>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-3">
+            <div class="d-flex flex-wrap justify-content-between gap-2 text-body-secondary">
+                <span>© {{ date('Y') }} {{ \App\Helpers\Settings::get('store.name') }}. All rights reserved.</span>
+                <span>Điều khoản sử dụng &nbsp;|&nbsp; Chính sách bảo mật</span>
+            </div>
         </div>
     </footer>
 

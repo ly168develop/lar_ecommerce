@@ -1,0 +1,466 @@
+// Storefront chrome + home page (StyleShop mockup).
+
+.topbar {
+    background: $light;
+    border-bottom: 1px solid $border-color;
+    font-size: 0.78rem;
+    color: $body-color;
+
+    i {
+        color: $primary;
+    }
+}
+
+.site-header {
+    background: #fff;
+    border-bottom: 1px solid $border-color;
+}
+
+.header-search {
+    max-width: 40rem;
+
+    .form-control {
+        border-radius: 999px 0 0 999px;
+        border-right: 0;
+        background: #fff;
+    }
+
+    .btn {
+        border-radius: 0 999px 999px 0;
+        padding-inline: 1.1rem;
+    }
+}
+
+.header-action {
+    color: $body-color;
+    text-decoration: none;
+    font-size: 0.85rem;
+
+    &:hover {
+        color: $primary;
+    }
+}
+
+.site-nav {
+    padding-block: 0;
+
+    .nav-link {
+        padding: 0.7rem 0;
+        margin-inline: 1rem;
+        font-weight: 500;
+        font-size: 0.9rem;
+        color: $body-color;
+        border-bottom: 2px solid transparent;
+
+        &:hover,
+        &.active {
+            color: $primary;
+            border-bottom-color: $primary;
+        }
+    }
+
+    @include media-breakpoint-down(lg) {
+        .nav-link {
+            padding: 0.5rem 0;
+            margin-inline: 0;
+            border-bottom: 0;
+        }
+    }
+}
+
+// Section header: icon + title on the left, "Xem tất cả" on the right.
+.section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.9rem;
+
+    h2 {
+        font-size: 1.15rem;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    a {
+        font-size: 0.8rem;
+        text-decoration: none;
+        font-weight: 500;
+    }
+}
+
+// Hero
+.home-hero {
+    position: relative;
+    border-radius: $border-radius-lg * 1.5;
+    overflow: hidden;
+    background: linear-gradient(100deg, #eaf3fb 0%, #d9e9f8 45%, #bcd6ee 100%);
+
+    .hero-slide {
+        min-height: 20rem;
+        display: flex;
+        align-items: center;
+    }
+
+    .hero-eyebrow {
+        letter-spacing: 0.06em;
+        font-weight: 500;
+        font-size: 0.85rem;
+    }
+
+    .hero-title {
+        font-size: clamp(2rem, 4.5vw, 3.2rem);
+        line-height: 1.1;
+        font-weight: 800;
+    }
+
+    .hero-art {
+        font-size: clamp(6rem, 14vw, 12rem);
+        color: rgba($primary, 0.18);
+        line-height: 1;
+    }
+
+    .hero-script {
+        font-family: 'Brush Script MT', 'Segoe Script', cursive;
+        font-size: 1.6rem;
+        color: $primary;
+        transform: rotate(-6deg);
+    }
+
+    .banner-img {
+        aspect-ratio: 3 / 1;
+        min-height: 12rem;
+    }
+}
+
+.hero-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    border: 0;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba($dark, 0.18);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: $dark;
+
+    &.prev {
+        left: 0.9rem;
+    }
+
+    &.next {
+        right: 0.9rem;
+    }
+}
+
+// Category circles
+.cat-circle {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: $body-color;
+
+    .cat-circle-icon {
+        flex: none;
+        width: 3.5rem;
+        height: 3.5rem;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: #fff;
+    }
+
+    small {
+        display: block;
+        color: $body-secondary-color;
+        font-size: 0.72rem;
+        line-height: 1.3;
+    }
+
+    &:hover strong {
+        color: $primary;
+    }
+}
+
+// Promo banners (hardcoded)
+.promo {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    min-height: 9.5rem;
+    padding: 1.4rem 1.5rem;
+    border-radius: $border-radius-lg;
+    text-decoration: none;
+    color: $dark;
+
+    .promo-title {
+        font-weight: 800;
+        font-size: 1.35rem;
+        line-height: 1.15;
+        text-transform: uppercase;
+    }
+
+    .promo-big {
+        font-size: 2.6rem;
+        font-weight: 800;
+        line-height: 1;
+        color: $danger;
+    }
+
+    .promo-art {
+        position: absolute;
+        right: 1rem;
+        bottom: -0.6rem;
+        font-size: 7.5rem;
+        line-height: 1;
+        opacity: 0.35;
+    }
+
+    &.promo-sale {
+        background: linear-gradient(120deg, #fde0dc, #fbc4bd);
+    }
+
+    &.promo-basic {
+        background: linear-gradient(120deg, #dcecfb, #b9d7f2);
+    }
+
+    &.promo-shoes {
+        background: linear-gradient(120deg, #fdeed8, #f8d9ad);
+    }
+
+    &.promo-side {
+        min-height: 100%;
+        background: linear-gradient(160deg, #cfe5f8, #5f9fd6);
+        color: #fff;
+    }
+}
+
+// Boxed sections
+.panel {
+    border: 1px solid $border-color;
+    border-radius: $border-radius-lg;
+    padding: 1rem;
+    background: #fff;
+    height: 100%;
+}
+
+// Compact product tile
+.tile {
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid $border-color;
+    border-radius: $border-radius;
+    padding: 0.5rem;
+    background: #fff;
+
+    .product-img {
+        border-radius: $border-radius-sm;
+    }
+
+    .tile-name {
+        font-size: 0.82rem;
+        font-weight: 500;
+        line-height: 1.3;
+        margin: 0.5rem 0 0.25rem;
+        color: $body-color;
+        text-decoration: none;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+        }
+    }
+
+    .tile-price {
+        font-weight: 700;
+        color: $danger;
+        font-size: 0.9rem;
+    }
+
+    .tile-old {
+        font-size: 0.72rem;
+        color: $body-secondary-color;
+    }
+
+    .tile-badge {
+        position: absolute;
+        top: 0.9rem;
+        left: 0.9rem;
+        z-index: 1;
+        font-size: 0.68rem;
+        font-weight: 600;
+        background: $danger;
+        color: #fff;
+        border-radius: 999px;
+        padding: 0.1rem 0.5rem;
+    }
+
+    .tile-rank {
+        position: absolute;
+        top: 0.9rem;
+        left: 0.9rem;
+        z-index: 1;
+        width: 1.5rem;
+        height: 1.5rem;
+        border-radius: 50%;
+        background: $danger;
+        color: #fff;
+        font-size: 0.75rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+// Popular categories grid
+.cat-card {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    color: $body-color;
+    border: 1px solid $border-color;
+    border-radius: $border-radius;
+    padding: 0.6rem 0.4rem;
+    height: 100%;
+
+    .product-img {
+        aspect-ratio: 1;
+        background: $light;
+    }
+
+    strong {
+        display: block;
+        font-size: 0.82rem;
+        margin-top: 0.4rem;
+    }
+
+    small {
+        color: $body-secondary-color;
+        font-size: 0.72rem;
+    }
+
+    &:hover strong {
+        color: $primary;
+    }
+}
+
+.review-card {
+    border: 1px solid $border-color;
+    border-radius: $border-radius;
+    padding: 0.9rem;
+    height: 100%;
+    font-size: 0.82rem;
+
+    .avatar {
+        width: 2.4rem;
+        height: 2.4rem;
+        border-radius: 50%;
+        background: rgba($primary, 0.12);
+        color: $primary;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+    }
+}
+
+.blog-card {
+    display: block;
+    border: 1px solid $border-color;
+    border-radius: $border-radius;
+    overflow: hidden;
+    text-decoration: none;
+    color: $body-color;
+    height: 100%;
+    font-size: 0.8rem;
+
+    .blog-thumb {
+        aspect-ratio: 16 / 9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.6rem;
+        color: rgba(#fff, 0.85);
+    }
+}
+
+// Newsletter + footer
+.newsletter {
+    border-radius: $border-radius-lg;
+    background: linear-gradient(100deg, #dcecfb 0%, #eef5fc 55%, #fde9d3 100%);
+    padding: 1.2rem 1.5rem;
+}
+
+.site-footer {
+    border-top: 1px solid $border-color;
+    background: #fff;
+    font-size: 0.82rem;
+
+    h3 {
+        font-size: 0.85rem;
+        margin-bottom: 0.7rem;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+
+        li {
+            margin-bottom: 0.3rem;
+            color: $body-secondary-color;
+        }
+    }
+
+    .social a {
+        width: 2rem;
+        height: 2rem;
+        border-radius: 50%;
+        color: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+    }
+
+    .pay {
+        font-weight: 800;
+        font-style: italic;
+        border: 1px solid $border-color;
+        border-radius: $border-radius-sm;
+        padding: 0.1rem 0.5rem;
+        font-size: 0.8rem;
+    }
+}
+
+// Bootstrap stops at 6 row-cols; the categories grid wants 8 across on wide screens.
+@include media-breakpoint-up(lg) {
+    .row-cols-lg-8 > * {
+        flex: 0 0 auto;
+        width: 12.5%;
+    }
+}
+
+.social-fb { background: #1877f2; }
+.social-ig { background: #e1306c; }
+.social-yt { background: #ff0000; }
+.social-tt { background: #000; }

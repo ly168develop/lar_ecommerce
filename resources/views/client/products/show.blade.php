@@ -17,7 +17,7 @@
 
     $prices = $useVariants ? $variants->map(fn ($v) => $v->effectivePrice($product)) : collect([$product->currentPrice()]);
     $schema = array_filter([
-        '@context' => 'https://schema.org',
+        '@'.'context' => 'https://schema.org',
         '@type' => 'Product',
         'name' => $product->name,
         'sku' => $product->sku,

@@ -66,7 +66,7 @@ class BannerTest extends CatalogTestCase
 
     public function test_home_shows_only_live_banners_in_order_and_falls_back_to_the_hero(): void
     {
-        $this->get('/')->assertSee('Sản phẩm chọn lọc, giá rõ ràng.')->assertDontSee('home-banners');
+        $this->get('/')->assertSee('lan tỏa phong cách')->assertDontSee('banner-img', false);
 
         $mk = fn (array $a) => Banner::create($a + ['image' => 'banners/x.jpg']);
         $mk(['title' => 'Thứ hai', 'sort_order' => 2]);
@@ -79,7 +79,7 @@ class BannerTest extends CatalogTestCase
 
         $this->get('/')->assertOk()->assertSeeInOrder(['alt="Thứ nhất"', 'alt="Thứ hai"'], false)
             ->assertDontSee('Đã tắt')->assertDontSee('Hết hạn')->assertDontSee('Chưa tới')->assertDontSee('Đã xoá')
-            ->assertDontSee('Sản phẩm chọn lọc, giá rõ ràng.');
+            ->assertDontSee('lan tỏa phong cách');
     }
 
     public function test_home_updates_immediately_after_a_banner_change(): void

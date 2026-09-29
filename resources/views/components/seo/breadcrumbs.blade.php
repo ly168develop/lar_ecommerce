@@ -3,7 +3,7 @@
 
 @php
     $schema = [
-        '@context' => 'https://schema.org',
+        '@'.'context' => 'https://schema.org',
         '@type' => 'BreadcrumbList',
         'itemListElement' => collect($items)->values()->map(fn ($item, $i) => [
             '@type' => 'ListItem', 'position' => $i + 1, 'name' => $item[0], 'item' => $item[1],

@@ -1,5 +1,4 @@
 import '@fontsource-variable/dm-sans';
-import '@fontsource-variable/fraunces';
 import '../scss/app.scss';
 import * as bootstrap from 'bootstrap';
 

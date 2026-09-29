@@ -1,24 +1,24 @@
 // Design tokens — override Bootstrap defaults before it is imported.
-// Palette: warm paper neutrals + terracotta accent (avoids the stock Bootstrap blue).
+// Palette: white surfaces + navy primary (StyleShop mockup), red for sale, warm accents.
 
-$primary: #b4472b;
-$secondary: #6b6660;
+$primary: #12457a;
+$secondary: #5f6b7a;
 $success: #3f7d4e;
 $info: #2f6f8f;
 $warning: #c98a1b;
-$danger: #b3261e;
-$light: #f4f0ea;
-$dark: #1f1d1b;
+$danger: #e53935;
+$light: #f2f6fb;
+$dark: #16233a;
 
-$body-bg: #faf8f5;
-$body-color: #1f1d1b;
-$body-secondary-color: #6b6660;
-$border-color: #e4ddd3;
+$body-bg: #ffffff;
+$body-color: #16233a;
+$body-secondary-color: #5f6b7a;
+$border-color: #e3e9f1;
 
 $font-family-sans-serif: 'DM Sans Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-$headings-font-family: 'Fraunces Variable', Georgia, serif;
-$headings-font-weight: 600;
-$headings-color: #1f1d1b;
+$headings-font-family: 'DM Sans Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+$headings-font-weight: 700;
+$headings-color: #16233a;
 $font-size-base: 0.9375rem;
 $line-height-base: 1.6;
 
@@ -35,6 +35,6 @@ $input-focus-border-color: $primary;
 $focus-ring-color: rgba($primary, 0.35);
 
 $card-border-color: $border-color;
-$card-box-shadow: 0 1px 2px rgba(31, 29, 27, 0.04);
+$card-box-shadow: 0 1px 2px rgba(22, 35, 58, 0.05);
 $link-color: $primary;
 $link-hover-color: darken($primary, 10%);
