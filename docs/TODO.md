@@ -5,7 +5,7 @@
 - [x] Phase 2 — Authentication & Authorization
 - [x] Phase 3 — Admin foundation
 - [x] Phase 4 — Product management
-- [ ] Phase 5 — Client store
+- [x] Phase 5 — Client store
 - [ ] Phase 6 — Cart & checkout
 - [ ] Phase 7 — Payment
 - [ ] Phase 8 — Order management
@@ -27,5 +27,8 @@
 - [ ] Đổi `SESSION_SECURE_COOKIE`, `APP_DEBUG=false` ở production (Phase 14 / DEPLOYMENT.md)
 - [ ] Dark mode admin (tuỳ chọn, Phase 13)
 - [ ] Ảnh sản phẩm: sắp xếp thứ tự (kéo thả) và alt text riêng từng ảnh
-- [ ] Seed ảnh mẫu / placeholder cho storefront (Phase 5)
+- [ ] Seed ảnh mẫu cho storefront (hiện dùng placeholder)
 - [ ] Cân nhắc thứ tự thuộc tính biến thể (MySQL JSON không giữ thứ tự khoá)
+- [ ] Banner homepage: CRUD admin (`banners.*`) và hiển thị (bảng đã có)
+- [ ] Xem trước sản phẩm nháp cho staff trên storefront
+- [ ] Cân nhắc FULLTEXT / cache menu danh mục ở Phase 11

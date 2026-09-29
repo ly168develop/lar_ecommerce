@@ -3,22 +3,26 @@
 @section('body-class', 'd-flex flex-column min-vh-100')
 
 @section('body')
-    <nav class="navbar navbar-expand-md bg-body border-bottom" aria-label="Điều hướng chính">
-        <div class="container">
-            <a href="{{ route('home') }}" class="brand navbar-brand">{{ config('app.name') }}</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
-                    aria-controls="mainNav" aria-expanded="false" aria-label="Mở menu">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="mainNav">
-                <ul class="navbar-nav ms-auto align-items-md-center gap-md-2">
+    <header class="bg-body border-bottom">
+        <nav class="navbar navbar-expand-lg" aria-label="Điều hướng chính">
+            <div class="container gap-2">
+                <a href="{{ route('home') }}" class="brand navbar-brand me-lg-4">{{ config('app.name') }}</a>
+
+                <div class="d-flex align-items-center gap-1 order-lg-last">
+                    <a href="{{ route('wishlist.index') }}" class="btn btn-link text-reset position-relative" aria-label="Yêu thích{{ $wishlistCount ? " ({$wishlistCount} sản phẩm)" : '' }}">
+                        <i class="bi bi-heart fs-5" aria-hidden="true"></i>
+                        @if ($wishlistCount)
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-primary" style="margin-left:-0.6rem;margin-top:0.6rem">{{ $wishlistCount }}</span>
+                        @endif
+                    </a>
                     @auth
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                {{ auth()->user()->name }}
-                            </a>
+                        <div class="dropdown">
+                            <button class="btn btn-link text-reset dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-person-circle fs-5 me-1" aria-hidden="true"></i><span class="d-none d-md-inline">{{ auth()->user()->name }}</span>
+                            </button>
                             <ul class="dropdown-menu dropdown-menu-end">
                                 <li><a class="dropdown-item" href="{{ route('account') }}">Tài khoản</a></li>
+                                <li><a class="dropdown-item" href="{{ route('wishlist.index') }}">Yêu thích</a></li>
                                 @can('admin.access')
                                     <li><a class="dropdown-item" href="{{ route('admin.dashboard') }}">Trang quản trị</a></li>
                                 @endcan
@@ -30,15 +34,46 @@
                                     </form>
                                 </li>
                             </ul>
-                        </li>
+                        </div>
                     @else
-                        <li class="nav-item"><a class="nav-link" href="{{ route('login') }}">Đăng nhập</a></li>
-                        <li class="nav-item"><x-ui.button variant="primary" :href="route('register')" class="btn-sm">Đăng ký</x-ui.button></li>
+                        <a class="btn btn-link text-reset d-none d-md-inline" href="{{ route('login') }}">Đăng nhập</a>
+                        <x-ui.button :href="route('register')" class="btn-sm d-none d-md-inline">Đăng ký</x-ui.button>
+                        <a class="btn btn-link text-reset d-md-none" href="{{ route('login') }}" aria-label="Đăng nhập"><i class="bi bi-person fs-5" aria-hidden="true"></i></a>
                     @endauth
-                </ul>
+                    <button class="navbar-toggler ms-1" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                            aria-controls="mainNav" aria-expanded="false" aria-label="Mở menu">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                </div>
+
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="{{ route('products.index') }}">Tất cả sản phẩm</a></li>
+                        @foreach ($navCategories as $root)
+                            @if ($root->children->isEmpty())
+                                <li class="nav-item"><a class="nav-link" href="{{ route('categories.show', $root) }}">{{ $root->name }}</a></li>
+                            @else
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" href="{{ route('categories.show', $root) }}" role="button" data-bs-toggle="dropdown" aria-expanded="false">{{ $root->name }}</a>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item fw-medium" href="{{ route('categories.show', $root) }}">Tất cả {{ $root->name }}</a></li>
+                                        @foreach ($root->children as $child)
+                                            <li><a class="dropdown-item" href="{{ route('categories.show', $child) }}">{{ $child->name }}</a></li>
+                                        @endforeach
+                                    </ul>
+                                </li>
+                            @endif
+                        @endforeach
+                    </ul>
+                    <form action="{{ route('products.index') }}" method="GET" role="search" class="d-flex" data-no-loading>
+                        <label for="site-search" class="visually-hidden">Tìm sản phẩm</label>
+                        <input id="site-search" name="q" type="search" class="form-control" placeholder="Tìm sản phẩm…" value="{{ request()->routeIs('products.index') ? request('q') : '' }}" maxlength="100">
+                        <button class="btn btn-outline-secondary ms-1" type="submit" aria-label="Tìm kiếm"><i class="bi bi-search" aria-hidden="true"></i></button>
+                    </form>
+                </div>
             </div>
-        </div>
-    </nav>
+        </nav>
+    </header>
 
     <main id="main" class="container py-4 flex-grow-1">
         <x-ui.flash />
@@ -46,8 +81,11 @@
     </main>
 
     <footer class="border-top py-4 mt-auto">
-        <div class="container small text-body-secondary">
-            © {{ date('Y') }} {{ config('app.name') }}
+        <div class="container small text-body-secondary d-flex flex-wrap justify-content-between gap-2">
+            <span>© {{ date('Y') }} {{ config('app.name') }}</span>
+            <span><a href="{{ route('categories.index') }}" class="text-reset">Danh mục</a> · <a href="{{ route('products.index') }}" class="text-reset">Sản phẩm</a></span>
         </div>
     </footer>
+
+    <x-ui.toast-container />
 @endsection

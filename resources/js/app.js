@@ -21,6 +21,29 @@ document.addEventListener('submit', (event) => {
     }
 });
 
+// Product page: gallery thumbnails swap the main image.
+document.querySelectorAll('[data-gallery-src]').forEach((thumb) => {
+    thumb.addEventListener('click', () => {
+        const main = document.getElementById('gallery-main');
+        if (main && main.tagName === 'IMG') {
+            main.src = thumb.dataset.gallerySrc;
+        }
+        document.querySelectorAll('[data-gallery-src]').forEach((t) => t.setAttribute('aria-current', String(t === thumb)));
+    });
+});
+
+// Product page: choosing a variant swaps price, stock message and SKU using server-rendered <template>s.
+document.querySelectorAll('#variant-picker input[name="variant"]').forEach((radio) => {
+    radio.addEventListener('change', () => {
+        const price = document.querySelector(`template[data-price-for="${radio.value}"]`);
+        const stock = document.querySelector(`template[data-stock-for="${radio.value}"]`);
+        if (price) document.getElementById('product-price').replaceChildren(price.content.cloneNode(true));
+        if (stock) document.getElementById('product-stock').replaceChildren(stock.content.cloneNode(true));
+        const sku = document.getElementById('product-sku');
+        if (sku && radio.dataset.sku) sku.textContent = radio.dataset.sku;
+    });
+});
+
 // Flash toasts rendered by <x-ui.toast-container>.
 document.querySelectorAll('.toast').forEach((el) => bootstrap.Toast.getOrCreateInstance(el).show());
 

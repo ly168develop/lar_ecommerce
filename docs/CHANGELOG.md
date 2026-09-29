@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Phase 5 — Client Store
+- Trang chủ, danh sách sản phẩm (tìm kiếm, lọc thương hiệu/giá/còn hàng, sắp xếp, phân trang), danh mục (gồm con), chi tiết sản phẩm (gallery, biến thể, tồn kho, liên quan), wishlist.
+- Quy tắc hiển thị: chỉ sản phẩm active trong danh mục active.
+- SEO: title/description, canonical, Open Graph, JSON-LD Product, noindex cho trang lọc/tìm kiếm.
+- Component `x-shop.*`, `x-seo`; view composer cho menu danh mục và badge yêu thích.
+
 ### Phase 4 — Product Management
 - Danh mục dạng cây (tối đa 3 cấp, chống vòng lặp), thương hiệu, sản phẩm: CRUD admin theo permission, xoá mềm + khôi phục, audit log.
 - Ảnh: pipeline upload an toàn (dò loại thật, mã hoá lại bằng GD, tên ngẫu nhiên, thumbnail, disk cấu hình được), ảnh đại diện.

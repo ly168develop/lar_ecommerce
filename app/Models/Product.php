@@ -61,6 +61,15 @@ class Product extends Model
         return $this->hasOne(ProductImage::class)->ofMany(['is_primary' => 'max', 'sort_order' => 'min', 'id' => 'min']);
     }
 
+    public function wishlistedBy(?User $user): bool
+    {
+        return $user !== null
+            && WishlistItem::query()
+                ->where('product_id', $this->id)
+                ->whereHas('wishlist', fn ($q) => $q->where('user_id', $user->id))
+                ->exists();
+    }
+
     public function isOnSale(?CarbonInterface $at = null): bool
     {
         $at ??= now();
