@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Client\AccountController;
+use App\Http\Controllers\Client\AddressController;
 use App\Http\Controllers\Client\CartController;
 use App\Http\Controllers\Client\CategoryController;
 use App\Http\Controllers\Client\CheckoutController;
@@ -40,6 +41,13 @@ Route::get('payments/{driver}/return', PaymentReturnController::class)->middlewa
 
 Route::middleware(['auth', 'active'])->group(function () {
     Route::get('account', [AccountController::class, 'index'])->name('account');
+
+    Route::get('account/addresses', [AddressController::class, 'index'])->name('addresses.index');
+    Route::post('account/addresses', [AddressController::class, 'store'])->name('addresses.store');
+    Route::get('account/addresses/{address}/edit', [AddressController::class, 'edit'])->name('addresses.edit');
+    Route::put('account/addresses/{address}', [AddressController::class, 'update'])->name('addresses.update');
+    Route::patch('account/addresses/{address}/default', [AddressController::class, 'default'])->name('addresses.default');
+    Route::delete('account/addresses/{address}', [AddressController::class, 'destroy'])->name('addresses.destroy');
 
     Route::get('wishlist', [WishlistController::class, 'index'])->name('wishlist.index');
     Route::post('wishlist/{product:slug}', [WishlistController::class, 'store'])->name('wishlist.store');

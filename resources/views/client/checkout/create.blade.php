@@ -32,6 +32,7 @@
                 </x-ui.card>
 
                 <x-ui.card title="Địa chỉ giao hàng" class="mb-3">
+                    <p class="small mb-2"><a href="{{ route('addresses.index') }}">Quản lý sổ địa chỉ</a></p>
                     @if ($addresses->isNotEmpty())
                         <fieldset class="mb-3">
                             <legend class="visually-hidden">Chọn địa chỉ</legend>
