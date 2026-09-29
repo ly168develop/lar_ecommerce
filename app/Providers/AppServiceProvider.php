@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use App\Listeners\MergeGuestCart;
+use App\Models\Banner;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Inventory;
@@ -38,7 +39,7 @@ class AppServiceProvider extends ServiceProvider
     /** Any write to catalog data invalidates the versioned storefront cache (see CatalogCache). */
     private function configureCatalogCache(): void
     {
-        foreach ([Product::class, ProductImage::class, ProductVariant::class, Inventory::class, Category::class, Brand::class, Review::class] as $model) {
+        foreach ([Product::class, ProductImage::class, ProductVariant::class, Inventory::class, Category::class, Brand::class, Review::class, Banner::class] as $model) {
             $events = in_array(SoftDeletes::class, class_uses_recursive($model), true) ? ['saved', 'deleted', 'restored'] : ['saved', 'deleted'];
 
             foreach ($events as $event) {

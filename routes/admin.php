@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AuditLogController;
+use App\Http\Controllers\Admin\BannerController;
 use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CouponController;
@@ -79,6 +80,16 @@ Route::prefix('admin')
             Route::get('/', 'index')->name('index');
             Route::patch('{review}', 'moderate')->name('moderate');
             Route::delete('{review}', 'destroy')->name('destroy');
+        });
+
+        // Homepage banners.
+        Route::prefix('banners')->name('banners.')->controller(BannerController::class)->group(function () {
+            Route::get('/', 'index')->middleware('can:banners.view')->name('index');
+            Route::get('create', 'create')->middleware('can:banners.create')->name('create');
+            Route::post('/', 'store')->middleware('can:banners.create')->name('store');
+            Route::get('{banner}/edit', 'edit')->middleware('can:banners.update')->name('edit');
+            Route::put('{banner}', 'update')->middleware('can:banners.update')->name('update');
+            Route::delete('{banner}', 'destroy')->middleware('can:banners.delete')->name('destroy');
         });
 
         // Coupons (soft delete only; usages stay on past orders).

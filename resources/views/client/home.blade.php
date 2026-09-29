@@ -15,6 +15,26 @@
 @endpush
 
 @section('content')
+    @if ($banners->isNotEmpty())
+        <section id="home-banners" class="carousel slide mb-5" data-bs-ride="false" aria-roledescription="carousel" aria-label="Ưu đãi nổi bật">
+            <div class="carousel-inner rounded-4 overflow-hidden">
+                @foreach ($banners as $banner)
+                    <div class="carousel-item {{ $loop->first ? 'active' : '' }}" role="group" aria-roledescription="slide" aria-label="{{ $loop->iteration }} / {{ $loop->count }}">
+                        @php($img = '<img src="'.e(\App\Helpers\Media::url($banner->image)).'" alt="'.e($banner->title).'" class="d-block w-100 banner-img"'.($loop->first ? ' fetchpriority="high"' : ' loading="lazy"').'>')
+                        @if ($banner->link)
+                            <a href="{{ $banner->link }}" @if (str_starts_with($banner->link, 'http')) rel="noopener" @endif>{!! $img !!}</a>
+                        @else
+                            {!! $img !!}
+                        @endif
+                    </div>
+                @endforeach
+            </div>
+            @if ($banners->count() > 1)
+                <button class="carousel-control-prev" type="button" data-bs-target="#home-banners" data-bs-slide="prev"><span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Ảnh trước</span></button>
+                <button class="carousel-control-next" type="button" data-bs-target="#home-banners" data-bs-slide="next"><span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Ảnh sau</span></button>
+            @endif
+        </section>
+    @else
     <section class="hero p-4 p-md-5 mb-5">
         <div class="col-lg-7">
             <p class="text-primary fw-medium mb-2">Chào mừng đến với {{ config('app.name') }}</p>
@@ -23,6 +43,7 @@
             <x-ui.button :href="route('products.index')" class="btn-lg">Xem tất cả sản phẩm</x-ui.button>
         </div>
     </section>
+    @endif
 
     @if ($categories->isNotEmpty())
         <section class="mb-5" aria-labelledby="home-categories">
