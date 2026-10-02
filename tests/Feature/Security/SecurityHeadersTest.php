@@ -64,6 +64,26 @@ class SecurityHeadersTest extends TestCase
         $this->get('https://localhost/')->assertHeader('Strict-Transport-Security');
     }
 
+    public function test_vite_dev_server_is_allowed_without_an_ipv6_literal_and_never_in_production(): void
+    {
+        $hot = public_path('hot');
+        $had = is_file($hot) ? file_get_contents($hot) : null;
+        file_put_contents($hot, 'http://[::1]:5173');
+
+        try {
+            $csp = $this->get('/login')->headers->get('Content-Security-Policy');
+            $this->assertStringNotContainsString('[::1]', $csp, 'IPv6 literals make the whole source list invalid in browsers');
+            $this->assertMatchesRegularExpression("/script-src [^;]*\bhttp:/", $csp);
+            $this->assertMatchesRegularExpression("/connect-src [^;]*\bws:/", $csp);
+
+            $this->app['env'] = 'production';
+            $prod = $this->get('/login')->headers->get('Content-Security-Policy');
+            $this->assertDoesNotMatchRegularExpression("/script-src [^;]*\bhttp:/", $prod);
+        } finally {
+            $had === null ? @unlink($hot) : file_put_contents($hot, $had);
+        }
+    }
+
     public function test_no_page_template_contains_inline_event_handlers_or_unnonced_scripts(): void
     {
         $offenders = [];

@@ -57,6 +57,13 @@ if (document.querySelector('[data-warn-unsaved]')) {
     });
 }
 
+// After a failed submit the page is re-rendered with errors: put the cursor on the first invalid field.
+const firstInvalid = document.querySelector('.is-invalid');
+if (firstInvalid && !document.activeElement?.matches('input, textarea, select')) {
+    firstInvalid.focus({ preventScroll: true });
+    firstInvalid.scrollIntoView({ block: 'center', behavior: 'auto' });
+}
+
 // Prevent double submits: disable the submit button and show a busy state.
 document.addEventListener('submit', (event) => {
     const form = event.target;

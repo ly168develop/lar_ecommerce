@@ -110,3 +110,118 @@
 .filter-panel .form-label {
     font-size: 0.85rem;
 }
+
+// --- Purchase flow (product detail, cart, checkout) -----------------------------------------------------
+
+.qty-input {
+    width: 5rem;
+}
+
+.qty-input-lg {
+    width: 6rem;
+}
+
+.cart-thumb {
+    flex: none;
+    width: 5rem;
+
+    @include media-breakpoint-down(sm) {
+        width: 4rem;
+    }
+}
+
+.summary-thumb {
+    flex: none;
+    width: 2.75rem;
+}
+
+// Line length for running text.
+.prose {
+    max-width: 70ch;
+}
+
+// The gallery and the order summary stay in view while the other column scrolls (desktop only).
+@include media-breakpoint-up(lg) {
+    .sticky-panel {
+        position: sticky;
+        top: 7.5rem;
+        align-self: flex-start;
+    }
+}
+
+// Radio choices as whole-card targets: the label stretches over the card, so there is no dead zone.
+.choice-card {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    margin-bottom: 0.5rem;
+    border: 1px solid $border-color;
+    border-radius: $border-radius;
+    background: #fff;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+
+    .form-check-input {
+        flex: none;
+        float: none;
+        margin: 0.2rem 0 0;
+    }
+
+    .form-check-label {
+        flex: 1;
+    }
+
+    &:hover {
+        border-color: rgba($primary, 0.5);
+    }
+
+    &:has(input:checked) {
+        border-color: $primary;
+        background: rgba($primary, 0.04);
+    }
+
+    &:has(input:focus-visible) {
+        outline: 2px solid rgba($primary, 0.5);
+        outline-offset: 2px;
+    }
+}
+
+.trust-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: $body-secondary-color;
+
+    i {
+        color: $primary;
+        margin-right: 0.5rem;
+    }
+}
+
+progress.ship-progress {
+    appearance: none;
+    display: block;
+    height: 0.4rem;
+    border: 0;
+    border-radius: 999px;
+    background: $light;
+
+    &::-webkit-progress-bar {
+        background: $light;
+        border-radius: 999px;
+    }
+
+    &::-webkit-progress-value {
+        background: $primary;
+        border-radius: 999px;
+    }
+
+    &::-moz-progress-bar {
+        background: $primary;
+        border-radius: 999px;
+    }
+}

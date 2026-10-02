@@ -37,17 +37,17 @@
                         <fieldset class="mb-3">
                             <legend class="visually-hidden">Chọn địa chỉ</legend>
                             @foreach ($addresses as $address)
-                                <div class="form-check border rounded-3 p-3 ps-5 mb-2">
+                                <div class="form-check choice-card ps-3">
                                     <input class="form-check-input" type="radio" name="address_id" id="addr-{{ $address->id }}" value="{{ $address->id }}" @checked($useSaved && $chosen === $address->id)>
-                                    <label class="form-check-label d-block" for="addr-{{ $address->id }}">
+                                    <label class="form-check-label stretched-link" for="addr-{{ $address->id }}">
                                         <span class="fw-medium">{{ $address->recipient_name }}</span> · {{ $address->phone }}<br>
                                         <span class="text-body-secondary small">{{ collect([$address->line1, $address->line2, $address->ward, $address->district, $address->city, $address->province])->filter()->implode(', ') }}</span>
                                     </label>
                                 </div>
                             @endforeach
-                            <div class="form-check border rounded-3 p-3 ps-5">
+                            <div class="form-check choice-card ps-3">
                                 <input class="form-check-input" type="radio" name="address_id" id="addr-new" value="" @checked(! $useSaved)>
-                                <label class="form-check-label" for="addr-new">Dùng địa chỉ mới</label>
+                                <label class="form-check-label stretched-link" for="addr-new">Dùng địa chỉ mới</label>
                             </div>
                         </fieldset>
                         @error('address_id')<div class="text-danger small mb-2">{{ $message }}</div>@enderror
@@ -72,7 +72,7 @@
 
                 <x-ui.card title="Phương thức thanh toán" class="mb-3">
                     @foreach ($methods as $method)
-                        <x-ui.radio name="payment_method" :value="$method->value" :label="$method->label()" :checked="$loop->first" />
+                        <x-ui.radio name="payment_method" :value="$method->value" :label="$method->label()" :checked="$loop->first" card />
                     @endforeach
                     @error('payment_method')<div class="text-danger small mt-1">{{ $message }}</div>@enderror
                 </x-ui.card>
@@ -83,11 +83,12 @@
             </div>
 
             <div class="col-lg-5">
-                <x-ui.card title="Đơn hàng của bạn">
+                <x-ui.card title="Đơn hàng của bạn" class="sticky-panel">
                     <ul class="list-unstyled mb-3">
                         @foreach ($summary->lines as $line)
-                            <li class="d-flex justify-content-between gap-2 py-1">
-                                <span>{{ $line->name() }}@if ($line->label()) <span class="text-body-secondary">({{ $line->label() }})</span>@endif × {{ $line->quantity }}</span>
+                            <li class="d-flex align-items-center gap-2 py-2">
+                                @if ($line->product)<span class="summary-thumb"><x-shop.image :path="$line->product->primaryImage?->path" alt="" /></span>@endif
+                                <span class="flex-grow-1">{{ $line->name() }}@if ($line->label()) <span class="text-body-secondary">({{ $line->label() }})</span>@endif <span class="text-body-secondary">× {{ $line->quantity }}</span></span>
                                 <span class="text-nowrap">{{ \App\Helpers\Money::format($line->lineTotal()) }}</span>
                             </li>
                         @endforeach
@@ -103,7 +104,7 @@
                         <div class="small text-body-secondary text-end">Đã gồm VAT {{ \App\Helpers\Money::format($summary->tax) }}</div>
                     </dl>
                     <div class="d-grid"><x-ui.button class="btn-lg">Đặt hàng</x-ui.button></div>
-                    <p class="small text-body-secondary mt-2 mb-0">Bằng việc đặt hàng, bạn đồng ý thanh toán khi nhận hàng theo tổng tiền trên.</p>
+                    <p class="small text-body-secondary mt-2 mb-0">Bằng việc đặt hàng, bạn đồng ý với tổng tiền ở trên và phương thức thanh toán đã chọn.</p>
                     <a href="{{ route('cart.show') }}" class="small">← Quay lại giỏ hàng</a>
                 </x-ui.card>
             </div>

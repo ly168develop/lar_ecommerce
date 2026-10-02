@@ -45,8 +45,11 @@ class SecurityHeaders
     private function policy(): string
     {
         $nonce = Vite::cspNonce();
-        $dev = $this->viteDevOrigin();
-        $devWs = $dev ? preg_replace('#^http#', 'ws', $dev) : null;
+        // While `npm run dev` runs, Vite serves assets and HMR from its own origin. Vite usually listens on `[::1]`,
+        // and a CSP source list cannot express an IPv6 literal (browsers drop it as invalid), so in that situation only
+        // (never in production) the whole http:/ws: scheme is allowed for the dev-served resource types.
+        $dev = $this->viteDevOrigin() ? 'http:' : null;
+        $devWs = $dev ? 'ws:' : null;
 
         $directives = [
             'default-src' => ["'self'"],

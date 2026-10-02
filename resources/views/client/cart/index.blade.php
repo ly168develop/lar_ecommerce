@@ -25,7 +25,7 @@
                         <li class="list-group-item p-3">
                             <div class="d-flex gap-3">
                                 @if ($line->product)
-                                    <a href="{{ route('products.show', $line->product) }}" class="flex-shrink-0" style="width: 5rem" tabindex="-1" aria-hidden="true">
+                                    <a href="{{ route('products.show', $line->product) }}" class="cart-thumb" tabindex="-1" aria-hidden="true">
                                         <x-shop.image :path="$line->product->primaryImage?->path" :alt="$line->name()" />
                                     </a>
                                 @endif
@@ -57,7 +57,7 @@
                                                 @csrf @method('PATCH')
                                                 <label for="qty-{{ $line->item->id }}" class="visually-hidden">Số lượng {{ $line->name() }}</label>
                                                 <input id="qty-{{ $line->item->id }}" name="quantity" type="number" min="1" max="{{ min($maxPerLine, max(1, $line->available)) }}"
-                                                       value="{{ $line->quantity }}" inputmode="numeric" class="form-control form-control-sm" style="width: 5rem">
+                                                       value="{{ $line->quantity }}" inputmode="numeric" class="form-control form-control-sm qty-input">
                                                 <button type="submit" class="btn btn-sm btn-outline-secondary">Cập nhật</button>
                                             </form>
                                         @endif
@@ -71,14 +71,12 @@
                         </li>
                     @endforeach
                 </ul>
-                <form method="POST" action="{{ route('cart.clear') }}" class="mt-2" data-no-loading>
-                    @csrf @method('DELETE')
-                    <button type="submit" class="btn btn-link text-body-secondary p-0 small">Xoá toàn bộ giỏ hàng</button>
-                </form>
+                <button type="button" class="btn btn-link text-body-secondary p-0 small mt-2" data-confirm data-action="{{ route('cart.clear') }}" data-method="DELETE"
+                        data-message="Xoá tất cả sản phẩm khỏi giỏ hàng?" data-confirm-label="Xoá toàn bộ">Xoá toàn bộ giỏ hàng</button>
             </div>
 
             <div class="col-lg-4">
-                <x-ui.card title="Tóm tắt đơn hàng">
+                <x-ui.card title="Tóm tắt đơn hàng" class="sticky-panel">
                     @if ($summary->coupon)
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <span><i class="bi bi-ticket-perforated me-1" aria-hidden="true"></i><code>{{ $summary->coupon->code }}</code></span>
@@ -114,8 +112,13 @@
                         <div class="small text-body-secondary text-end">Đã gồm VAT {{ \App\Helpers\Money::format($summary->tax) }}</div>
                     </dl>
 
-                    @if ($summary->freeShippingRemaining() > 0)
-                        <p class="small text-body-secondary mt-3 mb-0">Mua thêm {{ \App\Helpers\Money::format($summary->freeShippingRemaining()) }} để được miễn phí vận chuyển.</p>
+                    @php($threshold = (int) \App\Helpers\Settings::get('shipping.free_threshold'))
+                    @if ($summary->freeShippingRemaining() > 0 && $threshold > 0)
+                        @php($percent = max(0, min(100, (int) round(($threshold - $summary->freeShippingRemaining()) / $threshold * 100))))
+                        <p class="small text-body-secondary mt-3 mb-1">Mua thêm <strong>{{ \App\Helpers\Money::format($summary->freeShippingRemaining()) }}</strong> để được miễn phí vận chuyển.</p>
+                        <progress class="ship-progress w-100" max="100" value="{{ $percent }}" aria-label="Tiến độ đến mức miễn phí vận chuyển">{{ $percent }}%</progress>
+                    @elseif ($summary->shipping === 0 && $threshold > 0)
+                        <p class="small text-success mt-3 mb-0"><i class="bi bi-check-circle me-1" aria-hidden="true"></i>Đơn hàng được miễn phí vận chuyển.</p>
                     @endif
 
                     <div class="d-grid mt-3">

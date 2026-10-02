@@ -70,7 +70,7 @@
 
     <div class="row g-4 g-lg-5 mb-5">
         <div class="col-lg-6">
-            <div id="gallery">
+            <div id="gallery" class="sticky-panel">
                 <x-shop.image id="gallery-main" :path="$product->images->first()?->path" :alt="$product->images->first()?->alt ?: $product->name" :thumb="false" :priority="true" />
                 @if ($product->images->count() > 1)
                     <div class="d-flex flex-wrap gap-2 mt-2">
@@ -123,12 +123,12 @@
                 </fieldset>
             @endif
 
-                @error('notice')<div class="text-danger small mb-2">{{ $message }}</div>@enderror
+                @error('notice')<div class="text-danger small mb-2" role="alert">{{ $message }}</div>@enderror
                 <div class="d-flex flex-wrap align-items-end gap-2">
                     <div>
                         <label for="quantity" class="form-label small mb-1">Số lượng</label>
                         <input id="quantity" name="quantity" type="number" min="1" max="{{ config('shop.cart.max_quantity_per_line') }}" value="1"
-                               inputmode="numeric" class="form-control" style="width: 6rem" @disabled($available <= 0 || $preview)>
+                               inputmode="numeric" class="form-control qty-input-lg" @disabled($available <= 0 || $preview)>
                     </div>
                     <x-ui.button class="btn-lg" :disabled="$available <= 0 || $preview"><i class="bi bi-bag-plus me-1" aria-hidden="true"></i>Thêm vào giỏ</x-ui.button>
                 </div>
@@ -138,6 +138,12 @@
                 <x-shop.wishlist-button :product="$product" :active="$inWishlist" />
                 <span class="small text-body-secondary">{{ $inWishlist ? 'Đã có trong yêu thích' : 'Lưu vào yêu thích' }}</span>
             </div>
+
+            <ul class="trust-list mb-4">
+                <li><i class="bi bi-truck" aria-hidden="true"></i>Miễn phí vận chuyển cho đơn từ {{ \App\Helpers\Money::format((int) \App\Helpers\Settings::get('shipping.free_threshold')) }}</li>
+                <li><i class="bi bi-arrow-repeat" aria-hidden="true"></i>Đổi trả trong 7 ngày</li>
+                <li><i class="bi bi-shield-check" aria-hidden="true"></i>Thanh toán an toàn</li>
+            </ul>
 
             <dl class="row small mb-0">
                 <dt class="col-4 text-body-secondary">Danh mục</dt>
@@ -153,7 +159,7 @@
     @if (filled($product->description))
         <section class="mb-5" aria-labelledby="desc-title">
             <h2 class="h4" id="desc-title">Mô tả sản phẩm</h2>
-            <div class="col-lg-9">{!! nl2br(e($product->description)) !!}</div>
+            <div class="prose">{!! nl2br(e($product->description)) !!}</div>
         </section>
     @endif
 
