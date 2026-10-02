@@ -110,14 +110,4 @@
         </div>
     </form>
 
-    <script>
-        // Show the new-address fields only when "Dùng địa chỉ mới" is chosen.
-        (() => {
-            const panel = document.getElementById('new-address');
-            const radios = document.querySelectorAll('input[name="address_id"]');
-            if (!radios.length) return;
-            const sync = () => { panel.hidden = !document.getElementById('addr-new').checked; };
-            radios.forEach((r) => r.addEventListener('change', sync));
-        })();
-    </script>
 @endsection

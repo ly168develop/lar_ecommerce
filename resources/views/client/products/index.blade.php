@@ -122,7 +122,7 @@
                 @endforeach
                 @if ($filters['in_stock'] ?? false)<input type="hidden" name="in_stock" value="1">@endif
                 <label for="sort" class="small text-body-secondary mb-0">Sắp xếp</label>
-                <select id="sort" name="sort" class="form-select w-auto" onchange="this.form.submit()">
+                <select id="sort" name="sort" class="form-select w-auto" data-auto-submit>
                     @foreach ($sorts as $value => $label)
                         <option value="{{ $value }}" @selected(($filters['sort'] ?? 'newest') === $value)>{{ $label }}</option>
                     @endforeach

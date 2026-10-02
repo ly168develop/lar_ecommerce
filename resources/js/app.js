@@ -29,6 +29,20 @@ document.querySelectorAll('[data-toggle-password]').forEach((button) => {
     });
 });
 
+// Controls marked data-auto-submit submit their form as soon as they change (replaces an inline onchange).
+document.querySelectorAll('[data-auto-submit]').forEach((control) => {
+    control.addEventListener('change', () => control.form?.submit());
+});
+
+// Checkout: show the new-address fields only when "Dùng địa chỉ mới" is chosen.
+(() => {
+    const panel = document.getElementById('new-address');
+    const radios = document.querySelectorAll('input[name="address_id"]');
+    if (!panel || !radios.length) return;
+    const sync = () => { panel.hidden = !document.getElementById('addr-new')?.checked; };
+    radios.forEach((radio) => radio.addEventListener('change', sync));
+})();
+
 // Prevent double submits: disable the submit button and show a busy state.
 document.addEventListener('submit', (event) => {
     const form = event.target;
