@@ -11,6 +11,8 @@ return [
         'mimes' => ['jpg', 'jpeg', 'png', 'webp'],
         'max_kb' => 2048,
         'max_dimension' => 2000,
+        // Decoding needs ~4 bytes per pixel; a tiny PNG can declare billions of them ("image bomb").
+        'max_pixels' => 40_000_000,
         'thumb_width' => 400,
         'quality' => 85,
         'max_per_product' => 8,

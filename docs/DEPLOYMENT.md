@@ -44,7 +44,9 @@ DB_USERNAME=...                 # user riêng, chỉ quyền trên DB này
 DB_PASSWORD=...
 
 SESSION_DRIVER=database         # hoặc redis
-SESSION_SECURE_COOKIE=true      # cookie chỉ đi qua HTTPS
+SESSION_SECURE_COOKIE=true      # cookie chỉ đi qua HTTPS (mặc định true khi APP_ENV=production)
+TRUSTED_PROXIES=*               # nếu đứng sau load balancer / reverse proxy (hoặc danh sách IP)
+SECURITY_CSP_REPORT_ONLY=false  # đặt true tạm thời để thử mà không chặn (xem docs/SECURITY.md)
 CACHE_STORE=redis               # database cũng chạy được nhưng chậm hơn
 QUEUE_CONNECTION=redis          # hoặc database
 

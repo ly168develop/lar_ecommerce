@@ -42,7 +42,7 @@ class UserController extends Controller
 
     public function store(StoreUserRequest $request, CreateUser $createUser): RedirectResponse
     {
-        $user = $createUser($request->validated());
+        $user = $createUser($request->user(), $request->validated());
 
         return redirect()->route('admin.users.edit', $user)->with('status', 'Đã tạo người dùng.');
     }

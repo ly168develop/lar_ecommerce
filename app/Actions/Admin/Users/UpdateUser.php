@@ -27,6 +27,7 @@ class UpdateUser
             $oldRoles = $target->roles()->pluck('slug')->all();
 
             if ($oldRoles !== [$newRole->slug]) {
+                $this->safeguards->assertCanAssign($actor, $newRole);
                 $this->safeguards->assertNotSelf($actor, $target, 'Bạn không thể thay đổi vai trò của chính mình.');
 
                 if ($newRole->slug !== Role::ADMIN) {

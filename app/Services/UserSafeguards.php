@@ -22,6 +22,24 @@ class UserSafeguards
         }
     }
 
+    /**
+     * Nobody may hand out more power than they hold: a role can only be given if every permission it carries is
+     * one the actor has too (admins hold all of them). Without this, any custom role with `users.update` could
+     * promote a colleague, or a new account, to administrator.
+     */
+    public function assertCanAssign(User $actor, Role $role): void
+    {
+        if ($actor->isAdmin()) {
+            return;
+        }
+
+        $own = $actor->permissions()->pluck('slug')->all();
+
+        if ($role->permissions()->whereNotIn('slug', $own)->exists()) {
+            throw ValidationException::withMessages(['role_id' => 'Bạn không thể gán vai trò có nhiều quyền hơn quyền của chính bạn.']);
+        }
+    }
+
     /** The system must always keep at least one active admin. */
     public function assertNotLastAdmin(User $target, string $message): void
     {

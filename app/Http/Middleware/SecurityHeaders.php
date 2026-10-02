@@ -52,7 +52,7 @@ class SecurityHeaders
             'default-src' => ["'self'"],
             'script-src' => array_filter(["'self'", "'nonce-{$nonce}'", $dev]),
             'style-src' => array_filter(["'self'", "'unsafe-inline'", $dev]),
-            'img-src' => array_filter(["'self'", 'data:', 'blob:', 'https:', ...config('security.csp.img_sources', [])]),
+            'img-src' => array_filter(["'self'", 'data:', 'blob:', 'https:', $this->appOrigin(), ...config('security.csp.img_sources', [])]),
             'font-src' => array_filter(["'self'", 'data:', $dev]),
             'connect-src' => array_filter(["'self'", $dev, $devWs]),
             'object-src' => ["'none'"],
@@ -63,6 +63,14 @@ class SecurityHeaders
         ];
 
         return collect($directives)->map(fn (array $sources, string $name) => $name.' '.implode(' ', $sources))->implode('; ');
+    }
+
+    /** Uploaded images are served with absolute URLs built from APP_URL, which may differ from the host in the address bar. */
+    private function appOrigin(): ?string
+    {
+        $parts = parse_url((string) config('app.url'));
+
+        return isset($parts['scheme'], $parts['host']) ? $parts['scheme'].'://'.$parts['host'].(isset($parts['port']) ? ':'.$parts['port'] : '') : null;
     }
 
     /** While `npm run dev` is running, Vite serves assets (and HMR websockets) from its own origin. */

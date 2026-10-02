@@ -38,6 +38,10 @@ class ImageUploadService
             throw ValidationException::withMessages(['image' => 'Tệp không phải ảnh JPG, PNG hoặc WebP hợp lệ.']);
         }
 
+        if (((int) ($info[0] ?? 0)) * ((int) ($info[1] ?? 0)) > (int) config('shop.image.max_pixels')) {
+            throw ValidationException::withMessages(['image' => 'Kích thước ảnh quá lớn.']);
+        }
+
         $image = @imagecreatefromstring((string) file_get_contents($file->getRealPath()));
         if (! $image instanceof GdImage) {
             throw ValidationException::withMessages(['image' => 'Không thể đọc tệp ảnh.']);
