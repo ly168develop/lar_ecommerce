@@ -30,7 +30,8 @@ Cập nhật: 02/10/2026.
 - [ ] Đăng ký nhận ưu đãi chạy thật (lưu email / gửi mã giảm giá)
 - [ ] Trang tĩnh: chính sách đổi trả, vận chuyển, giới thiệu, liên hệ, điều khoản, bảo mật (footer đang là chữ thường)
 - [ ] Banner khuyến mãi và icon danh mục quản lý từ admin (đang hardcode)
-- [ ] Các trang khác (chi tiết sản phẩm, giỏ hàng, checkout, tài khoản, admin) chưa chỉnh theo phong cách mới
+- [x] Chi tiết sản phẩm, giỏ hàng, checkout, tài khoản đã thiết kế lại (xem `UI_UX.md` mục 9)
+- [ ] Khu admin chưa qua `critique` của Impeccable; danh sách sản phẩm, trang danh mục chưa rà từng file
 
 ## Việc treo
 

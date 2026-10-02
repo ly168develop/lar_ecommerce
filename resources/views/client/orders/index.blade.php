@@ -1,9 +1,9 @@
-@extends('layouts.client')
+@extends('layouts.account')
 
 @section('title', 'Đơn hàng của tôi')
 @section('robots', 'noindex,nofollow')
 
-@section('content')
+@section('account-content')
     <h1 class="h3 mb-3">Đơn hàng của tôi</h1>
 
     @if ($orders->isEmpty())

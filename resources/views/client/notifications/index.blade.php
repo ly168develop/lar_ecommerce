@@ -1,9 +1,9 @@
-@extends('layouts.client')
+@extends('layouts.account')
 
 @section('title', 'Thông báo')
 @section('robots', 'noindex,nofollow')
 
-@section('content')
+@section('account-content')
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h1 class="h3 mb-0">Thông báo</h1>
         @if ($notifications->contains(fn ($n) => $n->read_at === null))

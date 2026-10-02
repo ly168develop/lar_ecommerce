@@ -41,6 +41,8 @@ Route::get('payments/{driver}/return', PaymentReturnController::class)->middlewa
 
 Route::middleware(['auth', 'active'])->group(function () {
     Route::get('account', [AccountController::class, 'index'])->name('account');
+    Route::put('account/profile', [AccountController::class, 'updateProfile'])->name('account.profile.update');
+    Route::put('account/password', [AccountController::class, 'updatePassword'])->middleware('throttle:password-change')->name('account.password.update');
 
     Route::get('account/addresses', [AddressController::class, 'index'])->name('addresses.index');
     Route::post('account/addresses', [AddressController::class, 'store'])->name('addresses.store');

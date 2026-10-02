@@ -73,6 +73,7 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('password-link', $perIp(6));
         RateLimiter::for('verification', $perUser(6));
         RateLimiter::for('social-login', $perIp(20));
+        RateLimiter::for('password-change', $perUser(6));
     }
 
     public function boot(): void

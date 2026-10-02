@@ -1,9 +1,9 @@
-@extends('layouts.client')
+@extends('layouts.account')
 
 @section('title', 'Đơn hàng '.$order->code)
 @section('robots', 'noindex,nofollow')
 
-@section('content')
+@section('account-content')
     @php($address = $order->shipping_address)
     <nav aria-label="Đường dẫn">
         <ol class="breadcrumb mb-3">

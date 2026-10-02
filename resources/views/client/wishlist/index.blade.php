@@ -1,9 +1,9 @@
-@extends('layouts.client')
+@extends('layouts.account')
 
 @section('title', 'Yêu thích')
 @section('robots', 'noindex,nofollow')
 
-@section('content')
+@section('account-content')
     <h1 class="h3 mb-3">Sản phẩm yêu thích</h1>
 
     @if ($products->isEmpty())
@@ -13,7 +13,7 @@
     @else
         <div class="row g-3 g-md-4">
             @foreach ($products as $product)
-                <div class="col-6 col-md-4 col-lg-3"><x-shop.card :product="$product" :wishlisted="true" /></div>
+                <div class="col-6 col-md-4"><x-shop.card :product="$product" :wishlisted="true" /></div>
             @endforeach
         </div>
     @endif

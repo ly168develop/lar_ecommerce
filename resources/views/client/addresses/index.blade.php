@@ -1,9 +1,9 @@
-@extends('layouts.client')
+@extends('layouts.account')
 
 @section('title', 'Sổ địa chỉ')
 @section('robots', 'noindex,nofollow')
 
-@section('content')
+@section('account-content')
     <nav aria-label="Đường dẫn">
         <ol class="breadcrumb mb-3">
             <li class="breadcrumb-item"><a href="{{ route('account') }}">Tài khoản</a></li>

@@ -70,7 +70,6 @@ Các phép đo là tự động; chưa thay thế kiểm thử bằng trình đ�
 
 ## 7. Chưa làm / việc cần làm
 
-- Các trang **chi tiết sản phẩm, giỏ hàng, checkout, tài khoản, đơn hàng** mới chỉ nhận màu và header mới; chưa thiết kế lại theo phong cách mockup (bố cục giữ nguyên, đã đạt kiểm tra truy cập).
 - Ảnh thật cho hero/khuyến mãi/blog/danh mục (đang dùng gradient + icon).
 - Các khối SALE / nổi bật / đánh giá cuộn ngang bằng mũi tên như mockup (hiện là lưới tĩnh).
 - Dark mode (tuỳ chọn).
@@ -114,3 +113,17 @@ Lưu ý bảo mật: Impeccable có script khởi chạy (`scripts/impeccable`) 
 Giữ nguyên có chủ đích vì **brief (mockup) thắng**: dòng nhỏ phía trên tiêu đề hero, lưới danh mục tròn có icon.
 
 Chưa làm: preload font (tên file Vite có băm, cần plugin), `Intl` cho ngày/tiền (định dạng làm ở máy chủ), `autofocus` ở trang đăng nhập/đăng ký trên điện thoại.
+
+## 9. Luồng mua hàng và khu tài khoản được thiết kế lại (02/10/2026)
+
+Theo Impeccable các trang này thuộc chế độ **Operate** (hoàn thành một tác vụ): ưu tiên dễ quét, nhất quán, rõ trạng thái, ít trang trí.
+
+| Trang | Thay đổi |
+|---|---|
+| Chi tiết sản phẩm | Bộ ảnh dính khi cuộn (desktop), danh sách cam kết (miễn phí vận chuyển theo cài đặt, đổi trả 7 ngày, thanh toán an toàn), mô tả giới hạn 70 ký tự/dòng, lỗi của form có `role="alert"` |
+| Giỏ hàng | Ảnh sản phẩm, tóm tắt đơn dính khi cuộn, **thanh tiến độ đến mức miễn phí vận chuyển** (phần tử `<progress>` gốc), hộp xác nhận trước khi "Xoá toàn bộ giỏ hàng" |
+| Thanh toán | Địa chỉ và phương thức thanh toán là **thẻ chọn bấm được toàn bộ** (không còn vùng chết), ảnh sản phẩm trong tóm tắt, tóm tắt dính, sửa câu "đồng ý thanh toán khi nhận hàng" (sai khi chọn chuyển khoản) |
+| Tài khoản | Khung có **menu bên** dùng chung cho Tổng quan, Đơn hàng, Sổ địa chỉ, Yêu thích, Thông báo (trên điện thoại thành một hàng cuộn ngang); trang Tổng quan có form **sửa họ tên, điện thoại** và **đổi mật khẩu** (hỏi mật khẩu hiện tại, mật khẩu mới phải khác, ghi audit log) và 3 đơn gần nhất |
+| Biểu mẫu (toàn site) | Sau khi gửi lỗi, con trỏ chuyển tới ô lỗi đầu tiên |
+
+Email không sửa được ở trang tài khoản (đổi email cần luồng xác minh lại, chưa làm).
