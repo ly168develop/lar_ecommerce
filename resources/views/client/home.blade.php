@@ -247,7 +247,7 @@ lan tỏa phong cách",
         </div>
     </section>
 
-    @if ($featured->isEmpty() && $latest->isEmpty())
+    @if ($featured->isEmpty() && $onSale->isEmpty() && $bestSellers->isEmpty())
         <x-ui.empty-state icon="bag" title="Cửa hàng đang cập nhật sản phẩm" text="Vui lòng quay lại sau." />
     @endif
 @endsection

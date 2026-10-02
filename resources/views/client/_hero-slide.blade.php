@@ -6,6 +6,9 @@
 @endphp
 
 @if ($banner->layout === 'full')
+    @if ($first && ! $banner->show_caption)
+        <h1 class="visually-hidden">{{ $banner->title }}</h1>
+    @endif
     @if ($banner->link && ! $banner->show_caption)
         <a href="{{ $banner->link }}" @if (str_starts_with($banner->link, 'http')) rel="noopener" @endif>{!! $imgTag !!}</a>
     @else

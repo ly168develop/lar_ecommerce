@@ -12,6 +12,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Laravel\Socialite\Facades\Socialite;
+use Laravel\Socialite\Two\AbstractProvider;
 use Symfony\Component\HttpFoundation\RedirectResponse as SymfonyRedirect;
 
 class SocialLoginController extends Controller
@@ -23,7 +24,7 @@ class SocialLoginController extends Controller
         $driver = Socialite::driver($provider);
 
         // If someone once declined the email permission, Facebook will not ask again unless told to re-request it.
-        if ($provider === 'facebook') {
+        if ($provider === 'facebook' && $driver instanceof AbstractProvider) {
             $driver->with(['auth_type' => 'rerequest']);
         }
 

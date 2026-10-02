@@ -82,9 +82,9 @@ class CatalogRepository
     }
 
     /** @return Collection<int, Product> */
-    public function featured(int $limit = 8): Collection
+    public function featured(int $limit = 8, bool $compact = false): Collection
     {
-        return $this->listing($this->visible())->where('is_featured', true)->latest('products.id')->limit($limit)->get();
+        return $this->listing($this->visible(), $compact)->where('is_featured', true)->latest('products.id')->limit($limit)->get();
     }
 
     /** @return Collection<int, Product> */
@@ -94,9 +94,9 @@ class CatalogRepository
     }
 
     /** @return Collection<int, Product> */
-    public function onSale(int $limit = 4): Collection
+    public function onSale(int $limit = 4, bool $compact = false): Collection
     {
-        return $this->listing($this->visible())
+        return $this->listing($this->visible(), $compact)
             ->whereNotNull('sale_price')->whereColumn('sale_price', '<', 'price')
             ->where(fn (Builder $q) => $q->whereNull('sale_starts_at')->orWhere('sale_starts_at', '<=', now()))
             ->where(fn (Builder $q) => $q->whereNull('sale_ends_at')->orWhere('sale_ends_at', '>=', now()))
@@ -109,7 +109,7 @@ class CatalogRepository
      *
      * @return Collection<int, Product>
      */
-    public function bestSellers(int $limit = 5): Collection
+    public function bestSellers(int $limit = 5, bool $compact = false): Collection
     {
         $ranked = DB::table('order_items')
             ->join('orders', 'orders.id', '=', 'order_items.order_id')
@@ -124,11 +124,11 @@ class CatalogRepository
 
         $best = $ranked === []
             ? new Collection
-            : $this->listing($this->visible())->whereIn('products.id', $ranked)->get()
+            : $this->listing($this->visible(), $compact)->whereIn('products.id', $ranked)->get()
                 ->sortBy(fn (Product $p) => array_search($p->id, $ranked, true))->take($limit)->values();
 
         if ($best->count() < $limit) {
-            $fill = $this->listing($this->visible())->whereNotIn('products.id', $best->modelKeys())
+            $fill = $this->listing($this->visible(), $compact)->whereNotIn('products.id', $best->modelKeys())
                 ->latest('products.id')->limit($limit - $best->count())->get();
             $best = $best->concat($fill)->values();
         }
@@ -151,10 +151,11 @@ class CatalogRepository
      * @param  Builder<Product>  $query
      * @return Builder<Product>
      */
-    private function listing(Builder $query): Builder
+    private function listing(Builder $query, bool $compact = false): Builder
     {
+        // Compact tiles (home page) only show image, name and price, so skip category and brand.
         return $query
-            ->with(['primaryImage', 'category:id,name,slug', 'brand:id,name'])
+            ->with($compact ? ['primaryImage'] : ['primaryImage', 'category:id,name,slug', 'brand:id,name'])
             ->withSum('inventories as stock_quantity', 'quantity')
             ->withSum('inventories as stock_reserved', 'reserved');
     }

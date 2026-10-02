@@ -15,7 +15,7 @@ Cập nhật: 02/10/2026.
 - [x] Phase 8 — Order management
 - [x] Phase 9 — Reviews
 - [x] Phase 10 — Reporting
-- [~] Phase 11 — SEO & performance (xong sitemap, robots, structured data, cache, index, N+1 guard, EXPLAIN; còn `DEPLOYMENT.md`)
+- [x] Phase 11 — SEO & performance (sitemap, robots, structured data, cache, index, N+1 guard, EXPLAIN, `DEPLOYMENT.md`)
 - [~] Phase 12 — Testing (425 test PHPUnit, Larastan level 5; đã chạy tay một phần luồng trình duyệt; chưa chạy/ghi lại đủ các luồng: checkout, admin tạo sản phẩm, đổi trạng thái đơn)
 - [~] Phase 13 — UI/UX (đã thiết kế lại header/footer/trang chủ/đăng nhập theo mockup; chưa audit a11y/responsive toàn bộ, các trang còn lại chưa theo mockup)
 - [ ] Phase 14 — Security audit (CSP/security headers, cookie production, `composer audit`/`npm audit`, `SECURITY.md`)

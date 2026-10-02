@@ -20,10 +20,9 @@ class HomeController extends Controller
         // Not cached: Eloquent collections cannot round-trip through the cache (serializable_classes is off).
         return view('client.home', [
             'banners' => Banner::live()->limit(6)->get(),
-            'featured' => $catalog->featured(4),
-            'onSale' => $catalog->onSale(4),
-            'bestSellers' => $catalog->bestSellers(5),
-            'latest' => $catalog->latest(8),
+            'featured' => $catalog->featured(4, compact: true),
+            'onSale' => $catalog->onSale(4, compact: true),
+            'bestSellers' => $catalog->bestSellers(4, compact: true),
             'categories' => Category::active()->whereNull('parent_id')->orderBy('sort_order')->orderBy('name')
                 ->with(['children' => fn ($q) => $q->active()->orderBy('sort_order')->orderBy('name')->select('id', 'parent_id', 'name')])
                 ->limit(6)->get(),

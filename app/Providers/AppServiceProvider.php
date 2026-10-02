@@ -15,6 +15,7 @@ use App\Models\ProductVariant;
 use App\Models\Review;
 use App\Models\User;
 use App\Services\Cart\CartService;
+use App\Services\SettingsService;
 use App\Support\CatalogCache;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -22,6 +23,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Routing\Events\Routing;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
@@ -33,6 +35,8 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        // One instance per request: it memoises the settings table, which otherwise cost a cache read per call in views.
+        $this->app->singleton(SettingsService::class);
         //
     }
 
@@ -82,6 +86,13 @@ class AppServiceProvider extends ServiceProvider
         Model::preventLazyLoading(! $this->app->isProduction());
 
         Event::listen(Login::class, MergeGuestCart::class);
+
+        // Per-request memos (settings, catalog cache version) must not outlive a request when the app instance is reused
+        // (tests, Octane); the routing event fires once per request.
+        Event::listen(Routing::class, function (): void {
+            $this->app->forgetInstance(SettingsService::class);
+            $this->app->forgetInstance(CatalogCache::MEMO);
+        });
 
         // Storefront chrome: category navigation, wishlist and cart badges.
         View::composer('layouts.client', function ($view): void {

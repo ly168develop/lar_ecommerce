@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Store;
 
+use App\Models\Banner;
 use App\Models\Brand;
 use App\Models\Category;
 use App\Models\Product;
@@ -224,6 +225,38 @@ class SeoAndPerformanceTest extends TestCase
         $data = json_decode($m[1] ?? '', true);
         $this->assertIsArray($data, 'JSON-LD must be parseable (Blade must not treat @context as a directive)');
         $this->assertSame('https://schema.org', $data['@context']);
+    }
+
+    public function test_home_has_exactly_one_h1_even_when_the_hero_is_only_an_image(): void
+    {
+        Banner::create(['title' => 'Khuyến mãi lớn', 'image' => 'banners/x.jpg']);
+
+        $html = $this->get('/')->assertOk()->getContent();
+
+        $this->assertSame(1, preg_match_all('#<h1[\s>]#', $html));
+        $this->assertStringContainsString('Khuyến mãi lớn', $html);
+    }
+
+    public function test_home_query_count_stays_small_and_independent_of_catalog_size(): void
+    {
+        $this->stocked(['name' => 'A', 'is_featured' => true]);
+        $this->get('/')->assertOk(); // warm the caches
+        DB::enableQueryLog();
+        $this->get('/')->assertOk();
+        $small = count(DB::getQueryLog());
+        DB::flushQueryLog();
+
+        foreach (range(1, 6) as $i) {
+            $this->stocked(['name' => "Sản phẩm $i", 'is_featured' => true]);
+        }
+        $this->get('/')->assertOk(); // warm the caches again after the catalog changed
+        DB::flushQueryLog();
+        $this->get('/')->assertOk();
+        $large = count(DB::getQueryLog());
+        DB::disableQueryLog();
+
+        $this->assertSame($small, $large, 'an N+1 on the home page would grow with the catalog');
+        $this->assertLessThan(30, $large);
     }
 
     public function test_navigation_reflects_category_changes_immediately(): void
