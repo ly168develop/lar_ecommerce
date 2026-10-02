@@ -75,3 +75,42 @@ Các phép đo là tự động; chưa thay thế kiểm thử bằng trình đ�
 - Các khối SALE / nổi bật / đánh giá cuộn ngang bằng mũi tên như mockup (hiện là lưới tĩnh).
 - Dark mode (tuỳ chọn).
 - Kiểm thử với trình đọc màn hình thật; kiểm thử trên thiết bị iOS/Android thật.
+
+## 8. Skill thiết kế đã cài (02/10/2026)
+
+Cài vào dự án (`.claude/skills/`, khoá phiên bản trong `skills-lock.json`):
+
+| Skill | Nguồn | Dùng cho |
+|---|---|---|
+| **Impeccable** 4.5 | `pbakaus/impeccable` | Nguyên tắc và lệnh thiết kế (`critique`, `audit`, `polish`, `harden`, `layout`, `typeset`…). Đọc `PRODUCT.md` và `DESIGN.md` ở gốc dự án |
+| **Web Design Guidelines** | `vercel-labs/agent-skills` | Rà soát mã giao diện theo Vercel Web Interface Guidelines, báo lỗi dạng `file:dòng` |
+
+"Browser-Skills": dùng trình duyệt tích hợp của Claude (đã dùng cho Phase 12–13), không cài thêm.
+
+Lưu ý bảo mật: Impeccable có script khởi chạy (`scripts/impeccable`) tải một file nhị phân từ trang phát hành ở lần chạy đầu. Chưa chạy; khi cần lệnh dùng engine (ví dụ `context`, `hooks`), phải đồng ý việc tải đó trước. Skill có chế độ dự phòng đọc thẳng `PRODUCT.md`/`DESIGN.md`.
+
+### Kết quả áp dụng lần đầu
+
+**Web Interface Guidelines** (quét `resources/views`, `resources/scss`, `resources/js`) — đã sửa:
+
+- Thiếu `<meta name="theme-color">`.
+- Placeholder ô tìm kiếm admin không kết thúc bằng "…".
+- Ô email chưa tắt `spellcheck` / `autocapitalize`.
+- Biểu mẫu admin (tên, email, điện thoại của người khác) có thể bị trình duyệt điền dữ liệu của chính nhân viên → `autocomplete="off"`.
+- Thiếu `touch-action: manipulation`, `overscroll-behavior: contain` (modal, offcanvas, dropdown), `text-wrap: balance`, `overflow-wrap` cho tên dài.
+- Header dính che neo `#home-blog`, `#contact` và phần tử đang focus → `scroll-padding-top`.
+- Tên thương hiệu thiếu `translate="no"`.
+- Biểu mẫu admin không cảnh báo khi rời trang với thay đổi chưa lưu.
+
+Đạt sẵn: không `transition: all`, không `outline: none`, không chặn zoom, ảnh có kích thước, nút icon có `aria-label`, nhãn cho mọi ô nhập, hành động xoá có hộp xác nhận.
+
+**Impeccable (craft floor)** — đã sửa:
+
+- Màu chữ placeholder 3.7:1 → 5.4:1 (`$input-placeholder-color`).
+- Thẻ đăng nhập là "ghost card" (viền 1px dưới bóng rộng) → chỉ còn bóng.
+- Bo góc hero/thẻ đăng nhập 18px → 16px (thẻ giữ trong 12–16px).
+- Bề mặt trình duyệt chưa theo palette → `::selection`, `caret-color`, `accent-color`, `text-underline-offset`.
+
+Giữ nguyên có chủ đích vì **brief (mockup) thắng**: dòng nhỏ phía trên tiêu đề hero, lưới danh mục tròn có icon.
+
+Chưa làm: preload font (tên file Vite có băm, cần plugin), `Intl` cho ngày/tiền (định dạng làm ở máy chủ), `autofocus` ở trang đăng nhập/đăng ký trên điện thoại.

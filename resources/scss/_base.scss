@@ -68,3 +68,66 @@ body {
 .table-responsive {
     position: relative;
 }
+
+// --- Web Interface Guidelines -------------------------------------------------------------------------
+
+html {
+    // The header is sticky: in-page anchors (#home-blog, #contact) and focused fields must land below it.
+    scroll-padding-top: 6.5rem;
+    -webkit-tap-highlight-color: rgba($primary, 0.15);
+}
+
+a,
+button,
+input,
+select,
+textarea,
+label,
+summary {
+    touch-action: manipulation; // no double-tap-zoom delay
+}
+
+.modal,
+.offcanvas,
+.dropdown-menu {
+    overscroll-behavior: contain; // scrolling a sheet must not scroll the page behind it
+}
+
+h1,
+h2,
+h3 {
+    text-wrap: balance;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.card-title,
+td {
+    overflow-wrap: anywhere; // very long user-supplied names must not break the layout
+}
+
+// Browser surfaces: selection, caret, native controls and link underlines follow the palette.
+::selection {
+    background: rgba($primary, 0.18);
+    color: $dark;
+}
+
+input,
+textarea {
+    caret-color: $primary;
+}
+
+input[type='checkbox'],
+input[type='radio'],
+input[type='range'],
+progress {
+    accent-color: $primary;
+}
+
+a:not(.btn):not(.nav-link):not(.dropdown-item) {
+    text-underline-offset: 0.2em;
+}

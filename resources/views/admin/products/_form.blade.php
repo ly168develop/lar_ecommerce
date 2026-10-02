@@ -6,7 +6,7 @@
 <div class="row g-3">
     <div class="col-lg-8">
         <x-ui.card title="Thông tin cơ bản">
-            <x-ui.input name="name" label="Tên sản phẩm" :value="$product->name ?? null" required />
+            <x-ui.input name="name" label="Tên sản phẩm" autocomplete="off" :value="$product->name ?? null" required />
             <div class="row">
                 <div class="col-md-6"><x-ui.input name="sku" label="SKU" :value="$product->sku ?? null" required /></div>
                 <div class="col-md-6"><x-ui.input name="slug" label="Slug (URL)" :value="$product->slug ?? null" hint="Để trống để tự tạo từ tên." /></div>

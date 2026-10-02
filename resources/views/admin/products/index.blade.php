@@ -26,7 +26,7 @@
             @if ($trashed)<input type="hidden" name="trashed" value="1">@endif
             <div class="col-md-4">
                 <label for="q" class="visually-hidden">Tìm kiếm</label>
-                <input id="q" name="q" type="search" class="form-control" placeholder="Tên hoặc SKU" value="{{ $filters['q'] ?? '' }}">
+                <input id="q" name="q" type="search" class="form-control" placeholder="Tên hoặc SKU…" value="{{ $filters['q'] ?? '' }}">
             </div>
             <div class="col-6 col-md-3">
                 <label for="category_id" class="visually-hidden">Danh mục</label>

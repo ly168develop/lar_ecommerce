@@ -43,6 +43,20 @@ document.querySelectorAll('[data-auto-submit]').forEach((control) => {
     radios.forEach((radio) => radio.addEventListener('change', sync));
 })();
 
+// Admin forms: warn before leaving the page with unsaved changes.
+if (document.querySelector('[data-warn-unsaved]')) {
+    let dirty = false;
+    document.querySelectorAll('main form[method="post" i]').forEach((form) => {
+        form.addEventListener('input', () => { dirty = true; });
+        form.addEventListener('submit', () => { dirty = false; });
+    });
+    window.addEventListener('beforeunload', (event) => {
+        if (dirty) {
+            event.preventDefault();
+        }
+    });
+}
+
 // Prevent double submits: disable the submit button and show a busy state.
 document.addEventListener('submit', (event) => {
     const form = event.target;

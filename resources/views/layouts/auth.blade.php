@@ -7,8 +7,8 @@
     @php($store = \App\Helpers\Settings::get('store.name'))
 
     <div class="auth-shell">
-        <aside class="auth-aside" aria-hidden="false">
-            <a href="{{ route('home') }}" class="auth-aside-brand">{{ $store }}</a>
+        <aside class="auth-aside">
+            <a href="{{ route('home') }}" class="auth-aside-brand" translate="no">{{ $store }}</a>
 
             <div class="auth-aside-body">
                 <h2 class="auth-aside-title">Thời trang cho<br>phong cách của bạn</h2>
@@ -25,7 +25,7 @@
         </aside>
 
         <main id="main" class="auth-main">
-            <a href="{{ route('home') }}" class="brand auth-mobile-brand">{{ $store }}</a>
+            <a href="{{ route('home') }}" class="brand auth-mobile-brand" translate="no">{{ $store }}</a>
 
             <div class="auth-card">
                 <h1 class="h3 mb-1">@yield('heading')</h1>

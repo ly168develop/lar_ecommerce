@@ -148,7 +148,7 @@
 // Hero
 .home-hero {
     position: relative;
-    border-radius: $border-radius-lg * 1.5;
+    border-radius: $border-radius-lg * 1.33; // 16px: cards stay within 12–16px
     overflow: hidden;
     background: linear-gradient(100deg, #eaf3fb 0%, #d9e9f8 45%, #bcd6ee 100%);
 

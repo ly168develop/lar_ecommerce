@@ -3,7 +3,7 @@
 <div class="row g-3">
     <div class="col-lg-8">
         <x-ui.card title="Thông tin">
-            <x-ui.input name="name" label="Tên thương hiệu" :value="$brand->name ?? null" required />
+            <x-ui.input name="name" label="Tên thương hiệu" autocomplete="off" :value="$brand->name ?? null" required />
             <x-ui.input name="slug" label="Slug (URL)" :value="$brand->slug ?? null" hint="Để trống để tự tạo từ tên." />
             <x-ui.textarea name="description" label="Mô tả" :value="$brand->description ?? null" />
         </x-ui.card>

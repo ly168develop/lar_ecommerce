@@ -13,7 +13,7 @@
 
     <header class="site-header sticky-top">
         <div class="container py-2 d-flex flex-wrap align-items-center gap-2 gap-lg-4">
-            <a href="{{ route('home') }}" class="brand">{{ \App\Helpers\Settings::get('store.name') }}</a>
+            <a href="{{ route('home') }}" class="brand" translate="no">{{ \App\Helpers\Settings::get('store.name') }}</a>
 
             <form action="{{ route('products.index') }}" method="GET" role="search" class="header-search input-group flex-grow-1 order-3 order-lg-2 w-100 w-lg-auto mx-lg-auto" data-no-loading>
                 <label for="site-search" class="visually-hidden">Tìm sản phẩm</label>
@@ -116,7 +116,7 @@
         <div class="container py-4">
             <div class="row g-4">
                 <div class="col-lg-4">
-                    <a href="{{ route('home') }}" class="brand">{{ \App\Helpers\Settings::get('store.name') }}</a>
+                    <a href="{{ route('home') }}" class="brand" translate="no">{{ \App\Helpers\Settings::get('store.name') }}</a>
                     @if ($tagline = \App\Helpers\Settings::get('store.tagline'))<p class="text-body-secondary mt-2 mb-0">{{ $tagline }}</p>@endif
                 </div>
                 <div class="col-6 col-lg-2">

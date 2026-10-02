@@ -25,6 +25,7 @@
             id="{{ $id }}"
             name="{{ $name }}"
             type="{{ $type }}"
+            @if ($type === 'email') spellcheck="false" autocapitalize="off" @endif
             @unless ($isPassword) value="{{ $old ? old($key, $value) : $value }}" @endunless
             {{ $attributes->class(['form-control', 'is-invalid' => $invalid]) }}
             @if ($invalid) aria-invalid="true" @endif
@@ -42,6 +43,7 @@
             id="{{ $id }}"
             name="{{ $name }}"
             type="{{ $type }}"
+            @if ($type === 'email') spellcheck="false" autocapitalize="off" @endif
             @unless ($isPassword) value="{{ $old ? old($key, $value) : $value }}" @endunless
             {{ $attributes->class(['form-control', 'is-invalid' => $invalid]) }}
             @if ($invalid) aria-invalid="true" @endif

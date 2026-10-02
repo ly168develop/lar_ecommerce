@@ -24,7 +24,7 @@
         <form method="GET" class="p-3 border-bottom" role="search" data-no-loading>
             @if ($trashed)<input type="hidden" name="trashed" value="1">@endif
             <label for="q" class="visually-hidden">Tìm thương hiệu</label>
-            <input id="q" name="q" type="search" class="form-control" placeholder="Tìm theo tên" value="{{ $term }}">
+            <input id="q" name="q" type="search" class="form-control" placeholder="Tìm theo tên…" value="{{ $term }}">
         </form>
 
         @if ($brands->isEmpty())

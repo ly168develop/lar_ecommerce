@@ -120,9 +120,8 @@
     max-width: 26rem;
     padding: 2rem;
     background: #fff;
-    border: 1px solid $border-color;
-    border-radius: $border-radius-lg * 1.5;
-    box-shadow: 0 1rem 2.5rem rgba($dark, 0.08);
+    border-radius: $border-radius-lg * 1.33; // 16px: cards stay within 12–16px
+    box-shadow: 0 1rem 2.5rem rgba($dark, 0.08); // elevation by shadow only, no border
 
     @include media-breakpoint-up(lg) {
         border: 0;

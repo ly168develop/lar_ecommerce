@@ -94,7 +94,7 @@
 
 .hero {
     background: linear-gradient(135deg, lighten($primary, 42%) 0%, $light 60%);
-    border-radius: $border-radius-lg * 1.5;
+    border-radius: $border-radius-lg * 1.33; // 16px: cards stay within 12–16px
 }
 
 .category-tile {

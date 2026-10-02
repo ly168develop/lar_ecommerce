@@ -19,7 +19,7 @@
         <form method="GET" class="p-3 border-bottom" role="search" data-no-loading>
             @if ($low)<input type="hidden" name="low" value="1">@endif
             <label for="q" class="visually-hidden">Tìm kiếm</label>
-            <input id="q" name="q" type="search" class="form-control" placeholder="Tìm theo tên hoặc SKU" value="{{ $filters['q'] ?? '' }}">
+            <input id="q" name="q" type="search" class="form-control" placeholder="Tìm theo tên hoặc SKU…" value="{{ $filters['q'] ?? '' }}">
         </form>
 
         @if ($inventories->isEmpty())

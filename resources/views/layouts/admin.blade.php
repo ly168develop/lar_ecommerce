@@ -43,7 +43,7 @@
                 </div>
             </header>
 
-            <main id="main" class="p-3 p-lg-4 flex-grow-1">
+            <main id="main" class="p-3 p-lg-4 flex-grow-1" data-warn-unsaved>
                 @yield('breadcrumb')
                 @yield('content')
             </main>

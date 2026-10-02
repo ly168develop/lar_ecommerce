@@ -21,7 +21,7 @@
             @if ($filters['needs_refund'])<input type="hidden" name="needs_refund" value="1">@endif
             <div class="col-md-3">
                 <label for="q" class="visually-hidden">Tìm kiếm</label>
-                <input id="q" name="q" type="search" class="form-control" placeholder="Mã đơn, tên, email, SĐT" value="{{ $filters['q'] ?? '' }}">
+                <input id="q" name="q" type="search" class="form-control" placeholder="Mã đơn, tên, email, SĐT…" value="{{ $filters['q'] ?? '' }}">
             </div>
             <div class="col-6 col-md-2">
                 <label for="status" class="visually-hidden">Trạng thái</label>

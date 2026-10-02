@@ -3,7 +3,7 @@
 <div class="row g-3">
     <div class="col-lg-8">
         <x-ui.card title="Thông tin">
-            <x-ui.input name="name" label="Tên danh mục" :value="$category->name ?? null" required />
+            <x-ui.input name="name" label="Tên danh mục" autocomplete="off" :value="$category->name ?? null" required />
             <x-ui.input name="slug" label="Slug (URL)" :value="$category->slug ?? null" hint="Để trống để tự tạo từ tên." />
             <x-ui.select name="parent_id" label="Danh mục cha" placeholder="— Không có (cấp gốc) —"
                          :hint="'Tối đa '.config('shop.category_max_depth').' cấp.'">

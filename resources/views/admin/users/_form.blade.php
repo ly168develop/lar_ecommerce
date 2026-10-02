@@ -5,9 +5,9 @@
 @endphp
 
 <fieldset @disabled($readonly)>
-    <x-ui.input name="name" label="Họ và tên" :value="$user->name ?? null" required />
-    <x-ui.input name="email" type="email" label="Email" :value="$user->email ?? null" required />
-    <x-ui.input name="phone" type="tel" label="Số điện thoại" :value="$user->phone ?? null" inputmode="tel" />
+    <x-ui.input name="name" label="Họ và tên" :value="$user->name ?? null" autocomplete="off" required />
+    <x-ui.input name="email" type="email" label="Email" autocomplete="off" :value="$user->email ?? null" required />
+    <x-ui.input name="phone" type="tel" label="Số điện thoại" autocomplete="off" :value="$user->phone ?? null" inputmode="tel" />
     <x-ui.select name="role_id" label="Vai trò" required>
         @foreach ($roles as $role)
             <option value="{{ $role->id }}" @selected((int) old('role_id', $currentRoleId) === $role->id)>{{ $role->name }}</option>

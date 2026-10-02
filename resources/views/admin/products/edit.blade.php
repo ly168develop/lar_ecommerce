@@ -32,7 +32,7 @@
                             @csrf @method('PATCH')
                             <label for="alt-{{ $image->id }}" class="visually-hidden">Mô tả ảnh {{ $loop->iteration }}</label>
                             <div class="input-group input-group-sm">
-                                <input id="alt-{{ $image->id }}" name="alt" type="text" class="form-control" value="{{ $image->alt }}" maxlength="255" placeholder="Mô tả ảnh (alt)">
+                                <input id="alt-{{ $image->id }}" name="alt" type="text" class="form-control" value="{{ $image->alt }}" maxlength="255" placeholder="Mô tả ảnh (alt)…">
                                 <button class="btn btn-outline-secondary" type="submit" aria-label="Lưu mô tả ảnh {{ $loop->iteration }}"><i class="bi bi-check2" aria-hidden="true"></i></button>
                             </div>
                         </form>
