@@ -73,4 +73,17 @@ class CheckoutRequest extends FormRequest
             ->map(fn ($v) => $v === null || $v === '' ? null : $v)
             ->all();
     }
+
+    /** @return array<string, string> */
+    public function messages(): array
+    {
+        return [
+            'address.required_without' => 'Vui lòng chọn một địa chỉ đã lưu hoặc nhập địa chỉ giao hàng.',
+            'address.recipient_name.required_without' => 'Vui lòng nhập tên người nhận.',
+            'address.phone.required_without' => 'Vui lòng nhập số điện thoại người nhận.',
+            'address.phone.regex' => 'Số điện thoại người nhận không hợp lệ.',
+            'address.line1.required_without' => 'Vui lòng nhập địa chỉ (số nhà, tên đường).',
+            'address.city.required_without' => 'Vui lòng nhập tỉnh/thành phố.',
+        ];
+    }
 }
