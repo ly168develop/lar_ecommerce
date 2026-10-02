@@ -23,7 +23,7 @@
                             data-bs-target="#adminSidebar" aria-controls="adminSidebar" aria-label="Mở menu">
                         <i class="bi bi-list" aria-hidden="true"></i>
                     </button>
-                    <span class="fw-semibold">@yield('heading', 'Quản trị')</span>
+                    <h1 class="h6 mb-0 fw-semibold">@yield('heading', 'Quản trị')</h1>
                 </div>
                 <div class="dropdown">
                     <button class="btn btn-sm btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">

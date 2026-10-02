@@ -11,7 +11,7 @@
     <x-ui.card flush>
         <x-slot:footer>{{ $reviews->links() }}</x-slot:footer>
 
-        <form method="GET" class="row g-2 p-3 border-bottom" role="search" data-no-loading>
+        <form method="GET" class="row g-2 m-0 p-3 border-bottom" role="search" data-no-loading>
             <div class="col-md-5">
                 <label for="q" class="visually-hidden">Tìm kiếm</label>
                 <input id="q" name="q" type="search" class="form-control" placeholder="Nội dung, sản phẩm, người viết" value="{{ $filters['q'] ?? '' }}">

@@ -11,7 +11,7 @@
     <x-ui.card flush>
         <x-slot:footer>{{ $logs->links() }}</x-slot:footer>
 
-        <form method="GET" class="row g-2 p-3 border-bottom" data-no-loading>
+        <form method="GET" class="row g-2 m-0 p-3 border-bottom" data-no-loading>
             <div class="col-md-4">
                 <label for="action" class="visually-hidden">Hành động</label>
                 <select id="action" name="action" class="form-select">

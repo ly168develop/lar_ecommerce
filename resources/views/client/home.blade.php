@@ -96,7 +96,7 @@ lan tỏa phong cách",
                 <a href="{{ route('products.index') }}" class="promo promo-shoes">
                     <div class="promo-title">Giày sneaker<br>Hot trend</div>
                     <div class="fw-bold my-2">Giảm đến 30%</div>
-                    <span class="btn btn-warning btn-sm text-white">Mua ngay <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+                    <span class="btn btn-warning btn-sm">Mua ngay <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
                     <i class="bi bi-lightning-charge promo-art" aria-hidden="true"></i>
                 </a>
             </div>

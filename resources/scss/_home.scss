@@ -32,6 +32,11 @@
 }
 
 .header-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.25rem;
+    min-height: 2.25rem;
     color: $body-color;
     text-decoration: none;
     font-size: 0.85rem;
@@ -307,7 +312,7 @@
 
     &.promo-side {
         min-height: 100%;
-        background: linear-gradient(160deg, #cfe5f8, #5f9fd6);
+        background: linear-gradient(160deg, #2f6db0, $primary);
         color: #fff;
     }
 }
@@ -478,7 +483,7 @@
     background: #fff;
     font-size: 0.82rem;
 
-    h3 {
+    h2 {
         font-size: 0.85rem;
         margin-bottom: 0.7rem;
     }

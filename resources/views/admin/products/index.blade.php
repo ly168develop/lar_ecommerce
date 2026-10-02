@@ -22,7 +22,7 @@
         </x-slot:actions>
         <x-slot:footer>{{ $products->links() }}</x-slot:footer>
 
-        <form method="GET" class="row g-2 p-3 border-bottom" role="search" data-no-loading>
+        <form method="GET" class="row g-2 m-0 p-3 border-bottom" role="search" data-no-loading>
             @if ($trashed)<input type="hidden" name="trashed" value="1">@endif
             <div class="col-md-4">
                 <label for="q" class="visually-hidden">Tìm kiếm</label>

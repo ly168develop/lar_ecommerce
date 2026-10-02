@@ -120,7 +120,7 @@
                     @if ($tagline = \App\Helpers\Settings::get('store.tagline'))<p class="text-body-secondary mt-2 mb-0">{{ $tagline }}</p>@endif
                 </div>
                 <div class="col-6 col-lg-2">
-                    <h3>Hỗ trợ khách hàng</h3>
+                    <h2>Hỗ trợ khách hàng</h2>
                     <ul>
                         <li>Trung tâm trợ giúp</li>
                         <li>Chính sách đổi trả</li>
@@ -129,7 +129,7 @@
                     </ul>
                 </div>
                 <div class="col-6 col-lg-2">
-                    <h3>Về chúng tôi</h3>
+                    <h2>Về chúng tôi</h2>
                     <ul>
                         <li>Giới thiệu</li>
                         <li>Tuyển dụng</li>
@@ -141,7 +141,7 @@
                     @if ($address = \App\Helpers\Settings::get('store.address'))<div><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>{{ $address }}</div>@endif
                 </div>
                 <div class="col-6 col-lg-2">
-                    <h3>Kết nối với chúng tôi</h3>
+                    <h2>Kết nối với chúng tôi</h2>
                     <div class="social d-flex gap-2">
                         <a href="https://facebook.com" rel="noopener" class="social-fb" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
                         <a href="https://instagram.com" rel="noopener" class="social-ig" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
@@ -150,7 +150,7 @@
                     </div>
                 </div>
                 <div class="col-6 col-lg-2">
-                    <h3><i class="bi bi-shield-check me-1" aria-hidden="true"></i>Thanh toán an toàn</h3>
+                    <h2><i class="bi bi-shield-check me-1" aria-hidden="true"></i>Thanh toán an toàn</h2>
                     <div class="d-flex flex-wrap gap-1">
                         <span class="pay text-primary">VISA</span><span class="pay text-danger">Mastercard</span><span class="pay text-primary">PayPal</span>
                     </div>

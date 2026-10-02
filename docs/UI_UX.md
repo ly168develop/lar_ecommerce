@@ -1,27 +1,77 @@
-# UI/UX (đề xuất chiến lược)
+# UI/UX
 
-> Impeccable / Vercel Web Design Guidelines / Browser-Skills chưa có trong môi trường (xem PROJECT_ANALYSIS.md §4). Dưới đây là nguyên tắc tương đương; sẽ đối chiếu lại khi có tài liệu gốc.
+Cập nhật: 02/10/2026 (Phase 13). Giao diện cửa hàng theo mockup StyleShop; khu quản trị dùng chung bộ màu và component.
 
-## Stack
-Bootstrap 5.3.8 (Sass) + Blade components + Vite. Tuỳ biến bằng biến Sass (`$primary`, `$font-family-sans-serif`, `$border-radius`, spacing…) để không trông như template Bootstrap mặc định: bảng màu riêng, typography riêng (font web tự chọn, scale rõ), bo góc/đổ bóng tiết chế, ảnh sản phẩm là trọng tâm. Hỗ trợ dark mode qua `data-bs-theme` ở admin (tuỳ chọn).
+## 1. Nền tảng
 
-## Nguyên tắc
-- **Typography & hierarchy**: 1 scale nhất quán, tối đa 2 font, line-height thoải mái, số/giá dùng tabular-nums.
-- **Spacing**: hệ 4/8px của Bootstrap spacers; khoảng thở rộng ở storefront, dày hơn ở admin.
-- **Accessibility**: semantic HTML, label cho mọi input, focus ring rõ, tương phản ≥ 4.5:1, điều hướng bàn phím, `aria-*` cho modal/dropdown/toast, tôn trọng `prefers-reduced-motion`.
-- **Responsive**: mobile-first; bảng admin chuyển dạng card/scroll ngang trên mobile; filter storefront dạng offcanvas trên mobile.
-- **Trạng thái**: loading (skeleton/spinner, disable nút khi submit), empty state có hành động gợi ý, error state thân thiện, toast/flash nhất quán, validation inline giữ old input.
-- **Forms**: nhãn trên input, hint, lỗi cạnh field, `autocomplete`/`inputmode` đúng, không chặn paste.
-- **Tables (admin)**: sort, filter, phân trang, bulk action an toàn, xác nhận khi xoá.
-- **Hiệu năng**: ảnh lazy + kích thước cố định (tránh layout shift), chỉ import phần Bootstrap JS/Sass cần dùng nếu cần giảm bundle.
+- Bootstrap 5.3.8 (Sass) + Bootstrap Icons + Blade components `x-ui.*` / `x-shop.*` + Vite.
+- Mọi giá trị thiết kế nằm ở `resources/scss/_variables.scss` (biến Sass ghi đè Bootstrap); style theo vùng: `_base`, `_shop`, `_home`, `_auth`, `_admin`.
+- Font: **DM Sans** (toàn site) và **Caveat** (chỉ dòng chữ viết tay trên banner), tự host qua `@fontsource` — không gọi Google Fonts.
 
-## Design system (Blade components `x-ui.*`)
-Button, Input, Select, Textarea, Checkbox, Radio, Modal, Dropdown, Toast, Alert, Badge, Card, Table, Pagination, Breadcrumb, Tabs, Empty State, Loading State, Skeleton. Xây dựng ở Phase 3 (admin) và dùng lại cho client (Phase 5).
+## 2. Bảng thiết kế
 
-## Layouts
-- `layouts/client`: header (logo, search, cart, account), mega-menu danh mục, footer.
-- `layouts/admin`: sidebar (theo permission), topbar, breadcrumb, khu vực nội dung.
-- `layouts/auth`: đơn giản, tập trung form.
+| Token | Giá trị | Ghi chú |
+|---|---|---|
+| `$primary` | `#12457a` | Xanh navy; nút chính, liên kết, logo |
+| `$danger` | `#d32f2f` | Giá khuyến mãi, nhãn giảm giá, lỗi — tương phản 4.98:1 trên nền trắng |
+| `$light` | `#f2f6fb` | Nền khối xen kẽ, thẻ phụ |
+| Bo góc | 0.5 / 0.75rem | Thẻ, nút, ô nhập |
+| Khoảng cách khối trang chủ | 3.5rem (2.5rem trên mobile) | `.home-section` |
 
-## Audit (Phase 13)
-Kiểm tra lại toàn bộ theo checklist trên bằng browser (mobile/tablet/desktop) và công cụ a11y (axe/Lighthouse).
+## 3. Các màn hình đã thiết kế
+
+- **Header**: thanh tiện ích (miễn phí vận chuyển, đổi trả, thanh toán an toàn), logo, ô tìm kiếm bo tròn, thông báo/yêu thích/giỏ hàng/tài khoản (chỉ icon); menu danh mục mở submenu khi di chuột hoặc focus bàn phím (có hiệu ứng mờ + trượt); header dính khi cuộn.
+- **Mobile**: nút menu (☰) mở danh sách xếp dọc, các nhóm danh mục mở rộng theo từng mục.
+- **Trang chủ**: hero (banner tải lên hoặc slide mặc định; bố cục toàn khung / ảnh trái / ảnh phải, chữ chỉnh được từ admin), danh mục tròn, 3 banner khuyến mãi, SALE, nổi bật, bán chạy, danh mục, đánh giá, blog, đăng ký nhận ưu đãi.
+- **Thẻ sản phẩm**: khung ảnh vuông cố định (ảnh phủ kín, không méo), phóng to nhẹ khi hover (kể cả khi hệ điều hành bật "giảm chuyển động"), ô chưa có ảnh hiện icon ở giữa.
+- **Đăng nhập / đăng ký / quên mật khẩu**: chia đôi (panel thương hiệu + form), nút hiện/ẩn mật khẩu, nút Google.
+- **Admin**: sidebar theo quyền, bảng cuộn ngang trong khung riêng trên màn hình nhỏ, biểu đồ báo cáo.
+
+## 4. Kết quả rà soát truy cập và responsive (02/10/2026)
+
+Quét bằng script trong trình duyệt tích hợp trên các trang chính ở **1280px** và **375px**:
+cửa hàng (trang chủ, danh sách, chi tiết sản phẩm, giỏ hàng, tài khoản), xác thực (đăng nhập, đăng ký, quên mật khẩu), admin (tổng quan, sản phẩm, đơn hàng, người dùng, tồn kho, mã giảm giá, đánh giá, báo cáo, nhật ký).
+
+| Tiêu chí | Kết quả cuối |
+|---|---|
+| Ngôn ngữ trang (`lang="vi"`) | Đạt |
+| Đúng một `<h1>` mỗi trang | Đạt (admin trước đó **không có** `<h1>`: đã sửa) |
+| Không nhảy cấp tiêu đề | Đạt (footer `h3` → `h2`) |
+| Ảnh có `alt` | Đạt |
+| Mọi ô nhập có nhãn | Đạt |
+| Nút/liên kết có tên truy cập | Đạt (các liên kết ảnh trùng lặp đã `aria-hidden`) |
+| Landmark (`header`, `nav`, `main`, `footer`) và liên kết "Bỏ qua đến nội dung" | Đạt |
+| ID trùng lặp | Không có |
+| Không tràn ngang ở 375px | Đạt (sau các sửa ở mục 5) |
+| Vùng bấm tối thiểu 24×24px (WCAG 2.2) | Đạt cho nút/icon; còn lại là liên kết văn bản nội dòng (được miễn) |
+| Tương phản chữ ≥ 4.5:1 (AA) | Đạt sau khi sửa (mục 5) |
+| `prefers-reduced-motion` | Tôn trọng; chỉ ngoại lệ hiệu ứng zoom ảnh và submenu (nhỏ, trang trí) |
+| Bàn phím | Submenu mở bằng focus; skip-link; focus ring Bootstrap giữ nguyên |
+
+Các phép đo là tự động; chưa thay thế kiểm thử bằng trình đọc màn hình thật (NVDA/VoiceOver).
+
+## 5. Lỗi giao diện/truy cập đã sửa trong Phase 13
+
+1. **Icon header nhỏ** (19×30px) → vùng bấm tối thiểu 36×36px.
+2. **Tương phản thấp**: đỏ giảm giá `#e53935` (4.23:1) → `#d32f2f` (4.98:1); chữ trắng trên nút vàng → chữ tối; banner "Phong cách cho mọi cá tính" chữ trắng trên nền gradient sáng → gradient navy đậm.
+3. **Footer**: `h3` ngay sau `h1` → `h2`.
+4. **Admin không có `<h1>`** → tiêu đề trang là `<h1>`; thẻ card không còn `<h2>` rỗng khi chỉ có nút hành động.
+5. **Bảng admin làm tràn trang trên điện thoại** → component `x-ui.table` luôn bọc `.table-responsive`; phần tử `position:absolute` bên trong bảng không còn kéo giãn trang.
+6. **Form lọc admin** dùng `.row` có padding gây tràn 3px → `m-0`.
+7. **Toast** cố định 350px tràn màn hình 375px → giới hạn theo chiều rộng khung nhìn; bỏ `style` inline.
+8. **Thông báo lỗi checkout** khó hiểu → câu tiếng Việt rõ ràng.
+9. **Trang chủ chỉ có ảnh banner** không có `<h1>` → thêm `<h1>` ẩn từ tiêu đề banner.
+
+## 6. Trạng thái giao diện
+
+- **Đang tải**: nút submit bị khoá và hiện spinner sau khi gửi form (chống gửi đôi).
+- **Rỗng**: component `x-ui.empty-state` có tiêu đề + gợi ý hành động (giỏ hàng, yêu thích, đơn hàng, tìm kiếm không kết quả).
+- **Lỗi**: lỗi nằm cạnh từng ô (`aria-invalid`, `aria-describedby`), lỗi nghiệp vụ hiện bằng toast `role="alert"`; trang 404/403/419/500 tiếng Việt.
+
+## 7. Chưa làm / việc cần làm
+
+- Các trang **chi tiết sản phẩm, giỏ hàng, checkout, tài khoản, đơn hàng** mới chỉ nhận màu và header mới; chưa thiết kế lại theo phong cách mockup (bố cục giữ nguyên, đã đạt kiểm tra truy cập).
+- Ảnh thật cho hero/khuyến mãi/blog/danh mục (đang dùng gradient + icon).
+- Các khối SALE / nổi bật / đánh giá cuộn ngang bằng mũi tên như mockup (hiện là lưới tĩnh).
+- Dark mode (tuỳ chọn).
+- Kiểm thử với trình đọc màn hình thật; kiểm thử trên thiết bị iOS/Android thật.

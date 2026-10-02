@@ -11,7 +11,7 @@
     }
 @endphp
 
-<div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1090" aria-live="polite" aria-atomic="true">
+<div class="toast-container position-fixed top-0 end-0 p-3" aria-live="polite" aria-atomic="true">
     @foreach ($toasts as $toast)
         <div class="toast align-items-center text-bg-{{ $toast['type'] }} border-0" role="{{ $toast['type'] === 'danger' ? 'alert' : 'status' }}"
              data-bs-delay="{{ $toast['type'] === 'danger' ? 8000 : 4000 }}">

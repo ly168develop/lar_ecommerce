@@ -17,7 +17,7 @@
     <x-ui.card flush>
         <x-slot:footer>{{ $orders->links() }}</x-slot:footer>
 
-        <form method="GET" class="row g-2 p-3 border-bottom" role="search" data-no-loading>
+        <form method="GET" class="row g-2 m-0 p-3 border-bottom" role="search" data-no-loading>
             @if ($filters['needs_refund'])<input type="hidden" name="needs_refund" value="1">@endif
             <div class="col-md-3">
                 <label for="q" class="visually-hidden">Tìm kiếm</label>
