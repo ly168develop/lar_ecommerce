@@ -10,6 +10,7 @@ Quy ước chung: engine InnoDB, `utf8mb4_unicode_ci`, PK `id` bigint unsigned, 
 | **permissions** | name, slug*, group | vd `products.create` |
 | **role_user** | user_id FK cascade, role_id FK cascade; PK(user_id, role_id) | |
 | **permission_role** | permission_id, role_id; PK kép | |
+| **social_accounts** | user_id FK cascade, provider(google/facebook), provider_id, email null; unique(provider, provider_id), unique(user_id, provider) | liên kết đăng nhập mạng xã hội |
 | **addresses** | user_id FK cascade, label, recipient_name, phone, line1, line2, ward, district, city, province, postal_code, country, is_default | idx(user_id, is_default) |
 
 ## 2. Catalog
@@ -51,7 +52,7 @@ Quy ước chung: engine InnoDB, `utf8mb4_unicode_ci`, PK `id` bigint unsigned, 
 |---|---|
 | **coupons** (SD) | code*, type(percent/fixed), value, min_order_total, max_discount null, usage_limit null, per_user_limit null, used_count, starts_at, ends_at, is_active |
 | **coupon_usages** | coupon_id FK, user_id FK null, order_id FK; unique(coupon_id, order_id) |
-| **banners** (SD) | title, image, link, position, sort_order, starts_at/ends_at, is_active |
+| **banners** (SD) | title, eyebrow, subtitle, button_text, accent_text, layout(full/split_right/split_left), text_position(left/center/right), image **null**, link, show_caption, position, sort_order, starts_at/ends_at, is_active | hero trang chủ; `image` được để trống ở bố cục chia đôi |
 | **reviews** (SD) | product_id FK, user_id FK, order_item_id FK null, rating tinyint, title, body, status(pending/approved/rejected), is_verified_purchase; unique(user_id, product_id) |
 
 ## 7. System
@@ -79,3 +80,15 @@ Bảng mặc định Laravel giữ nguyên: `password_reset_tokens`, `sessions`,
 - Giá trị mặc định của DB (status...) cũng được khai báo trong `$attributes` của model (User, Order, Product, Payment, Review, Category, Brand) để model vừa tạo có đúng trạng thái mà không cần refresh.
 - Enum: `App\Enums\{UserStatus, ActiveStatus, ProductStatus, OrderStatus, PaymentStatus, PaymentMethod, PaymentTransactionType, InventoryTransactionType, CouponType, ReviewStatus}`.
 - Seeder: `RolePermissionSeeder` (roles + permissions, idempotent), `UserSeeder` (chỉ non-production).
+
+## 10. Thay đổi sau Phase 1
+
+| Migration | Nội dung |
+|---|---|
+| `2026_09_30_100001_add_reporting_indexes` | `orders(placed_at)`, `users(created_at)` — báo cáo lọc/nhóm theo ngày |
+| `2026_09_30_100002_add_performance_indexes` | `orders(status, placed_at)` (job huỷ đơn quá hạn, bộ lọc đơn chờ), `carts(updated_at)` (dọn giỏ hàng cũ) |
+| `2026_10_01_100001_add_show_caption_to_banners` | `banners.show_caption` (chữ đè lên ảnh) |
+| `2026_10_01_100002_add_hero_fields_to_banners` | `eyebrow`, `subtitle`, `button_text`, `accent_text`, `layout`, `text_position`; `image` cho phép null |
+| `2026_10_02_100001_create_social_accounts_table` | Bảng `social_accounts` |
+
+Số liệu thực tế của DB dev (02/10/2026): 37 bảng, gồm bảng mặc định của Laravel (`cache`, `cache_locks`, `jobs`, `job_batches`, `failed_jobs`, `sessions`, `password_reset_tokens`, `migrations`) và `notifications`.

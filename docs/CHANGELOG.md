@@ -2,6 +2,35 @@
 
 ## Unreleased
 
+### Phase 15 — Tài liệu cuối
+- `README.md` mới; `docs/API.md` (webhook, callback, rate limit, tác vụ định kỳ); `TESTING.md`, `UI_UX.md`, `DEPLOYMENT.md`, `SECURITY.md`; làm mới `DATABASE.md`, `DATABASE_ERD.md`, `TODO.md`.
+- `DEPLOYMENT.md` nêu rõ cron `schedule:run` là bắt buộc (huỷ đơn quá hạn, dọn giỏ hàng).
+
+### Phase 14 — Security
+- `SecurityHeaders` middleware: CSP có nonce, `X-Frame-Options`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, HSTS (production + HTTPS); cấu hình ở `config/security.php`.
+- Chuyển JS inline vào `app.js`; test quét template để không còn `on*=` và `<script>` không nonce.
+- Cookie phiên `Secure` mặc định ở production; `TRUSTED_PROXIES`.
+- **Sửa lỗ hổng leo thang đặc quyền**: chỉ gán được vai trò có quyền ⊆ quyền của người gán (`UserSafeguards::assertCanAssign`).
+- Giới hạn số điểm ảnh khi tải lên (chống "ảnh bom"); `composer audit` và `npm audit` sạch.
+- 16 test bảo mật mới (`tests/Feature/Security`).
+
+### Phase 13 — UI/UX
+- Thiết kế lại header, footer, trang chủ, đăng nhập/đăng ký theo mockup StyleShop (navy, DM Sans); menu danh mục mở khi hover; menu mobile; header dính.
+- Banner trang chủ chỉnh được: dòng nhỏ, tiêu đề, mô tả, nút, chữ viết tay, 3 bố cục, vị trí chữ.
+- Khung ảnh sản phẩm vuông cố định, hiệu ứng zoom; icon "chưa có ảnh" ở giữa.
+- Rà soát truy cập/responsive: tương phản AA (`$danger` `#d32f2f`), vùng bấm ≥ 24px, cấp tiêu đề, `<h1>` cho admin, bảng admin cuộn trong khung, toast không tràn màn hình nhỏ.
+- Đăng nhập Google (Socialite) với quy tắc liên kết an toàn; Facebook đã làm nhưng tắt (`FACEBOOK_LOGIN_ENABLED`).
+
+### Phase 12 — Testing
+- Chạy tay trên trình duyệt: đăng ký, đăng nhập, duyệt/tìm kiếm, giỏ hàng, checkout (kèm lỗi), admin tạo sản phẩm, đổi trạng thái đơn đến "Đã giao", thông báo và audit log — ghi trong `TESTING.md`.
+- Sửa các lỗi chỉ lộ khi chạy thật: cache model Eloquent (menu, trang chủ), lazy loading ở giỏ hàng nhiều dòng, `@context` bị Blade coi là directive; thông báo lỗi địa chỉ checkout rõ ràng hơn.
+- Dữ liệu mẫu cố định (`fake()->seed`) để test seeder không dao động.
+
+### Phase 11 — SEO & performance
+- Giảm truy vấn: trang chủ 52 → 18, danh sách sản phẩm 22 → 10 (`SettingsService` một thể hiện mỗi request, `CatalogCache` ghi nhớ trong request, thẻ nhỏ không nạp danh mục/thương hiệu).
+- Trang chủ luôn có đúng một `<h1>`.
+- Index bổ sung: `orders(status, placed_at)`, `carts(updated_at)`; rà soát `EXPLAIN`.
+
 ### Phase 10 — Reporting
 - Báo cáo doanh thu, sản phẩm, khách hàng, tồn kho + xuất CSV (chống formula injection), khoảng ngày an toàn, gom theo tháng khi kỳ dài.
 - Dashboard có biểu đồ (Chart.js nạp lười): doanh thu 30 ngày, đơn theo trạng thái, top sản phẩm, doanh thu theo danh mục.

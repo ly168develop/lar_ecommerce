@@ -153,7 +153,13 @@ numprocs=1
 stopwaitsecs=3600
 ```
 
-Nếu sau này có tác vụ định kỳ, thêm cron: `* * * * * www-data php /var/www/shop/artisan schedule:run >> /dev/null 2>&1`.
+**Scheduler là bắt buộc.** Hệ thống có hai tác vụ định kỳ: `orders:cancel-expired` (hằng giờ: huỷ đơn chưa thanh toán quá hạn và trả kho) và `carts:prune` (hằng ngày: dọn giỏ hàng khách vãng lai). Thiếu cron thì kho bị giữ mãi bởi các đơn không bao giờ thanh toán. Thêm một dòng cron:
+
+```cron
+* * * * * www-data php /var/www/shop/artisan schedule:run >> /dev/null 2>&1
+```
+
+Thời hạn đơn: `SHOP_ONLINE_PAYMENT_TTL_MINUTES` (mặc định 120), `SHOP_BANK_TRANSFER_TTL_HOURS` (mặc định 72); COD không hết hạn.
 
 ## 8. SEO sau khi lên production
 
@@ -173,6 +179,7 @@ Nếu sau này có tác vụ định kỳ, thêm cron: `* * * * * www-data php /
 - [ ] HTTPS hoạt động, http tự chuyển sang https
 - [ ] Đã chạy `php artisan optimize` và `storage:link`
 - [ ] Worker queue đang chạy; gửi thử một email đặt lại mật khẩu
+- [ ] Cron `schedule:run` đang chạy (`php artisan schedule:list` hiển thị hai tác vụ)
 - [ ] Đổi mật khẩu mọi tài khoản mặc định; xoá tài khoản demo nếu có
 - [ ] Cài đặt cửa hàng (tên, liên hệ, phí ship) đã nhập đúng trong trang admin
 - [ ] Webhook cổng thanh toán trỏ đúng URL và đã thử giao dịch thật nhỏ

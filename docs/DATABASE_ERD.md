@@ -1,4 +1,4 @@
-# DATABASE ERD (đề xuất)
+# DATABASE ERD
 
 Cập nhật file này mỗi khi schema thay đổi.
 
@@ -9,6 +9,7 @@ erDiagram
     roles ||--o{ permission_role : has
     permissions ||--o{ permission_role : has
     users ||--o{ addresses : owns
+    users ||--o{ social_accounts : signs_in_with
     users ||--o| carts : has
     users ||--o| wishlists : has
     users ||--o{ orders : places
@@ -40,6 +41,8 @@ erDiagram
     order_items ||--o{ reviews : verifies
 
     users { bigint id PK string email UK string password string status }
+    social_accounts { bigint id PK bigint user_id FK string provider string provider_id }
+    banners { bigint id PK string title string layout string image string link bool show_caption bool is_active }
     roles { bigint id PK string slug UK }
     permissions { bigint id PK string slug UK }
     categories { bigint id PK bigint parent_id FK string slug UK string status }
