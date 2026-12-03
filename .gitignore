@@ -3,6 +3,30 @@
 .env
 .env.backup
 .env.production
+# Environment variants may contain production credentials.
+.env.*
+!.env.example
+!.env.*.example
+
+# Private keys, local credentials, database exports and backups.
+*.pem
+*.key
+*.p12
+*.pfx
+*.sql
+*.sql.gz
+*.sqlite*
+*.bak
+*.backup
+.aws/
+.ssh/
+.npmrc.local
+auth.json
+
+# Local agent state and working documents.
+/.codegraph/
+/.claude/settings.local.json
+/docs/*.docx
 .phpactor.json
 .phpunit.result.cache
 /.codex
